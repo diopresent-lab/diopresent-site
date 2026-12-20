@@ -1,0 +1,2085 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#142342">
+<meta name="description" content="건축사사무소 디오프레즌트 — 공공과 민간의 건축, 실내·리모델링, 인허가·불법건축물 양성화까지 한 사무소에서 다룹니다. 서울 관악구.">
+<title>디오프레즌트 건축사사무소</title>
+<style>
+/*
+  DIO PRESENT Architects — 공식 홈페이지
+  LOOK / 이 페이지가 될 수 있는 세 가지:
+   1) 건축 모노그래프 도판집 — 따뜻한 도판지 위에 도판이 한 장씩 걸리고, 깊은 네이비 제본 띠가 책등처럼 잡아 준다.
+   2) 야간 도면실의 청사진 롤 — 네이비 바탕에 흰 선 도면이 펼쳐진다.
+   3) 테라코타 벽돌 전시관 — 붉은 벽돌 벽면과 깊은 그림자, 벽에 새긴 번호.
+  고른 것: 1) 모노그래프 도판집.
+   - ground: #F7F5F2 (따뜻한 도판지), 도판이 얹히는 면 #ECE7DE
+   - structure: #142342 (제본 네이비) — 상단 띠와 문의 밴드
+   - accent: #C46A34 (테라코타) — 도판 번호, 규칙선, 결과 표시. 작은 글씨에는 #9A4A1C
+   - text: #1E2430 (차콜), 보조 #59616F
+   - sits: 넓은 여백의 도판 면, 좌하단 캡션, 전체 Pretendard 타이포그래피.
+*/
+:root{
+  --navy:#142342;
+  --navy-2:#1C3059;
+  --navy-deep:#0D1830;
+  --clay:#C46A34;
+  --clay-ink:#9A4A1C;
+  --clay-lt:#E08A55;
+  --paper:#F7F5F2;
+  --plate:#ECE7DE;
+  --white:#FFFFFF;
+  --ink:#1E2430;
+  --muted:#59616F;
+  --line:#DDD7CE;
+  --line-dark:rgba(255,255,255,.22);
+  --pad:clamp(20px,5vw,44px);
+  --maxw:1180px;
+  --topbar:58px;
+  --sans:"Pretendard","Apple SD Gothic Neo",sans-serif;
+  --serif:"Pretendard","Apple SD Gothic Neo",sans-serif;
+  --display:"Pretendard","Apple SD Gothic Neo",sans-serif;
+  --label:"Pretendard","Apple SD Gothic Neo",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-size:16px;line-height:1.7;
+  word-break:keep-all;overflow-wrap:break-word;
+  -webkit-font-smoothing:antialiased;
+}
+body.lock{overflow:hidden}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit}
+a{color:inherit}
+h1,h2,h3,h4,p,dl,dd,dt,figure,ul{margin:0;padding:0}
+ul{list-style:none}
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
+section{scroll-margin-top:calc(var(--topbar) + 56px)}
+:focus-visible{outline:2px solid var(--clay);outline-offset:3px}
+
+/* ---------- 상단 고정 띠 ---------- */
+.topbar{
+  position:fixed;inset:0 0 auto 0;height:var(--topbar);z-index:60;
+  background:rgba(16,28,54,.94);color:#fff;
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(255,255,255,.10);
+}
+.topbar-in{height:100%;max-width:var(--maxw);margin:0 auto;padding:0 var(--pad);
+  display:flex;align-items:center;justify-content:space-between;gap:14px}
+.topbar-right{display:flex;align-items:center;gap:clamp(10px,1.6vw,20px);min-width:0}
+.lang{display:inline-flex;align-items:center;flex-shrink:0;border:1px solid rgba(255,255,255,.34);border-radius:2px;overflow:hidden}
+.lang-btn{appearance:none;-webkit-appearance:none;background:transparent;border:0;border-right:1px solid rgba(255,255,255,.22);color:rgba(255,255,255,.78);
+  font-family:var(--label);font-weight:700;font-size:11.5px;letter-spacing:.08em;line-height:1;padding:0 8px;min-height:32px;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;transition:background .15s,color .15s}
+.lang-btn:last-child{border-right:0}
+.lang-btn:hover{color:#fff;background:rgba(255,255,255,.08)}
+.lang-btn.on{background:var(--clay);color:#fff}
+.lang-btn:focus-visible{outline:2px solid var(--clay-lt);outline-offset:-2px}
+.lang.on-paper{border-color:rgba(20,35,66,.28)}
+.lang.on-paper .lang-btn{border-right-color:rgba(20,35,66,.18);color:var(--muted)}
+.lang.on-paper .lang-btn:hover{color:var(--navy);background:rgba(20,35,66,.06)}
+.lang.on-paper .lang-btn.on{background:var(--navy);color:#fff}
+.brand{display:flex;align-items:center;text-decoration:none;padding:4px 0;min-height:44px;flex-shrink:0}
+.brand-svg{height:38px;width:auto;display:block}
+.contact-logo{display:inline-flex;align-items:center;margin-bottom:26px}
+.contact-logo .brand-svg{height:68px;width:auto;display:block}
+.nav{display:flex;align-items:center;gap:clamp(12px,2.4vw,30px);min-width:0}
+.nav a{
+  font-family:var(--label);font-weight:600;font-size:15px;letter-spacing:.12em;text-transform:uppercase;
+  text-decoration:none;color:rgba(255,255,255,.82);padding:12px 0 10px;min-height:44px;display:inline-flex;align-items:center;
+  border-bottom:2px solid transparent;white-space:nowrap;
+}
+.nav a:hover{color:#fff}
+.nav a.on{color:#fff;border-bottom-color:var(--clay)}
+@media(max-width:520px){
+  .topbar-in{padding:0 14px;gap:5px}
+  .topbar-right{gap:5px}
+  .nav{gap:5px}
+  .nav a{font-size:11px;letter-spacing:.01em}
+  .brand-svg{height:30px}
+  .lang-btn{padding:0 5px;font-size:10px;letter-spacing:.02em;min-height:28px}
+}
+@media(max-width:380px){
+  .topbar-in{padding:0 12px;gap:4px}
+  .topbar-right{gap:4px}
+  .nav{gap:4px}
+  .nav a{font-size:10.5px;letter-spacing:.01em}
+  .brand-svg{height:28px}
+  .lang-btn{padding:0 4px;font-size:9.5px;letter-spacing:.02em;min-height:26px}
+}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;min-height:min(94svh,900px);display:flex;overflow:hidden;background:var(--navy-deep)}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%}
+.hero-veil{position:absolute;inset:0;
+  background:
+   linear-gradient(to right, rgba(11,21,42,.92) 0%, rgba(11,21,42,.62) 34%, rgba(11,21,42,.08) 66%, rgba(11,21,42,0) 100%),
+   linear-gradient(to top, rgba(11,21,42,.96) 0%, rgba(11,21,42,.42) 40%, rgba(11,21,42,.34) 100%);
+}
+.hero-inner{position:relative;z-index:2;width:100%;max-width:var(--maxw);margin:0 auto;
+  padding:calc(var(--topbar) + 54px) var(--pad) 42px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff}
+.hero-kicker{font-family:var(--label);font-weight:600;font-size:14px;letter-spacing:.24em;text-transform:uppercase;color:var(--clay-lt);display:flex;align-items:center;gap:14px}
+.hero-kicker::before{content:"";display:block;width:34px;height:2px;background:var(--clay)}
+.hero-title{font-family:var(--serif);font-weight:600;font-size:clamp(34px,6.2vw,68px);line-height:1.22;letter-spacing:-.01em;margin-top:20px;color:#fff;text-shadow:0 2px 24px rgba(6,12,26,.35)}
+.hero-office{margin-top:22px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
+.hero-office b{font-weight:700;font-size:clamp(17px,2vw,21px);letter-spacing:.01em}
+.hero-office span{font-family:var(--label);font-weight:500;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.72)}
+.hero-metrics{margin-top:34px;display:grid;grid-template-columns:repeat(3,minmax(0,auto));justify-content:start;gap:0;border-top:1px solid rgba(255,255,255,.26);max-width:560px}
+.hero-metric{padding:16px 26px 0 0;margin-right:26px;border-right:1px solid rgba(255,255,255,.18)}
+.hero-metric:last-child{border-right:0;margin-right:0;padding-right:0}
+.hero-metric .num{font-family:var(--display);font-weight:500;font-size:clamp(34px,4.6vw,50px);line-height:1;color:#fff;letter-spacing:-.01em}
+.hero-metric .lab{display:block;margin-top:8px;font-size:13px;color:rgba(255,255,255,.8);letter-spacing:.02em}
+.hero-metric .lab em{font-family:var(--label);font-style:normal;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--clay-lt);display:block;margin-bottom:2px}
+.hero-cap{position:absolute;right:var(--pad);bottom:18px;z-index:2;font-size:11.5px;color:rgba(255,255,255,.66);letter-spacing:.02em;text-align:right}
+@media(max-width:700px){
+  .hero{min-height:min(90svh,760px)}
+  .hero-cap{display:none}
+  .hero-metric{padding-right:16px;margin-right:16px}
+  .hero-title{font-size:clamp(31px,8.8vw,44px)}
+}
+
+/* ---------- 공통 섹션 머리 ---------- */
+.sec{padding:clamp(60px,9vw,108px) 0}
+.sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 30px;margin-bottom:clamp(26px,4vw,44px)}
+.eyebrow{font-family:var(--label);font-weight:600;font-size:14px;letter-spacing:.24em;text-transform:uppercase;color:var(--clay-ink);display:block;margin-bottom:10px}
+.sec-title{font-family:var(--serif);font-weight:600;font-size:clamp(26px,3.6vw,40px);line-height:1.25;letter-spacing:-.01em;color:var(--navy)}
+.sec-lead{max-width:560px;font-size:15.5px;color:var(--muted);line-height:1.75}
+
+/* ---------- 목차 (Contents) ---------- */
+.contents{background:var(--paper);border-bottom:1px solid var(--line)}
+.contents .wrap{padding-top:clamp(44px,6vw,72px);padding-bottom:clamp(44px,6vw,72px)}
+.toc{display:grid;grid-template-columns:1fr;gap:0;border-top:1px solid var(--ink)}
+.idx-row{
+  display:grid;grid-template-columns:34px 1fr;column-gap:12px;row-gap:3px;align-items:baseline;
+  width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);
+  padding:13px 2px;cursor:pointer;min-height:44px;transition:background .15s;
+}
+.idx-row:hover{background:#EFEAE2}
+.idx-row:active{background:#E6DFD4}
+.idx-no{font-family:var(--display);font-weight:500;font-size:19px;color:var(--clay-ink);line-height:1.3}
+.idx-title{font-weight:600;font-size:15px;line-height:1.45;color:var(--ink)}
+.idx-meta{grid-column:2;display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12.5px;color:var(--muted);line-height:1.5}
+.idx-meta .y{font-family:var(--display);font-weight:500;font-size:14px;color:var(--navy);letter-spacing:.02em}
+.idx-meta .r{color:var(--clay-ink);font-weight:600}
+@media(min-width:880px){
+  .toc{grid-template-columns:1fr 1fr;column-gap:clamp(28px,4vw,60px)}
+  .idx-row{grid-template-columns:40px 1fr auto;align-items:baseline;padding:14px 4px}
+  .idx-meta{grid-column:auto;flex-direction:column;align-items:flex-end;gap:0;text-align:right;white-space:nowrap;padding-left:14px}
+  .idx-no{font-size:21px}
+  .idx-title{font-size:15.5px}
+}
+
+/* ---------- Projects ---------- */
+.projects{background:var(--white)}
+.filterbar{position:sticky;top:var(--topbar);z-index:40;background:rgba(255,255,255,.95);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  margin:0;}
+.filterbar-in{display:flex;gap:2px 6px;overflow-x:auto;padding:0 var(--pad);scrollbar-width:none;-webkit-overflow-scrolling:touch;max-width:var(--maxw);margin:0 auto}
+.filterbar-in::-webkit-scrollbar{display:none}
+.ftab{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:46px;padding:0 14px;background:none;border:0;border-bottom:2px solid transparent;
+  font-size:14px;font-weight:600;color:var(--muted);cursor:pointer;white-space:nowrap;letter-spacing:.01em;transition:color .15s,border-color .15s}
+.ftab .n{font-family:var(--display);font-weight:500;font-size:13px;color:var(--clay-ink);letter-spacing:.02em}
+.ftab:hover{color:var(--ink)}
+.ftab.on{color:var(--navy);border-bottom-color:var(--clay)}
+.ftab:active{opacity:.7}
+.ftab:focus-visible{outline-offset:-3px}
+
+.grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;gap:clamp(16px,2.4vw,28px);padding:clamp(24px,3.6vw,36px) 0 18px;min-width:0;max-width:100%;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.grid::-webkit-scrollbar{height:5px}
+.grid::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px}
+.grid::-webkit-scrollbar-track{background:transparent}
+.card{flex:0 0 min(82vw,350px);scroll-snap-align:start;display:flex;flex-direction:column;text-align:left;background:none;border:0;padding:0;cursor:pointer;min-width:0}
+@media(min-width:820px){
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(22px,2.8vw,34px) clamp(20px,2.4vw,30px);overflow-x:visible;scroll-snap-type:none;padding:clamp(28px,3.6vw,44px) 0 10px}
+  .card{flex:none;scroll-snap-align:none}
+}
+@media(min-width:1160px){
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+.card[hidden]{display:none}
+.card-fig{position:relative;aspect-ratio:16/10;background:var(--plate);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.card-fig img{width:100%;height:100%;object-fit:contain;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.card:hover .card-fig img{transform:scale(1.035)}
+.card:active .card-fig{opacity:.86}
+.card-fig::after{content:"";position:absolute;inset:0;border:1px solid rgba(20,35,66,.08);pointer-events:none}
+.card-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:14px}
+.plate{font-family:var(--display);font-weight:500;font-size:20px;line-height:1;color:var(--clay-ink)}
+.cat{font-family:var(--label);font-weight:600;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);text-align:right}
+.card-title{margin-top:9px;font-family:var(--serif);font-weight:600;font-size:19px;line-height:1.42;color:var(--navy);letter-spacing:-.005em}
+.card-tag{margin-top:7px;font-size:14px;line-height:1.6;color:var(--muted)}
+.card-meta{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--muted);align-items:baseline}
+.card-meta .res{color:var(--clay-ink);font-weight:700}
+.card-meta .yr{font-family:var(--display);font-weight:500;font-size:15px;color:var(--navy)}
+.empty{padding:40px 0;color:var(--muted)}
+
+/* ---------- Practice ---------- */
+.practice{background:var(--paper)}
+.statement{max-width:840px}
+.statement h3{font-family:var(--serif);font-weight:600;font-size:clamp(24px,3.4vw,38px);line-height:1.38;color:var(--navy);letter-spacing:-.01em}
+.statement p{margin-top:18px;font-size:16px;line-height:1.85;color:var(--muted);max-width:680px}
+.pillars{display:grid;grid-template-columns:1fr;gap:0;margin-top:clamp(36px,5vw,60px);border-top:1px solid var(--ink)}
+.pillar{padding:24px 0 4px;border-bottom:1px solid var(--line)}
+.pillar .k{display:flex;align-items:baseline;gap:12px;font-family:var(--label);font-weight:700;font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:var(--clay-ink)}
+.pillar .k i{font-family:var(--display);font-style:normal;font-weight:500;font-size:18px;letter-spacing:0;color:var(--clay-ink)}
+.pillar h4{margin-top:10px;font-family:var(--serif);font-weight:600;font-size:23px;color:var(--navy);line-height:1.35}
+.pillar p{margin-top:8px;font-size:15px;line-height:1.75;color:var(--muted);padding-bottom:20px}
+@media(min-width:820px){
+  .pillars{grid-template-columns:repeat(3,1fr);column-gap:clamp(22px,3vw,40px)}
+  .pillar{border-bottom:1px solid var(--line)}
+}
+
+/* 업무 분야 */
+.fields{margin-top:clamp(44px,6vw,72px)}
+.field-lead{margin-top:10px;font-size:15.5px;line-height:1.8;color:var(--muted);max-width:680px}
+.field-grid{display:grid;grid-template-columns:1fr;border-top:1px solid var(--ink);margin-top:22px}
+.field{padding:20px 0 22px;border-bottom:1px solid var(--line)}
+.field .k{display:flex;align-items:baseline;gap:10px;font-family:var(--label);font-weight:700;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--clay-ink)}
+.field .k i{font-family:var(--display);font-style:normal;font-weight:500;font-size:18px;letter-spacing:0;color:var(--clay-ink)}
+.field h5{margin-top:10px;font-family:var(--serif);font-weight:600;font-size:21px;line-height:1.35;color:var(--navy)}
+.field p{margin-top:8px;font-size:15px;line-height:1.75;color:var(--muted)}
+@media(min-width:820px){
+  .field-grid{grid-template-columns:repeat(3,1fr);column-gap:clamp(22px,3vw,40px)}
+}
+
+/* 대표 건축사 */
+.profile{display:flex;flex-direction:column;gap:22px;margin-top:clamp(48px,7vw,84px);padding-top:clamp(36px,5vw,56px);border-top:1px solid var(--line)}
+.portrait{width:168px;flex:0 0 auto}
+.portrait img{width:100%;aspect-ratio:449/567;object-fit:cover;background:var(--plate);border:1px solid rgba(20,35,66,.12)}
+.portrait figcaption{margin-top:10px;font-family:var(--label);font-weight:600;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.p-name{font-family:var(--serif);font-weight:600;font-size:clamp(24px,3vw,32px);color:var(--navy);line-height:1.3}
+.p-name small{font-family:var(--display);font-weight:500;font-size:.62em;color:var(--clay-ink);margin-left:10px;letter-spacing:.01em}
+.p-role{margin-top:6px;font-family:var(--label);font-weight:600;font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.p-lists{margin-top:20px;display:grid;gap:16px}
+.p-block{border-top:1px solid var(--line);padding-top:12px}
+.p-block h5{font-size:12.5px;font-weight:700;letter-spacing:.08em;color:var(--clay-ink);margin:0 0 6px}
+.p-block li{font-size:14.5px;line-height:1.7;color:var(--ink);padding-left:12px;position:relative}
+.p-block li::before{content:"";position:absolute;left:0;top:.72em;width:4px;height:4px;background:var(--clay)}
+@media(min-width:820px){
+  .profile{flex-direction:row;gap:clamp(30px,4vw,56px);align-items:flex-start}
+  .portrait{width:212px}
+  .p-body{flex:1;min-width:0}
+  .p-lists{grid-template-columns:1fr 1fr;column-gap:36px}
+  .p-block.wide{grid-column:1 / -1}
+}
+
+/* 프로세스 */
+.process{margin-top:clamp(44px,6vw,72px)}
+.process h4, .office h4{margin-bottom:18px}
+.proc-grid{display:grid;grid-template-columns:1fr;border-top:1px solid var(--ink)}
+.step{padding:20px 0 22px;border-bottom:1px solid var(--line)}
+.step .n{font-family:var(--display);font-weight:500;font-size:30px;line-height:1;color:var(--clay)}
+.step h5{margin:10px 0 0;font-family:var(--serif);font-weight:600;font-size:20px;color:var(--navy)}
+.step p{margin-top:6px;font-size:14.5px;line-height:1.7;color:var(--muted)}
+@media(min-width:820px){
+  .proc-grid{grid-template-columns:repeat(4,1fr);column-gap:clamp(18px,2.6vw,32px)}
+  .step{border-bottom:1px solid var(--line)}
+}
+
+/* 사무소 개요 */
+.office{margin-top:clamp(44px,6vw,72px);background:var(--navy);color:#fff;padding:clamp(26px,4vw,44px)}
+.office .eyebrow{color:var(--clay-lt)}
+.office h4{font-family:var(--serif);font-weight:600;font-size:clamp(22px,2.8vw,30px);color:#fff;letter-spacing:-.005em}
+.facts-grid{display:grid;grid-template-columns:1fr;gap:0;border-top:1px solid var(--line-dark)}
+.facts-grid dl{display:grid;grid-template-columns:96px 1fr;gap:10px;padding:14px 0;border-bottom:1px solid var(--line-dark);align-items:baseline}
+.facts-grid dt{font-size:12.5px;font-weight:700;letter-spacing:.08em;color:var(--clay-lt)}
+.facts-grid dd{font-size:15px;line-height:1.65;color:rgba(255,255,255,.94)}
+@media(min-width:820px){
+  .facts-grid{grid-template-columns:1fr 1fr;column-gap:clamp(28px,4vw,56px);border-top:1px solid var(--line-dark)}
+  .facts-grid dl:last-child{grid-column:1 / -1}
+}
+
+/* ---------- Awards ---------- */
+.awards{background:var(--white)}
+.explist{border-top:1px solid var(--ink)}
+.exp{
+  width:100%;display:grid;grid-template-columns:74px 1fr;column-gap:14px;row-gap:2px;align-items:baseline;text-align:left;
+  background:none;border:0;border-bottom:1px solid var(--line);padding:16px 4px;cursor:pointer;min-height:44px;transition:background .15s;
+}
+.exp:hover{background:#F4F0EA}
+.exp:active{background:#EAE3D8}
+.exp .y{font-family:var(--display);font-weight:500;font-size:22px;line-height:1.1;color:var(--clay-ink)}
+.exp .t{font-weight:600;font-size:15.5px;line-height:1.5;color:var(--ink)}
+.exp .c{grid-column:2;font-size:13px;color:var(--muted);line-height:1.5}
+.exp .r{grid-column:2;font-size:13.5px;font-weight:700;color:var(--navy);line-height:1.5}
+.exp .r em{font-style:normal;color:var(--clay-ink)}
+@media(min-width:880px){
+  .exp{grid-template-columns:84px 1fr 250px 220px;column-gap:20px;align-items:center;padding:15px 8px}
+  .exp .y{font-size:25px}
+  .exp .c{grid-column:auto}
+  .exp .r{grid-column:auto;text-align:right}
+}
+
+/* ---------- Contact / Footer ---------- */
+.contact{background:var(--navy);color:#fff;padding:clamp(56px,8vw,96px) 0 calc(28px + env(safe-area-inset-bottom))}
+.contact .eyebrow{color:var(--clay-lt)}
+.contact-title{font-family:var(--serif);font-weight:600;font-size:clamp(28px,4.4vw,48px);line-height:1.3;color:#fff;letter-spacing:-.01em}
+.contact-grid{display:grid;grid-template-columns:1fr;gap:clamp(28px,4vw,48px);margin-top:clamp(32px,5vw,52px);padding-top:clamp(26px,4vw,36px);border-top:1px solid var(--line-dark)}
+@media(min-width:820px){.contact-grid{grid-template-columns:1.25fr 1fr;column-gap:clamp(40px,6vw,80px)}}
+.c-block h4{font-family:var(--label);font-weight:600;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--clay-lt);margin-bottom:14px}
+.c-line{font-size:16px;line-height:1.7;color:rgba(255,255,255,.94)}
+.c-line + .c-line{margin-top:8px}
+.c-line strong{font-weight:700}
+.c-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;min-height:44px}
+.c-tel{font-family:var(--display);font-weight:500;font-size:22px;letter-spacing:.01em;text-decoration:none;color:#fff;border-bottom:1px solid rgba(255,255,255,.28);padding:4px 0;display:inline-flex;align-items:center;min-height:44px}
+.c-tel:hover{border-bottom-color:var(--clay-lt);color:var(--clay-lt)}
+.c-email{font-weight:600;font-size:17px;color:#fff;overflow-wrap:anywhere;-webkit-user-select:text;user-select:text}
+.c-addr{font-size:16px;line-height:1.7;color:rgba(255,255,255,.94);-webkit-user-select:text;user-select:text}
+.c-btn{
+  display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 16px;background:transparent;color:#fff;
+  border:1px solid rgba(255,255,255,.4);font-size:13.5px;font-weight:600;letter-spacing:.02em;cursor:pointer;transition:background .15s,border-color .15s;
+}
+.c-btn:hover{background:rgba(255,255,255,.1);border-color:var(--clay-lt)}
+.c-btn:active{background:rgba(255,255,255,.2)}
+.c-btn svg{width:15px;height:15px;flex:0 0 auto}
+.c-btn.done{border-color:var(--clay-lt);color:var(--clay-lt)}
+.footer{margin-top:clamp(44px,7vw,72px);padding-top:20px;border-top:1px solid var(--line-dark);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;font-size:12.5px;color:rgba(255,255,255,.62);letter-spacing:.02em}
+.footer .lat{font-family:var(--label);letter-spacing:.16em;text-transform:uppercase}
+
+/* ---------- 토스트 ---------- */
+.toast{
+  position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,14px);
+  background:var(--navy);color:#fff;padding:12px 20px;border:1px solid rgba(255,255,255,.2);font-size:14px;font-weight:600;
+  opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;z-index:120;white-space:nowrap;box-shadow:0 10px 30px rgba(8,14,30,.28);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- 상세 모달 ---------- */
+.modal{position:fixed;inset:0;z-index:100;display:flex;align-items:stretch;justify-content:center}
+.modal[hidden]{display:none}
+.m-backdrop{position:absolute;inset:0;background:rgba(9,16,32,.7);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;transition:opacity .22s}
+.sheet{position:relative;background:var(--paper);color:var(--ink);width:100%;height:100%;display:flex;flex-direction:column;overflow:hidden;
+  transform:translateY(18px);opacity:0;transition:transform .26s cubic-bezier(.2,.75,.2,1),opacity .2s}
+.modal.show .m-backdrop{opacity:1}
+.modal.show .sheet{transform:none;opacity:1}
+@media(min-width:900px){
+  .modal{align-items:center;padding:24px}
+  .sheet{width:min(980px,94vw);height:auto;max-height:92vh;box-shadow:0 30px 80px rgba(5,10,22,.45)}
+}
+.m-close{position:absolute;top:12px;right:12px;z-index:8;width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;
+  background:rgba(16,28,54,.92);color:#fff;display:flex;align-items:center;justify-content:center;transition:background .15s}
+.m-close:hover{background:var(--navy)}
+.m-close:active{background:#0B1428}
+.m-close svg{width:18px;height:18px}
+.m-lang{position:absolute;top:14px;left:14px;z-index:8;background:var(--paper)}
+.m-scroll{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 0 calc(30px + env(safe-area-inset-bottom));overscroll-behavior:contain}
+.m-inner{padding:0 var(--pad)}
+.m-head{padding-top:54px;padding-right:52px}
+.m-head .eyebrow{margin-bottom:8px}
+.m-head .m-plate{font-family:var(--display);font-weight:500;font-size:15px;color:var(--clay-ink);margin-right:10px}
+.m-title{font-family:var(--serif);font-weight:600;font-size:clamp(24px,3.6vw,34px);line-height:1.32;color:var(--navy);letter-spacing:-.01em}
+.m-tagline{margin-top:10px;font-size:15.5px;line-height:1.65;color:var(--muted)}
+
+.m-gallery{margin-top:22px}
+.m-stage{position:relative;background:var(--plate);aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.m-stage img{width:100%;height:100%;object-fit:contain}
+.m-nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;
+  background:rgba(16,28,54,.82);color:#fff;display:flex;align-items:center;justify-content:center;transition:background .15s}
+.m-nav:hover{background:var(--navy)}
+.m-nav.prev{left:10px}
+.m-nav.next{right:10px}
+.m-nav[hidden]{display:none}
+.m-nav svg{width:20px;height:20px}
+.m-cap{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:10px 2px 0;font-size:13.5px;color:var(--muted)}
+.m-cap .cnt{font-family:var(--display);font-weight:500;font-size:14px;color:var(--navy);white-space:nowrap}
+.m-thumbs{display:flex;gap:6px;overflow-x:auto;padding:10px 2px 4px;scrollbar-width:none}
+.m-thumbs::-webkit-scrollbar{display:none}
+.m-thumb{flex:0 0 auto;width:76px;height:52px;padding:0;border:0;background:var(--plate);cursor:pointer;overflow:hidden;position:relative;opacity:.62;transition:opacity .15s}
+.m-thumb img{width:100%;height:100%;object-fit:cover}
+.m-thumb:hover{opacity:.9}
+.m-thumb.on{opacity:1;outline:2px solid var(--clay);outline-offset:-2px}
+
+.m-facts{display:grid;grid-template-columns:1fr;gap:0;margin-top:24px;border-top:1px solid var(--ink)}
+.m-facts div{display:grid;grid-template-columns:104px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.m-facts dt{font-size:12.5px;font-weight:700;letter-spacing:.06em;color:var(--clay-ink)}
+.m-facts dd{font-size:14.5px;line-height:1.6;color:var(--ink)}
+@media(min-width:720px){
+  .m-facts{grid-template-columns:1fr 1fr;column-gap:32px}
+  .m-facts div:nth-last-child(1):nth-child(odd){grid-column:1 / -1}
+}
+
+.m-body{margin-top:26px}
+.m-body h3{font-family:var(--serif);font-weight:600;font-size:clamp(20px,2.6vw,25px);line-height:1.4;color:var(--navy)}
+.m-lead{margin-top:6px;font-size:15px;color:var(--muted);line-height:1.7}
+.m-summary{margin-top:14px;font-size:15.5px;line-height:1.8;color:var(--ink)}
+.m-points{margin-top:20px;border-top:1px solid var(--line)}
+.m-point{padding:14px 0;border-bottom:1px solid var(--line)}
+.m-point h4{font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--clay-ink);margin:0 0 4px}
+.m-point p{font-size:14.5px;line-height:1.75;color:var(--ink)}
+
+.m-foot{display:flex;justify-content:space-between;gap:12px;margin-top:28px;padding-top:16px;border-top:1px solid var(--ink)}
+.m-jump{background:none;border:0;cursor:pointer;padding:10px 0;min-height:44px;font-size:14px;font-weight:600;color:var(--navy);display:inline-flex;align-items:center;gap:8px}
+.m-jump:hover{color:var(--clay-ink)}
+.m-jump.next{margin-left:auto;text-align:right}
+
+/* ---------- 갈래 전환(엔터테인먼트 링크) ---------- */
+.branch-link{display:inline-flex;align-items:center;gap:6px;flex-shrink:0;min-height:34px;padding:0 11px;border:1px solid rgba(224,138,85,.62);border-radius:2px;
+  font-family:var(--label);font-weight:700;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--clay-lt);text-decoration:none;white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
+.branch-link:hover{background:var(--clay);border-color:var(--clay);color:#fff}
+.branch-link:active{background:var(--clay-ink);border-color:var(--clay-ink)}
+.branch-link span{font-size:13px;line-height:1}
+.hero-branch{display:none;align-self:flex-start;align-items:center;gap:8px;margin-top:22px;min-height:44px;padding:0 14px;border:1px solid rgba(255,255,255,.36);border-radius:2px;
+  font-family:var(--label);font-weight:700;font-size:12.5px;letter-spacing:.1em;color:#fff;text-decoration:none;background:rgba(11,21,42,.42);transition:background .15s,border-color .15s}
+.hero-branch:hover{border-color:var(--clay-lt);color:var(--clay-lt)}
+.foot-branch{color:var(--clay-lt);text-decoration:none;border-bottom:1px solid rgba(224,138,85,.5);padding-bottom:1px}
+.foot-branch:hover{color:#fff;border-bottom-color:#fff}
+@media(max-width:899px){
+  .branch-link{display:none}
+  .hero-branch{display:inline-flex}
+}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../" aria-label="DIO PRESENT — 홈으로" data-i18n-attr="aria-label:brandAria">
+      <svg class="brand-svg" viewBox="0 0 196 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DIO PRESENT Architects &amp; Ent.">
+        <path d="M25,10 H49 A28,28 0 0 1 49,66 H25 Z M38,22 H48 A16,16 0 0 1 48,54 H38 Z" fill="#F8F7F4" fill-rule="evenodd"/>
+        <rect x="89" y="10" width="14" height="56" fill="#F8F7F4"/>
+        <circle cx="143" cy="38" r="22" fill="none" stroke="#DE7335" stroke-width="12"/>
+        <polygon points="137,27 137,49 156,38" fill="#DE7335"/>
+        <text x="98" y="93" text-anchor="middle" font-family="Pretendard, sans-serif" font-weight="800" font-size="25" fill="#F8F7F4" letter-spacing="4.6">PRESENT</text>
+        <text x="98" y="114" text-anchor="middle" font-family="Pretendard, sans-serif" font-weight="600" font-size="16.5" fill="#F8F7F4">Architects <tspan fill="#C9642A">&amp; Ent.</tspan></text>
+      </svg>
+    </a>
+    <div class="topbar-right">
+      <nav class="nav" aria-label="주요 섹션" data-i18n-attr="aria-label:navAria">
+        <a href="#projects" data-sec="projects">Projects</a>
+        <a href="#practice" data-sec="practice">Practice</a>
+        <a href="#awards" data-sec="awards">Awards</a>
+        <a href="#contact" data-sec="contact">Contact</a>
+      </nav>
+      <a class="branch-link" href="../entertainment/" aria-label="디오프레즌트 엔터테인먼트로 이동" data-i18n-attr="aria-label:branchAria" data-i18n="branchLink">DIOPRESENT ENT. <span aria-hidden="true">↗</span></a>
+      <div class="lang" role="group" aria-label="언어 선택" data-i18n-attr="aria-label:langAria">
+        <button class="lang-btn on" type="button" data-lang="ko" aria-pressed="true" lang="ko" title="한국어">KO</button>
+        <button class="lang-btn" type="button" data-lang="en" aria-pressed="false" lang="en" title="English">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="hero" id="top">
+    <img class="hero-bg" src="../assets/img/hero.jpg" alt="안성시 공공산후조리원 건립공사 최종 설계 투시도" data-i18n-attr="alt:heroAlt">
+    <div class="hero-veil" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <p class="hero-kicker">Public &amp; Private · Architecture · Housing · Interior · Since 2021</p>
+      <h1 class="hero-title" data-i18n="heroTitle">공공에서 민간까지,<br>건축의 처음과 끝을</h1>
+      <p class="hero-office"><b data-i18n="heroOfficeName">디오프레즌트 건축사사무소</b><span data-i18n="heroOfficeSub">DIO PRESENT Architects</span></p>
+      <div class="hero-metrics" aria-label="사무소 핵심 지표" data-i18n-attr="aria-label:heroMetricsAria">
+        <div class="hero-metric"><span class="num">2021</span><span class="lab" data-i18n="metric1"><em>Since</em>개업</span></div>
+        <div class="hero-metric"><span class="num">12</span><span class="lab" data-i18n="metric2"><em>Works</em>주요 프로젝트</span></div>
+        <div class="hero-metric"><span class="num">4</span><span class="lab" data-i18n="metric3"><em>Awards</em>공모 당선</span></div>
+      </div>
+      <a class="hero-branch" href="../entertainment/" data-i18n="heroBranch">DIOPRESENT ENT. — 음악 제작·발매 보기 <span aria-hidden="true">→</span></a>
+    </div>
+    <p class="hero-cap" data-i18n="heroCap">안성시 공공산후조리원 건립공사 · 최종 설계 투시도</p>
+  </section>
+
+  <!-- Contents -->
+  <section class="contents" aria-label="수록 작품 목차" data-i18n-attr="aria-label:contentsAria">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow">Contents</span>
+          <h2 class="sec-title" data-i18n="contentsTitle">수록 작품</h2>
+        </div>
+        <p class="sec-lead" data-i18n="contentsLead">2021년부터 2026년까지 공공건축 설계공모와 제안공모로 쌓은 열두 작품 — 돌봄, 교육, 문화·산업, 생활서비스, 체육, 도시·교통 및 주거. 공공과 민간을 함께 다루는 사무소의 대표작.</p>
+      </div>
+      <div class="toc" id="toc"></div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section class="projects sec" id="projects">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow">Projects</span>
+          <h2 class="sec-title" data-i18n="projectsTitle">작품 아카이브</h2>
+        </div>
+        <p class="sec-lead" data-i18n="projectsLead">작품을 누르면 대표 투시도와 추가 도판, 개요와 설계 개념을 한 번에 볼 수 있습니다.</p>
+      </div>
+    </div>
+    <div class="filterbar">
+      <div class="filterbar-in" role="group" aria-label="작품 분류" data-i18n-attr="aria-label:filterAria">
+        <button class="ftab on" type="button" aria-pressed="true" data-filter="all"><span data-i18n="filterAll">전체</span> <span class="n">12</span></button>
+        <button class="ftab" type="button" aria-pressed="false" data-filter="award"><span data-i18n="filterAward">당선작</span> <span class="n">4</span></button>
+        <button class="ftab" type="button" aria-pressed="false" data-filter="prize"><span data-i18n="filterPrize">입상작</span> <span class="n">7</span></button>
+        <button class="ftab" type="button" aria-pressed="false" data-filter="care"><span data-i18n="filterCare">돌봄·교육</span> <span class="n">3</span></button>
+        <button class="ftab" type="button" aria-pressed="false" data-filter="sport"><span data-i18n="filterSport">체육·문화</span> <span class="n">5</span></button>
+        <button class="ftab" type="button" aria-pressed="false" data-filter="life"><span data-i18n="filterLife">생활·주거</span> <span class="n">4</span></button>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="grid" id="grid"></div>
+      <p class="empty" id="empty" hidden data-i18n="emptyMsg">해당하는 작품이 없습니다.</p>
+    </div>
+  </section>
+
+  <!-- Practice -->
+  <section class="practice sec" id="practice">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow">Practice</span>
+          <h2 class="sec-title" data-i18n="practiceTitle">설계의 태도</h2>
+        </div>
+      </div>
+
+      <div class="statement">
+        <h3 data-i18n="statementTitle">사람이 사용하는 방식에서<br>건축의 형태를 찾습니다</h3>
+        <p data-i18n="statementBody">공공과 민간을 가리지 않고, 그 지역의 풍경과 생활을 읽어 누구나 접근할 수 있는 공간을 계획합니다. 건축 설계부터 실내, 리모델링, 인허가와 양성화까지 공간의 가능성을 끝까지 연결합니다.</p>
+      </div>
+
+      <div class="pillars">
+        <article class="pillar">
+          <p class="k"><i>01</i>Context</p>
+          <h4 data-i18n="pillar1Title">장소와 관계</h4>
+          <p data-i18n="pillar1Body">주변 가로, 녹지와 대지의 조건을 배치의 출발점으로 삼습니다.</p>
+        </article>
+        <article class="pillar">
+          <p class="k"><i>02</i>Usability</p>
+          <h4 data-i18n="pillar2Title">사람 중심의 사용성</h4>
+          <p data-i18n="pillar2Body">이용자별 요구와 동선을 읽고, 일상의 편의와 안전을 함께 계획합니다.</p>
+        </article>
+        <article class="pillar">
+          <p class="k"><i>03</i>Delivery</p>
+          <h4 data-i18n="pillar3Title">실현 가능한 설계</h4>
+          <p data-i18n="pillar3Body">공사비, 법규, 유지관리 조건을 설계 결정과 연결해 검토합니다.</p>
+        </article>
+      </div>
+
+      <!-- 업무 분야 -->
+      <div class="fields" id="fields">
+        <span class="eyebrow">Field</span>
+        <h4 class="sec-title" style="font-size:clamp(22px,2.8vw,30px)" data-i18n="fieldsTitle">업무 분야</h4>
+        <p class="field-lead" data-i18n="fieldsLead">공공과 민간의 건축을 설계하고, 실내·리모델링에서 인허가·양성화까지 — 설계의 모든 단계를 한 사무소에서 다룹니다.</p>
+        <div class="field-grid">
+          <article class="field">
+            <p class="k"><i>01</i>Public</p>
+            <h5 data-i18n="field1Title">공공건축</h5>
+            <p data-i18n="field1Body">설계공모와 제안공모를 통해 돌봄·교육·체육·문화·생활서비스 시설 등 공공건축을 설계합니다.</p>
+          </article>
+          <article class="field">
+            <p class="k"><i>02</i>Private</p>
+            <h5 data-i18n="field2Title">민간건축</h5>
+            <p data-i18n="field2Body">단독주택·다가구주택, 상업·근린생활시설, 업무·숙박·문화시설의 신축과 증축을 설계합니다.</p>
+          </article>
+          <article class="field">
+            <p class="k"><i>03</i>Interior</p>
+            <h5 data-i18n="field3Title">실내건축·리모델링</h5>
+            <p data-i18n="field3Body">실내디자이너 자격을 갖춘 대표가 공간계획부터 마감까지 맡고, 노후 건축물의 리모델링과 용도변경을 함께합니다.</p>
+          </article>
+          <article class="field">
+            <p class="k"><i>04</i>Legalization</p>
+            <h5 data-i18n="field4Title">불법건축물 양성화</h5>
+            <p data-i18n="field4Body">위반건축물 양성화와 이행강제금 대응, 용도변경·증축 인허가까지 복잡한 건축물의 법적 상태를 정리합니다.</p>
+          </article>
+          <article class="field">
+            <p class="k"><i>05</i>Permit &amp; Supervision</p>
+            <h5 data-i18n="field5Title">인허가·감리</h5>
+            <p data-i18n="field5Body">건축신고·허가, 착공·사용승인 등 인허가 업무와 시공 품질을 지키는 건축감리를 수행합니다.</p>
+          </article>
+        </div>
+      </div>
+
+      <!-- 대표 건축사 -->
+      <div class="profile">
+        <figure class="portrait">
+          <img src="../assets/img/profile.jpg" alt="김현재 대표 건축사 증명사진" loading="lazy" data-i18n-attr="alt:portraitAlt">
+          <figcaption>Principal Architect</figcaption>
+        </figure>
+        <div class="p-body">
+          <h3 class="p-name" data-i18n="pName">김현재<small>Hyunjae Kim</small></h3>
+          <p class="p-role" data-i18n="pRole">대표건축사 · Principal Architect</p>
+          <div class="p-lists">
+            <div class="p-block">
+              <h5 data-i18n="credTitle">자격</h5>
+              <ul>
+                <li data-i18n="cred1">건축사(KIRA) 제24502호</li>
+                <li data-i18n="cred2">건축기사</li>
+                <li data-i18n="cred3">실내디자이너 자격증(KOSID) ID-2018-00182</li>
+              </ul>
+            </div>
+            <div class="p-block">
+              <h5 data-i18n="currentTitle">현재 활동</h5>
+              <ul>
+                <li data-i18n="current1">(현) 경기도교육청 설계공모 평가위원</li>
+                <li data-i18n="current2">(현) 건축HUB 심사위원</li>
+                <li data-i18n="current3">실내디자이너 자격시험 필기 및 실기 출제위원 위촉</li>
+              </ul>
+            </div>
+            <div class="p-block wide">
+              <h5 data-i18n="careerTitle">주요 경력</h5>
+              <ul>
+                <li data-i18n="career1">해우건축사사무소 · (주)아키포에이도시건축사사무소 · (주)CAU종합건축사사무소 · (주)행림종합건축사사무소 · 디오21종합건축사사무소</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 프로세스 -->
+      <div class="process">
+        <span class="eyebrow">Design Approach</span>
+        <h4 class="sec-title" style="font-size:clamp(22px,2.8vw,30px)" data-i18n="processTitle">건축을 실현하는 설계 프로세스</h4>
+        <div class="proc-grid">
+          <div class="step"><span class="n">01</span><h5 data-i18n="step1Title">맥락 분석</h5><p data-i18n="step1Body">지역과 대지, 발주 목적, 이용자의 요구를 읽습니다.</p></div>
+          <div class="step"><span class="n">02</span><h5 data-i18n="step2Title">공간 전략</h5><p data-i18n="step2Body">배치와 프로그램, 사용 편의와 장소성을 통합합니다.</p></div>
+          <div class="step"><span class="n">03</span><h5 data-i18n="step3Title">기술 검토</h5><p data-i18n="step3Body">법규·접근성·구조·환경 및 공사비의 적정성을 검토합니다.</p></div>
+          <div class="step"><span class="n">04</span><h5 data-i18n="step4Title">설계 구체화</h5><p data-i18n="step4Body">도면·디테일·분야별 협의를 통해 설계의 완성도를 높입니다.</p></div>
+        </div>
+      </div>
+
+      <!-- 사무소 개요 -->
+      <div class="office">
+        <span class="eyebrow">Office</span>
+        <h4 data-i18n="officeTitle">디오프레즌트 건축사사무소</h4>
+        <div class="facts-grid">
+          <dl><dt data-i18n="officeFoundedDt">개업</dt><dd data-i18n="officeFoundedDd">2021년 1월 7일</dd></dl>
+          <dl><dt data-i18n="officeLocationDt">소재</dt><dd data-i18n="officeLocationDd">서울특별시 관악구 승방6길 12, 802호<br>(남현동, 리치골드빌)</dd></dl>
+          <dl><dt data-i18n="officePrincipalDt">대표</dt><dd data-i18n="officePrincipalDd">대표건축사 김현재</dd></dl>
+          <dl><dt data-i18n="officePartnersDt">공동수행</dt><dd data-i18n="officePartnersDd">건축사사무소 해움 · 상상나눔 · 목양건축</dd></dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Awards -->
+  <section class="awards sec" id="awards">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow">Awards &amp; Experience · 2021–2026</span>
+          <h2 class="sec-title" data-i18n="awardsTitle">선정 설계공모 및 설계용역 이력</h2>
+        </div>
+        <p class="sec-lead" data-i18n="awardsLead">각 항목을 누르면 해당 작품의 상세 도판으로 이동합니다.</p>
+      </div>
+      <div class="explist" id="explist"></div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <span class="eyebrow">Contact</span>
+      <h2 class="contact-title" data-i18n="contactTitle">공공에서 민간까지,<br>건축의 모든 것을</h2>
+      <div class="contact-logo" aria-label="DIO PRESENT Architects &amp; Ent.">
+        <svg class="brand-svg" viewBox="0 0 196 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DIO PRESENT Architects &amp; Ent.">
+          <path d="M25,10 H49 A28,28 0 0 1 49,66 H25 Z M38,22 H48 A16,16 0 0 1 48,54 H38 Z" fill="#F8F7F4" fill-rule="evenodd"/>
+          <rect x="89" y="10" width="14" height="56" fill="#F8F7F4"/>
+          <circle cx="143" cy="38" r="22" fill="none" stroke="#DE7335" stroke-width="12"/>
+          <polygon points="137,27 137,49 156,38" fill="#DE7335"/>
+          <text x="98" y="93" text-anchor="middle" font-family="Pretendard, sans-serif" font-weight="800" font-size="25" fill="#F8F7F4" letter-spacing="4.6">PRESENT</text>
+          <text x="98" y="114" text-anchor="middle" font-family="Pretendard, sans-serif" font-weight="600" font-size="16.5" fill="#F8F7F4">Architects <tspan fill="#C9642A">&amp; Ent.</tspan></text>
+        </svg>
+      </div>
+      <div class="contact-grid">
+        <div class="c-block">
+          <h4>Contact</h4>
+          <p class="c-line"><strong data-i18n="contactPrincipal">대표건축사 김현재</strong></p>
+          <div class="c-row"><span class="c-line">T.</span><a class="c-tel" href="tel:02-2055-2521">02-2055-2521</a><a class="c-tel" href="tel:010-2871-8216">010-2871-8216</a></div>
+          <div class="c-row"><span class="c-line">F.</span><span class="c-line">02-2055-2522</span></div>
+          <div class="c-row" style="margin-top:6px">
+            <span class="c-line">E.</span><span class="c-email" id="emailText">diopresent@gmail.com</span>
+            <button class="c-btn" type="button" id="copyEmail" data-copy="diopresent@gmail.com" data-target="emailText" data-toast="이메일 주소가 복사되었습니다" data-i18n-attr="data-toast:toastEmail">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="9" y="9" width="11" height="11"/><path d="M5 15V5h10"/></svg>
+              <span data-i18n="copyEmailLabel">복사</span>
+            </button>
+          </div>
+          <div class="c-row" style="margin-top:6px"><span class="c-line">W.</span><span class="c-line">www.diopresent.co.kr</span></div>
+        </div>
+        <div class="c-block">
+          <h4>Office</h4>
+          <p class="c-addr" id="addrText" data-i18n="addrText">서울특별시 관악구 승방6길 12, 802호<br>(남현동, 리치골드빌)</p>
+          <div class="c-row" style="margin-top:12px">
+            <span class="c-line" data-i18n="contactOfficeName">디오프레즌트 건축사사무소</span>
+            <button class="c-btn" type="button" id="copyAddr" data-copy="서울특별시 관악구 승방6길 12, 802호 (남현동, 리치골드빌)" data-target="addrText" data-toast="주소가 복사되었습니다" data-i18n-attr="data-toast:toastAddr">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="9" y="9" width="11" height="11"/><path d="M5 15V5h10"/></svg>
+              <span data-i18n="copyAddrLabel">주소 복사</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="footer">
+        <span>© 2026 DIO PRESENT Architects. All rights reserved.</span>
+        <a class="foot-branch" href="../entertainment/" data-i18n="footBranch">디오프레즌트 엔터테인먼트 (DIOPRESENT ENT.) →</a>
+        <span class="lat" data-i18n="footerName">디오프레즌트 건축사사무소</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- 상세 모달 -->
+<div class="modal" id="modal" hidden>
+  <div class="m-backdrop" data-close></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mTitle" tabindex="-1">
+    <button class="m-close" id="mClose" type="button" aria-label="닫기" data-i18n-attr="aria-label:mCloseAria">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+    </button>
+    <div class="m-scroll" id="mScroll">
+      <div class="m-inner">
+        <header class="m-head">
+          <div class="lang on-paper m-lang" role="group" aria-label="언어 선택" data-i18n-attr="aria-label:langAria">
+            <button class="lang-btn on" type="button" data-lang="ko" aria-pressed="true" lang="ko" title="한국어">KO</button>
+            <button class="lang-btn" type="button" data-lang="en" aria-pressed="false" lang="en" title="English">EN</button>
+          </div>
+          <span class="eyebrow"><span class="m-plate" id="mPlate">P.01</span><span id="mCat">CARE &amp; WELLNESS</span></span>
+          <h2 class="m-title" id="mTitle">—</h2>
+          <p class="m-tagline" id="mTagline"></p>
+        </header>
+
+        <figure class="m-gallery">
+          <div class="m-stage">
+            <img id="mImg" src="" alt="">
+            <button class="m-nav prev" id="mPrev" type="button" aria-label="이전 도판" data-i18n-attr="aria-label:mPrevAria">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg>
+            </button>
+            <button class="m-nav next" id="mNext" type="button" aria-label="다음 도판" data-i18n-attr="aria-label:mNextAria">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg>
+            </button>
+          </div>
+          <figcaption class="m-cap"><span id="mCap"></span><span class="cnt" id="mCnt">1 / 1</span></figcaption>
+          <div class="m-thumbs" id="mThumbs" aria-label="도판 목록" data-i18n-attr="aria-label:mThumbsAria"></div>
+        </figure>
+
+        <dl class="m-facts" id="mFacts"></dl>
+
+        <div class="m-body">
+          <h3 id="mDetailTitle"></h3>
+          <p class="m-lead" id="mLead"></p>
+          <p class="m-summary" id="mSummary"></p>
+          <div class="m-points" id="mPoints"></div>
+        </div>
+
+        <div class="m-foot">
+          <button class="m-jump" type="button" id="mJumpPrev" aria-label="이전 작품" data-i18n-attr="aria-label:mJumpPrevAria"><span aria-hidden="true">←</span> <span id="mJumpPrevT">이전 작품</span></button>
+          <button class="m-jump next" type="button" id="mJumpNext" aria-label="다음 작품" data-i18n-attr="aria-label:mJumpNextAria"><span id="mJumpNextT">다음 작품</span> <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- 언어 설정 (기본 한국어, 선택은 localStorage에 저장) ---------- */
+  var LANG_KEY = "diopresent-lang";
+  var lang = "ko";
+  try{
+    var savedLang = localStorage.getItem(LANG_KEY);
+    if(savedLang === "en" || savedLang === "ko") lang = savedLang;
+  }catch(e){}
+
+  var UI = {
+    ko: {
+      copied: "복사됨",
+      copyFallback: "길게 눌러 복사해 주세요",
+      copiedDefault: "복사되었습니다",
+      cardAria: function(no, title){ return "P." + no + " " + title + " 상세 보기"; },
+      expAria: function(y, title){ return y + " " + title + " 상세 보기"; },
+      thumbAria: function(n, cap){ return n + "번째 도판: " + cap; }
+    },
+    en: {
+      copied: "Copied",
+      copyFallback: "Press and hold to copy",
+      copiedDefault: "Copied",
+      cardAria: function(no, title){ return "P." + no + " " + title + " — view details"; },
+      expAria: function(y, title){ return y + " " + title + " — view details"; },
+      thumbAria: function(n, cap){ return "Plate " + n + ": " + cap; }
+    }
+  };
+
+  var PROJECTS = [
+    {
+      id:"p01", no:"01", en:"Care & Wellness", cat:"돌봄·교육", tags:["care","award"],
+      title:"안성시 공공산후조리원 건립공사",
+      short:"안성시 공공산후조리원",
+      tagline:"건강한 회복과 가족의 시간을 품는 공공 돌봄 건축",
+      year:"2025", result:"설계공모 당선", resultFull:"2025 설계공모 당선(공동수행)", resultKind:"award", area:"약 1,820㎡",
+      summary:"산모실의 남향 배치와 안성천 조망, 치유 정원 및 휴게 공간을 계획했습니다.",
+      detailTitle:"안성천을 향해 열린 치유의 마당",
+      lead:"산모의 회복과 안전한 일상을 중심으로 배치와 동선을 계획",
+      facts:[["사업·결과","2025 설계공모 당선(공동수행)"],["공동 설계","건축사사무소 해움"],["규모","지하 1층 / 지상 4층"],["연면적(계획)","약 1,820㎡"]],
+      points:[
+        ["배치 계획","북측 주차, 남측 안성천과 정원. 차량과 보행 진입을 분리하고, 안성천을 조망하는 휴게 공간과 외부 정원을 구성했습니다. 프라이버시와 감염 관리를 함께 고려한 동선으로 회복 중심의 공간을 제안합니다."],
+        ["공용 공간","B1F 식당은 휠체어 이용을 고려한 식사 공간과 배식대, 열린 창가 좌석을 배치했습니다. 2F 힐링라운지 & 북카페는 독서와 휴식을 함께 즐길 수 있도록 다양한 좌석과 창가 공간을 구성했습니다."],
+        ["돌봄 공간","1F 신생아실은 넓은 작업대와 수납 공간, 부드러운 간접 조명으로 돌봄 환경을 구성합니다. 1F 수유실은 휠체어 접근형 가구와 편안한 휴게 좌석을 계획했습니다."],
+        ["산모실","일반 산모실은 부드러운 색채와 간접 조명, 창가 휴식 공간으로 안정적인 회복 환경을 구성합니다. 장애인 산모실은 하부가 열린 세면 공간과 휴게용 소파, 침대 옆 이동 공간과 휠체어 사용을 고려한 화장대 배치로 편의를 높였습니다."]
+      ],
+      images:[
+        ["../assets/img/p01_main.jpg","최종 설계 투시도"],
+        ["../assets/img/p01_d1.jpg","배치 계획 — 북측 주차, 남측 안성천과 정원"],
+        ["../assets/img/p01_d2.jpg","치유 정원"],
+        ["../assets/img/p01_d3.jpg","휴게 테라스"],
+        ["../assets/img/p01_d4.jpg","B1F 식당"],
+        ["../assets/img/p01_d5.jpg","2F 힐링라운지 & 북카페"],
+        ["../assets/img/p01_d6.jpg","1F 신생아실"],
+        ["../assets/img/p01_d7.jpg","1F 수유실"],
+        ["../assets/img/p01_d8.jpg","일반 산모실"],
+        ["../assets/img/p01_d9.jpg","장애인 산모실 — 거실"],
+        ["../assets/img/p01_d10.jpg","장애인 산모실 — 침실"]
+      ]
+    },
+    {
+      id:"p02", no:"02", en:"Civic Infrastructure", cat:"생활·주거", tags:["life","award"],
+      title:"인천부평6동 우체국 건립공사",
+      short:"인천부평6동 우체국",
+      tagline:"도시의 일상에 연결되는 생활 밀착형 공공시설",
+      year:"2024", result:"제안공모 당선", resultFull:"2024 제안공모 당선(공동수행)", resultKind:"award", area:"626.98㎡",
+      summary:"우편 서비스와 고객 편의, 업무 및 물류 운영을 함께 고려한 공간 구성.",
+      detailTitle:"고객과 물류의 흐름을 나누는 운영 계획",
+      lead:"업무 효율과 시민 이용 편의를 함께 고려한 입체적인 공간 구성",
+      facts:[["사업·결과","2024 제안공모 당선(공동수행)"],["건축 공동설계","상상나눔"],["규모","지상 2층"],["연면적","626.98㎡"]],
+      points:[
+        ["고객 접근","전면 외부 공간과 연결되는 이용자 진입"],
+        ["업무 동선","고객·직원·물류 흐름 분리"],
+        ["층별 활용","1층 우편 업무, 2층 임대 공간 및 옥상 정원"]
+      ],
+      images:[
+        ["../assets/img/p02_main.jpg","최종 설계 투시도"],
+        ["../assets/img/p02_d1.jpg","1층 평면도 — 고객 및 업무 공간"],
+        ["../assets/img/p02_d2.jpg","입체 공간 구성"]
+      ]
+    },
+    {
+      id:"p03", no:"03", en:"Education & Community", cat:"돌봄·교육", tags:["care","award"],
+      title:"한국우진학교 별관 교사동 및 주차장 신축공사",
+      short:"한국우진학교 별관 교사동",
+      tagline:"안전한 통학과 열린 교육 환경, 지역사회와 소통하는 학교",
+      year:"2021", result:"제안공모 당선", resultFull:"2021 제안공모 당선(공동수행)", resultKind:"award", area:"4,782㎡",
+      summary:"장애학생의 교육·치유 활동과 안전한 보행, 지역 주민과의 교류를 고려한 계획.",
+      detailTitle:"열린 교육 공간과 안전한 학교",
+      lead:"명쾌한 보차분리와 기존 교사동 연계, 학생의 휴식과 치유를 고려한 계획",
+      facts:[["사업·결과","2021 제안공모 당선(공동수행)"],["공동 수행","목양건축"],["연면적(제출안)","4,782㎡"],["대지면적","10,204㎡"]],
+      points:[
+        ["배치 계획","기존 교사동과 증축동을 연계한 배치. 열린 진입 공간과 옥상 하늘공원을 계획했습니다."],
+        ["열린 진입 공간","보행자와 차량 진입을 분리하고, 기존 교사동과 연결되는 사이마당을 두었습니다."],
+        ["하늘 공원","학생의 운동·휴식과 지역의 이용 편의를 함께 고려했습니다."]
+      ],
+      images:[
+        ["../assets/img/p03_main.jpg","제안공모 당선안 조감도"],
+        ["../assets/img/p03_d1.jpg","배치 계획 — 기존 교사동과 증축동 연계"],
+        ["../assets/img/p03_d2.jpg","열린 진입 공간"],
+        ["../assets/img/p03_d3.jpg","하늘 공원"]
+      ]
+    },
+    {
+      id:"p04", no:"04", en:"Youth & Community", cat:"체육·문화", tags:["sport","prize"],
+      title:"무주청년문화센터 건립공사",
+      short:"무주청년문화센터",
+      tagline:"문화·교류·주거 기능을 연결하여 청년의 일상과 지역의 활력을 담는 복합시설",
+      year:"2026", result:"제안공모 3위 입상", resultFull:"2026 제안공모 3위 입상", resultKind:"prize", area:"2,127.25㎡",
+      summary:"무주 및 무주제2농공단지 청년문화센터 제안공모 — 문화·교류·주거 기능을 연결하여 청년의 일상과 지역의 활력을 담는 복합시설을 제안합니다.",
+      detailTitle:"두 개의 볼륨, 하나의 마당",
+      lead:"반디마루와 무주별채를 연결하는 반딧불 마당 — 지역에 열리고, 생활은 보호받는 공간",
+      facts:[["사업·결과","2026 제안공모 3위 입상"],["규모","지하 1층 / 지상 4층"],["연면적(계획)","2,127.25㎡"],["청년 기숙사","26실"]],
+      points:[
+        ["배치 및 계획 개념","문화시설과 주거동을 분리해 영역성을 확보하고 중심 마당으로 연결합니다. 공공 이용과 주거 진입을 나누고, 남향 배치와 하천 조망을 고려합니다."],
+        ["입체적 연결","정면 투시도는 문화센터와 기숙사 사이의 마당 및 층별 연결 공간을, 단면 투시도는 저층 문화 공간과 상부 주거 시설, 옥상 휴게 공간의 관계를 보여줍니다."],
+        ["개별성과 공동체","4~5실 단위로 공동생활 공간을 계획해 청년의 일상적 교류를 돕습니다."],
+        ["열린 휴식","남향의 주거 공간과 옥상 별빛마루를 마련하여 일상 속 휴식과 풍경의 접점을 제안합니다."]
+      ],
+      images:[
+        ["../assets/img/p04_main.jpg","제안공모 3위 입상안 투시도"],
+        ["../assets/img/p04_d1.jpg","배치 및 계획 개념"],
+        ["../assets/img/p04_d2.jpg","계획 개념 다이어그램"],
+        ["../assets/img/p04_d3.jpg","정면 투시도 — 문화센터와 기숙사 사이의 마당"],
+        ["../assets/img/p04_d4.jpg","단면 투시도 — 저층 문화 공간과 상부 주거"],
+        ["../assets/img/p04_d5.jpg","제안공모 평면 계획"]
+      ]
+    },
+    {
+      id:"p05", no:"05", en:"Urban Mobility", cat:"생활·주거", tags:["life","prize"],
+      title:"하안동 철골주차장 재건축공사",
+      short:"하안동 철골주차장",
+      tagline:"광명 하안동 중심 상업지구의 공영주차장과 업무·근린생활 복합시설",
+      year:"2024", result:"설계공모 입상", resultFull:"2024 설계공모 입상", resultKind:"prize", area:"7,093.21㎡",
+      summary:"상업지구의 생활 기반 시설에 업무 공간과 옥상 정원을 결합한 제안.",
+      detailTitle:"스마트 큐브, 도시를 잇는 주차 플랫폼",
+      lead:"상업지구의 생활 기반 시설에 업무 공간과 옥상 정원을 결합한 제안",
+      facts:[["사업·결과","2024 설계공모 입상"],["발주처","광명도시공사"],["규모","지상 8층"],["연면적(제출안)","7,093.21㎡"],["대지면적","1,092.91㎡(제출안)"],["계획 주차대수","98대"]],
+      points:[
+        ["도시 경관과 열린 저층부","보행자 눈높이에 맞춘 개방적인 저층부와 개구부 패턴으로 상업 가로에 대응합니다."],
+        ["유연한 공간 구성","업무층의 가변성을 고려하고 옥상 정원과 휴식 공간을 마련해 복합시설의 활용도를 높입니다."],
+        ["보행과 차량의 분리","주차 진입과 보행 접근을 분리해 이용자의 안전성을 고려합니다."],
+        ["순환형 주차 계획","지상 1~6층에 주차 98대를 계획합니다."],
+        ["복합 용도","1층 근린생활시설과 7~8층 업무시설을 배치합니다."]
+      ],
+      images:[
+        ["../assets/img/p05_main.jpg","설계공모 입상안 투시도"],
+        ["../assets/img/p05_d1.jpg","입상안 조감도 — 업무층과 옥상 정원"],
+        ["../assets/img/p05_d2.jpg","설계공모 배치도 및 계획 개념"]
+      ]
+    },
+    {
+      id:"p06", no:"06", en:"Rural Housing", cat:"생활·주거", tags:["life","prize"],
+      title:"무주군 귀농귀촌 임시거주시설 건립공사",
+      short:"무주군 귀농귀촌 임시거주시설",
+      tagline:"예비 귀농귀촌인의 정착을 돕는 마을형 공동주거",
+      year:"2024", result:"설계공모 2위 입상", resultFull:"2024 설계공모 2위 입상", resultKind:"prize", area:"1,170.18㎡",
+      summary:"마당과 텃밭이 이어지는 열린 마을 — Living Edge: 거주와 생산, 커뮤니티의 연결.",
+      detailTitle:"마당과 텃밭이 이어지는 열린 마을",
+      lead:"Living Edge: 거주와 생산, 커뮤니티의 연결",
+      facts:[["사업·결과","2024 설계공모 2위 입상"],["발주처","무주군"],["규모","지상 2층"],["연면적(제출안)","1,170.18㎡"],["대지면적","8,866㎡"],["주거세대","16세대"]],
+      points:[
+        ["거주와 생산의 연결","주거동 사이에 앞마당과 뒷마당을 두고, 커뮤니티센터에서 텃밭으로 이어지는 보행 가로를 계획합니다."],
+        ["마을의 경계 열기","서측 가로와 공동시설을 연결하고, 주거동 사이에 바람길과 덕유산을 향한 조망을 확보하도록 계획합니다."],
+        ["이웃과 만나는 마당","안마당과 사이마당, 외부 데크를 연계해 자연스러운 교류를 유도합니다."],
+        ["농촌 생활에 맞춘 평면","가구 특성에 따른 창업·귀농·신혼·농촌체험형 주거와 농기구 수납 및 클린존을 제안합니다."]
+      ],
+      images:[
+        ["../assets/img/p06_main.jpg","설계공모 2위 입상안 조감도"],
+        ["../assets/img/p06_d1.jpg","배치도 — 주거 클러스터, 커뮤니티센터, 텃밭"],
+        ["../assets/img/p06_d2.jpg","주거동과 마당 — 데크, 안마당, 사이마당"],
+        ["../assets/img/p06_d3.jpg","주거 유형별 평면 계획"]
+      ]
+    },
+    {
+      id:"p07", no:"07", en:"Sports & Community", cat:"체육·문화", tags:["sport","prize"],
+      title:"서산팔봉 국민체육센터 건립공사",
+      short:"서산팔봉 국민체육센터",
+      tagline:"함께 누리는 팔봉(八峰), 자연과 생활체육이 만나는 마을 거점",
+      year:"2024", result:"설계공모 3위 입상", resultFull:"2024 설계공모 3위 입상", resultKind:"prize", area:"992.58㎡",
+      summary:"팔봉산과 마을의 풍경을 배경으로, 생활체육과 주민 교류를 연결하는 공공시설을 제안합니다.",
+      detailTitle:"마을과 연결되는 열린 체육시설",
+      lead:"보행 접근과 건물의 독립적 운영을 고려한 배치",
+      facts:[["사업·결과","2024 설계공모 3위 입상"],["발주처","서산시"],["규모","지상 1층"],["연면적(제출안)","992.58㎡"],["대지면적","2,732㎡"],["주차 계획","26대"]],
+      points:[
+        ["마을의 일상과 연결","전면의 보행 가로와 맞이마당을 이어 주민이 편리하게 접근하도록 계획합니다."],
+        ["보행과 차량 동선의 분리","주출입과 주차장 진입을 구분하고, 외부 휴게 공간을 배치하여 이용 편의와 안전을 고려합니다."],
+        ["주변 경관과 자연의 연계","건강마당과 외부 녹지를 연결해 활동과 휴식이 함께 이루어지는 장소를 계획합니다."],
+        ["다목적 체육관","배드민턴 4면을 수용하는 564㎡ 규모의 체육 공간을 계획합니다."],
+        ["복합 생활체육","스크린골프장과 마주침 공간을 가까이 배치하여 생활체육과 일상 교류를 지원합니다."],
+        ["향후 증축을 고려한 계획","기능별 분리와 동선 계획을 통해 장래 수요에 대응할 수 있도록 제안합니다."]
+      ],
+      images:[
+        ["../assets/img/p07_main.jpg","설계공모 3위 입상안 정면 투시도"],
+        ["../assets/img/p07_d1.jpg","배치도 — 맞이마당과 건강마당"],
+        ["../assets/img/p07_d2.jpg","지상 1층 평면도"]
+      ]
+    },
+    {
+      id:"p08", no:"08", en:"Worker Housing", cat:"생활·주거", tags:["life","prize"],
+      title:"양구군 일자리원정센터 건립공사",
+      short:"양구군 일자리원정센터",
+      tagline:"삼삼오오, 공유 거실을 중심으로 관계를 만드는 근로자 기숙사",
+      year:"2025", result:"제안공모 입상", resultFull:"2025 제안공모 입상", resultKind:"prize", area:"1,991.86㎡",
+      summary:"매스를 나누어 자연의 흐름을 끌어들이고, 5~6명이 사용하는 공유 거실을 통해 소규모 공동체를 제안합니다.",
+      detailTitle:"자연과 생활을 이어 주는 선형 배치",
+      lead:"산업단지의 근로자 동선과 하천·산지 경관을 함께 고려",
+      facts:[["사업·결과","2025 제안공모 입상"],["발주처","양구군"],["규모","지상 4층"],["연면적(제출안)","1,991.86㎡"],["대지면적","2,015㎡"],["숙소","54실"],["주차 계획","13대"]],
+      points:[
+        ["경관을 향해 열린 매스","선형으로 배치한 숙소 사이에 틈을 두어 바람과 조망을 확보하도록 계획합니다."],
+        ["일상의 마당과 산책로","건강마당과 행사마당을 산책로로 연결하고, 보행과 차량의 진입을 구분합니다."],
+        ["기본형 숙소 22.32㎡","휴식·학습·위생 공간을 분리하여 근로자의 생활 편의를 고려합니다."],
+        ["소규모 커뮤니티","각 층의 공유 거실을 통해 5~6인 그룹의 교류가 자연스럽게 이루어지도록 계획합니다."]
+      ],
+      images:[
+        ["../assets/img/p08_main.jpg","제안공모 입상안 정면 이미지"],
+        ["../assets/img/p08_d1.jpg","배치도 — 산책로, 건강마당, 진입마당, 잔디마당"],
+        ["../assets/img/p08_d2.jpg","지상 2층 평면도 — 개인 숙소, 공유 거실, 공용 주방"],
+        ["../assets/img/p08_d3.jpg","기본형 숙소 단위 모델"]
+      ]
+    },
+    {
+      id:"p09", no:"09", en:"Culture & Mobility", cat:"체육·문화", tags:["sport","prize"],
+      title:"횡성 이모빌리티 복합문화커뮤니티시설 건립공사",
+      short:"횡성 이모빌리티 복합문화커뮤니티시설",
+      tagline:"산업의 활력과 건강·문화·여가가 공존하는 열린 커뮤니티 플랫폼",
+      year:"2026", result:"설계공모 2위 입상", resultFull:"2026 설계공모 2위 입상", resultKind:"prize", area:"2,075.45㎡",
+      summary:"경관 녹지와 이모빌리티 스퀘어, 중앙 이음마당을 연결하는 전면 경관 — 자연을 잇고 미래를 담는 열린 풍경.",
+      detailTitle:"자연을 잇고 미래를 담는 열린 풍경",
+      lead:"경관 녹지와 이모빌리티 스퀘어, 중앙 이음마당을 연결하는 전면 경관",
+      facts:[["사업·결과","2026 설계공모 2위 입상"],["발주처","횡성군"],["규모","지상 2층"],["연면적(제출안)","2,075.45㎡"],["대지면적","8,421㎡"],["주차 계획","48대"]],
+      points:[
+        ["지형을 활용한 진입","기존 4m 단차를 활용해 1층과 2층에 독립적인 접근 레벨을 계획합니다."],
+        ["명확한 기능별 조닝","건강체육·복합문화동과 기업지원동을 나누고 중앙 마당으로 연결합니다."],
+        ["보행과 차량의 분리","보행 진입과 차량 주차 동선을 분리하여 접근성을 고려합니다."],
+        ["이음마당","지형 차를 이용한 계단식 스탠드를 통해 휴게와 교류를 유도합니다."],
+        ["이모빌리티 스퀘어","경관 녹지와 연계되는 행사·여가 공간을 계획합니다."],
+        ["다채로운 외부 경험","환영마당과 향기마당을 통해 진입과 휴식을 연결합니다."],
+        ["1F 건강체육 및 생활지원","아쿠아힐링풀, 스마트건강관리, 북카페, 민원센터 및 편의시설"],
+        ["2F 복합문화 및 기업지원","실내·스크린 스포츠, 헬스장, GX룸, 공유오피스 및 코워킹공간"]
+      ],
+      images:[
+        ["../assets/img/p09_main.jpg","2026 설계공모 2위 입상안 투시도"],
+        ["../assets/img/p09_d1.jpg","전면 투시도 — 2026 설계공모 2위 입상안"],
+        ["../assets/img/p09_d2.jpg","배치도 — 지형을 따라 연결되는 두 개의 진입 레벨"],
+        ["../assets/img/p09_d3.jpg","외부 공간 계획 — 이음마당·스퀘어·환영마당·향기마당"],
+        ["../assets/img/p09_d4.jpg","1F — 건강체육 및 생활지원"],
+        ["../assets/img/p09_d5.jpg","2F — 복합문화 및 기업지원"]
+      ]
+    },
+    {
+      id:"p10", no:"10", en:"Senior Care", cat:"돌봄·교육", tags:["care"],
+      title:"인천동구 구립요양원 건립공사",
+      short:"인천동구 구립요양원",
+      tagline:"마실길 — 일상의 존엄을 회복하는 가정적 치유 마을",
+      year:"2026", result:"설계공모 응모 · 5위", resultFull:"2026 설계공모 응모 · 5위", resultKind:"entry", area:"3,449.94㎡",
+      summary:"두 개의 중정과 공원으로 열린 공간을 중심으로 자연스럽게 산책하고 교류하는 요양 환경을 제안합니다.",
+      detailTitle:"치유의 순환, 공원과 공존하는 요양원",
+      lead:"중정과 마실마당을 연결해 일상의 이동과 휴식을 지원",
+      facts:[["사업·결과","2026 설계공모 응모 · 5위"],["발주처","인천광역시 동구"],["규모","지하 1층 · 지상 3층"],["신축 연면적(제출안)","3,449.94㎡"],["전체 대지면적","4,959㎡"],["주차 계획(전체)","41대"]],
+      points:[
+        ["중정과 공원으로 열린 치유 환경","두 개의 중정으로 자연 채광과 환기를 유도하고, 공원 경관과 사계절의 변화를 공간으로 끌어들입니다."],
+        ["공원과의 소통을 고려한 배치","매스를 분절하여 어린이교통공원으로 열린 마실마당과 연결마당을 계획합니다."],
+        ["거주 클러스터","요양실에 인접한 담소 공간과 공동 거실을 분산 배치합니다."],
+        ["순환형 마실길","중정 주변으로 연결된 보행로를 통해 산책과 휴식을 지원합니다."],
+        ["빛과 바람을 고려한 평면","공원 조망과 중정의 채광·맞통풍을 고려합니다."]
+      ],
+      images:[
+        ["../assets/img/p10_main.jpg","설계공모 응모안 조감도"],
+        ["../assets/img/p10_d1.jpg","중정과 공원으로 열린 치유 환경"],
+        ["../assets/img/p10_d2.jpg","공원과의 소통을 고려한 배치"],
+        ["../assets/img/p10_d3.jpg","지상 2층 평면도 — 중정 중심의 순환형 워킹 레일"]
+      ]
+    },
+    {
+      id:"p11", no:"11", en:"Sports & Community", cat:"체육·문화", tags:["sport","award"],
+      title:"갈말 전천후 게이트볼장 건립공사",
+      short:"갈말 전천후 게이트볼장",
+      tagline:"공원에서 이어지는 열린 커뮤니티 체육시설",
+      year:"2025", result:"간이설계공모 당선", resultFull:"2025 간이설계공모 당선(공동수행)", resultKind:"award", area:"1,866.35㎡",
+      summary:"전천후 게이트볼장 2면, GX룸과 행사장, 실외 연습장을 연계해 지역의 생활체육과 소통을 지원합니다.",
+      detailTitle:"공원 보행축을 연결하는 생활체육 공간",
+      lead:"공원과 체육시설 사이의 열린 마당, 이용자 중심의 동선과 프로그램을 계획",
+      facts:[["사업·결과","2025 간이설계공모 당선(공동수행)"],["공동 수행","상상나눔"],["규모","지상 1층"],["연면적(제출안)","1,866.35㎡"]],
+      points:[
+        ["배치 계획","인접 공원의 보행축을 받아들이고, 차량 동선과 분리된 안전한 접근로를 계획했습니다."],
+        ["1F 생활체육 및 행사·휴게 공간","전천후 게이트볼장 2면과 GX룸·행사장·간이 연습장·휴게 공간을 연결합니다."]
+      ],
+      images:[
+        ["../assets/img/p11_main.jpg","간이설계공모 당선안 투시도"],
+        ["../assets/img/p11_d1.jpg","배치 계획 — 공원과 연결되는 진입마당"],
+        ["../assets/img/p11_d2.jpg","1F — 생활체육 및 행사·휴게 공간"]
+      ]
+    },
+    {
+      id:"p12", no:"12", en:"Sports & Community", cat:"체육·문화", tags:["sport","prize"],
+      title:"양평 반다비 체육센터 건립공사",
+      short:"양평 반다비 체육센터",
+      tagline:"양평 별곡 — 장애인과 비장애인이 함께 어우러지는 공간",
+      year:"2025", result:"가작(입상)", resultFull:"2025 가작(입상)", resultKind:"prize", area:"2,585.71㎡",
+      summary:"다목적 체육관과 수중 운동실, 체력 단련실을 연결하고 열린 마당과 테라스로 교류를 확장합니다.",
+      detailTitle:"마당과 테라스가 이어지는 공동체",
+      lead:"열린 외부 공간으로 생활체육과 일상적 교류를 연결하는 입체적 공간 구성",
+      facts:[["사업·결과","2025 가작(입상)"],["공동 수행","해움"],["규모","지하 1층 · 지상 2층"],["연면적(제출안)","2,585.71㎡"]],
+      points:[
+        ["정면 조감도 · 어울림마당","전면 어울림마당과 행사마당, 테라스가 체육시설의 활동을 외부로 확장합니다."],
+        ["측면 조감도 · 지형과 옥상정원","경사지에 순응하는 단계적 매스와 옥상정원으로 주변 자연과 연결합니다."],
+        ["배치 계획","인접 공원 및 주거지 보행축을 연계하고 차량·버스 순환 동선을 분리합니다."],
+        ["1F 이용자 중심의 공간 계획","주요 다목적 체육관과 수중 운동실을 1층에 배치해 접근성을 높입니다."]
+      ],
+      images:[
+        ["../assets/img/p12_main.jpg","건축설계공모 입상안 투시도"],
+        ["../assets/img/p12_d1.jpg","정면 조감도 — 어울림마당"],
+        ["../assets/img/p12_d2.jpg","측면 조감도 — 지형과 옥상정원"],
+        ["../assets/img/p12_d3.jpg","배치 계획 — 보차분리와 열린 마당"],
+        ["../assets/img/p12_d4.jpg","1F — 이용자 중심의 공간 계획"]
+      ]
+    }
+  ];
+
+  var EXPERIENCE = [
+    ["2026","횡성이모빌리티 복합문화커뮤니티시설 건립공사","발주처 횡성군","2위 입상","p09"],
+    ["2026","인천동구 구립요양원 건립공사","발주처 인천광역시 동구","설계공모 응모 · 5위","p10"],
+    ["2026","무주 및 무주제2농공단지 청년문화센터 건립공사","발주처 무주군","3위 입상","p04"],
+    ["2025","양구군 일자리원정센터 건립공사","발주처 양구군","제안공모 입상","p08"],
+    ["2025","양평 반다비 체육센터 건립공사","공동참여 건축사사무소 해움","가작(입상)","p12"],
+    ["2025","안성시 공공산후조리원 건립공사","공동참여 건축사사무소 해움","설계공모 당선(공동수행)","p01"],
+    ["2025","갈말 전천후 게이트볼장 건립공사","공동수행 상상나눔","간이설계공모 당선(공동수행)","p11"],
+    ["2024","인천부평6동 우체국 건립공사","건축공동설계 상상나눔","제안공모 당선(공동수행)","p02"],
+    ["2024","서산팔봉 국민체육센터 건립공사","발주처 서산시","3위 입상","p07"],
+    ["2024","무주군 귀농귀촌 임시거주시설 건립공사","발주처 무주군","2위 입상","p06"],
+    ["2024","하안동 철골주차장 재건축공사","발주처 광명도시공사","설계공모 입상","p05"],
+    ["2021","한국우진학교 별관 교사동 및 주차장 신축공사","공동수행 목양건축","제안공모 당선(공동수행)","p03"]
+  ];
+
+  /* ---------- 영어 번역 (EXPERIENCE · PROJECTS) ---------- */
+  var EXP_EN = {
+    p09: { t: "Hoengseong E-Mobility Cultural & Community Complex", c: "Client: Hoengseong County", r: "2nd Prize" },
+    p10: { t: "Incheon Dong-gu Public Nursing Home", c: "Client: Dong-gu, Incheon", r: "Competition entry · 5th place" },
+    p04: { t: "Muju & Muju 2nd Agro-Industrial Complex Youth Cultural Center", c: "Client: Muju County", r: "3rd Prize" },
+    p08: { t: "Yanggu Job Expedition Center", c: "Client: Yanggu County", r: "Invited proposal, awarded" },
+    p12: { t: "Yangpyeong Bandabi Sports Center", c: "Collaborating firm: Haeu Architectural Office", r: "Honourable Mention" },
+    p01: { t: "Anseong Public Postpartum Care Center", c: "Collaborating firm: Haeu Architectural Office", r: "Design Competition Winner (joint entry)" },
+    p11: { t: "Galmal All-Weather Gateball Court", c: "Joint entry: Sangsang Nanum", r: "Simplified competition Winner (joint entry)" },
+    p02: { t: "Incheon Bupyeong 6-dong Post Office", c: "Joint design: Sangsang Nanum", r: "Invited proposal Winner (joint entry)" },
+    p07: { t: "Seosan Palbong Public Sports Center", c: "Client: Seosan City", r: "3rd Prize" },
+    p06: { t: "Muju County Temporary Housing for Returning Farmers", c: "Client: Muju County", r: "2nd Prize" },
+    p05: { t: "Haan-dong Steel Parking Structure Reconstruction", c: "Client: Gwangmyeong Urban Corporation", r: "Competition, awarded" },
+    p03: { t: "Korea Woojin School Annex & Parking Structure", c: "Joint entry: Mokyang Architecture", r: "Invited proposal Winner (joint entry)" }
+  };
+
+  var PROJECT_EN = {
+    p01: {
+      title: "Anseong Public Postpartum Care Center",
+      short: "Anseong Postpartum Care Center",
+      tagline: "Public care architecture embracing healthy recovery and family time",
+      result: "Competition Winner",
+      resultFull: "2025 Design Competition Winner (joint entry)",
+      area: "approx. 1,820㎡",
+      summary: "South-facing maternity rooms overlooking the Anseongcheon stream, a healing garden and rest areas were planned.",
+      detailTitle: "A healing courtyard open to the Anseongcheon",
+      lead: "Layout and circulation planned around recovery and safe daily life for mothers",
+      facts: [
+        ["Project & result", "2025 Design Competition Winner (joint entry)"],
+        ["Joint design", "Haeu Architectural Office"],
+        ["Scale", "1 basement / 4 above ground"],
+        ["Gross floor area (planned)", "approx. 1,820㎡"]
+      ],
+      points: [
+        ["Site layout", "Parking to the north, the Anseongcheon stream and gardens to the south. Vehicle and pedestrian access are separated, with rest areas overlooking the stream and an outdoor garden. Circulation considers both privacy and infection control, proposing a recovery-centred space."],
+        ["Shared spaces", "The B1F dining hall provides wheelchair-friendly dining areas, a serving counter and open window seating. The 2F healing lounge and book café offers varied seating and window spots for reading and rest."],
+        ["Care spaces", "The 1F nursery is arranged with wide worktops, storage and soft indirect lighting. The 1F nursing room has wheelchair-accessible furniture and comfortable rest seating."],
+        ["Maternity rooms", "Standard maternity rooms create a calm recovery environment with soft colours, indirect lighting and window-side rest areas. Accessible rooms add open-under washbasins, lounge sofas, bedside transfer space and wheelchair-friendly vanity desks."]
+      ],
+      images: [
+        "Final design rendering",
+        "Site layout — parking to the north, Anseongcheon and gardens to the south",
+        "Healing garden",
+        "Rest terrace",
+        "B1F dining hall",
+        "2F healing lounge & book café",
+        "1F nursery",
+        "1F nursing room",
+        "Standard maternity room",
+        "Accessible maternity room — living area",
+        "Accessible maternity room — bedroom"
+      ]
+    },
+    p02: {
+      title: "Incheon Bupyeong 6-dong Post Office",
+      short: "Bupyeong 6-dong Post Office",
+      tagline: "A community-oriented public facility connected to everyday city life",
+      result: "Invited Proposal Winner",
+      resultFull: "2024 Invited Proposal Winner (joint entry)",
+      area: "626.98㎡",
+      summary: "A spatial layout that considers postal services, customer convenience, and staff and logistics operations together.",
+      detailTitle: "An operational plan separating customer and logistics flows",
+      lead: "A three-dimensional layout balancing operational efficiency and public convenience",
+      facts: [
+        ["Project & result", "2024 Invited Proposal Winner (joint entry)"],
+        ["Joint architectural design", "Sangsang Nanum"],
+        ["Scale", "2 above ground"],
+        ["Gross floor area", "626.98㎡"]
+      ],
+      points: [
+        ["Customer access", "User entrance connected to the front outdoor space"],
+        ["Workflow", "Separate flows for customers, staff and logistics"],
+        ["Floor use", "1F postal services, 2F rental space and rooftop garden"]
+      ],
+      images: [
+        "Final design rendering",
+        "1F floor plan — customer and service areas",
+        "Three-dimensional spatial composition"
+      ]
+    },
+    p03: {
+      title: "Korea Woojin School Annex & Parking Structure",
+      short: "Korea Woojin School Annex",
+      tagline: "Safe commuting, an open learning environment and a school that talks with its community",
+      result: "Invited Proposal Winner",
+      resultFull: "2021 Invited Proposal Winner (joint entry)",
+      area: "4,782㎡",
+      summary: "A plan considering education and therapy activities for students with disabilities, safe walking, and exchange with local residents.",
+      detailTitle: "Open learning spaces and a safe school",
+      lead: "Clear separation of pedestrians and vehicles, linkage to the existing school building, and spaces for students' rest and therapy",
+      facts: [
+        ["Project & result", "2021 Invited Proposal Winner (joint entry)"],
+        ["Joint entry", "Mokyang Architecture"],
+        ["Gross floor area (submitted)", "4,782㎡"],
+        ["Site area", "10,204㎡"]
+      ],
+      points: [
+        ["Site layout", "An annex linked to the existing school building, with an open entrance space and a rooftop sky garden."],
+        ["Open entrance space", "Pedestrian and vehicle access are separated, with an in-between courtyard connecting to the existing building."],
+        ["Sky garden", "Planned for students' exercise and rest as well as convenient use by the local community."]
+      ],
+      images: [
+        "Invited proposal winning entry, aerial view",
+        "Site layout — linking the existing building and the annex",
+        "Open entrance space",
+        "Sky garden"
+      ]
+    },
+    p04: {
+      title: "Muju Youth Cultural Center",
+      short: "Muju Youth Cultural Center",
+      tagline: "A mixed-use facility linking culture, exchange and housing for young people's daily lives and local vitality",
+      result: "Invited Proposal, 3rd Prize",
+      resultFull: "2026 Invited Proposal, 3rd Prize",
+      area: "2,127.25㎡",
+      summary: "Muju and Muju 2nd Agro-Industrial Complex Youth Cultural Center invited proposal — a mixed-use facility linking culture, exchange and housing for young people's daily lives and local vitality.",
+      detailTitle: "Two volumes, one courtyard",
+      lead: "A firefly courtyard linking Bandi-maru and Muju Byeolchae — open to the town, sheltered for daily life",
+      facts: [
+        ["Project & result", "2026 Invited Proposal, 3rd Prize"],
+        ["Scale", "1 basement / 4 above ground"],
+        ["Gross floor area (planned)", "2,127.25㎡"],
+        ["Youth dormitory", "26 rooms"]
+      ],
+      points: [
+        ["Layout and concept", "Cultural facilities and housing are separated for clear zoning and linked by a central courtyard. Public use and residential entry are divided, with south-facing orientation and views of the stream."],
+        ["Three-dimensional connections", "The front rendering shows the courtyard between the cultural centre and dormitory and the floor-by-floor links; the sectional rendering shows the relationship between the lower cultural spaces, upper housing and rooftop rest area."],
+        ["Privacy and community", "Shared living spaces are planned per four to five rooms to encourage everyday exchange among young residents."],
+        ["Open rest", "South-facing housing and a rooftop Starlight Terrace (Byeolbit-maru) offer meeting points for rest and views in daily life."]
+      ],
+      images: [
+        "Invited proposal, 3rd Prize entry rendering",
+        "Layout and planning concept",
+        "Planning concept diagram",
+        "Front rendering — courtyard between the cultural centre and dormitory",
+        "Sectional rendering — lower cultural spaces and upper housing",
+        "Invited proposal floor plan"
+      ]
+    },
+    p05: {
+      title: "Haan-dong Steel Parking Structure Reconstruction",
+      short: "Haan-dong Steel Parking Structure",
+      tagline: "A public parking structure with office and neighbourhood facilities in central Haan-dong, Gwangmyeong",
+      result: "Design Competition, Awarded",
+      resultFull: "2024 Design Competition, Awarded",
+      area: "7,093.21㎡",
+      summary: "A proposal combining office space and a rooftop garden with everyday infrastructure in a commercial district.",
+      detailTitle: "Smart Cube — a parking platform connecting the city",
+      lead: "A proposal combining office space and a rooftop garden with everyday infrastructure in a commercial district",
+      facts: [
+        ["Project & result", "2024 Design Competition, Awarded"],
+        ["Client", "Gwangmyeong Urban Corporation"],
+        ["Scale", "8 above ground"],
+        ["Gross floor area (submitted)", "7,093.21㎡"],
+        ["Site area", "1,092.91㎡ (submitted)"],
+        ["Planned parking", "98 spaces"]
+      ],
+      points: [
+        ["Urban landscape and open podium", "An open lower level and opening pattern at pedestrian eye level respond to the commercial street."],
+        ["Flexible spaces", "Office floors are planned for flexibility, with a rooftop garden and rest areas raising the usefulness of the mixed-use facility."],
+        ["Separating pedestrians and vehicles", "Parking access and pedestrian approach are separated for user safety."],
+        ["Loop parking plan", "98 parking spaces are planned across floors 1 to 6 above ground."],
+        ["Mixed use", "Neighbourhood facilities on 1F and offices on 7–8F."]
+      ],
+      images: [
+        "Design competition awarded entry rendering",
+        "Awarded entry aerial view — office floors and rooftop garden",
+        "Competition site plan and planning concept"
+      ]
+    },
+    p06: {
+      title: "Muju County Temporary Housing for Returning Farmers",
+      short: "Muju Returning Farmers Housing",
+      tagline: "Village-style co-housing helping prospective newcomers settle in the countryside",
+      result: "Design Competition, 2nd Prize",
+      resultFull: "2024 Design Competition, 2nd Prize",
+      area: "1,170.18㎡",
+      summary: "An open village linking courtyards and garden plots — Living Edge: connecting living, growing and community.",
+      detailTitle: "An open village where courtyards lead to garden plots",
+      lead: "Living Edge: connecting living, growing and community",
+      facts: [
+        ["Project & result", "2024 Design Competition, 2nd Prize"],
+        ["Client", "Muju County"],
+        ["Scale", "2 above ground"],
+        ["Gross floor area (submitted)", "1,170.18㎡"],
+        ["Site area", "8,866㎡"],
+        ["Dwelling units", "16 units"]
+      ],
+      points: [
+        ["Linking living and growing", "Front and back yards sit between housing blocks, with a pedestrian path from the community centre to the garden plots."],
+        ["Opening the village edge", "The west street is linked to shared facilities, with wind corridors between housing blocks and views toward Deogyusan."],
+        ["Courtyards for meeting neighbours", "Inner courtyards, in-between courtyards and outdoor decks are linked to encourage natural exchange."],
+        ["Plans suited to rural life", "Housing types for start-ups, returning farmers, newlyweds and farm stays, with farm tool storage and clean zones."]
+      ],
+      images: [
+        "Design competition, 2nd Prize entry aerial view",
+        "Site plan — housing clusters, community centre, garden plots",
+        "Housing blocks and courtyards — decks, inner and in-between courtyards",
+        "Floor plans by housing type"
+      ]
+    },
+    p07: {
+      title: "Seosan Palbong Public Sports Center",
+      short: "Seosan Palbong Sports Center",
+      tagline: "Palbong (Eight Peaks) shared by all — a village hub where nature meets community sports",
+      result: "Design Competition, 3rd Prize",
+      resultFull: "2024 Design Competition, 3rd Prize",
+      area: "992.58㎡",
+      summary: "Set against Palbongsan and the village landscape, a public facility linking community sports and neighbourly exchange.",
+      detailTitle: "An open sports facility connected to the village",
+      lead: "A layout considering pedestrian access and independent operation of the building",
+      facts: [
+        ["Project & result", "2024 Design Competition, 3rd Prize"],
+        ["Client", "Seosan City"],
+        ["Scale", "1 above ground"],
+        ["Gross floor area (submitted)", "992.58㎡"],
+        ["Site area", "2,732㎡"],
+        ["Planned parking", "26 spaces"]
+      ],
+      points: [
+        ["Connected to village life", "The front pedestrian street connects to a welcoming yard so residents can approach with ease."],
+        ["Separate pedestrian and vehicle routes", "Main entrance and parking access are kept apart, with outdoor rest areas planned for convenience and safety."],
+        ["Connected to the surrounding landscape", "A health yard links to outdoor greenery, creating a place for both activity and rest."],
+        ["Multi-purpose gym", "A 564㎡ sports hall accommodating four badminton courts."],
+        ["Mixed community sports", "A screen golf area and meeting spaces sit close together to support community sports and everyday interaction."],
+        ["Planned for future expansion", "Functional separation and circulation planning let the building respond to future demand."]
+      ],
+      images: [
+        "Design competition, 3rd Prize entry front rendering",
+        "Site plan — welcoming yard and health yard",
+        "1F floor plan"
+      ]
+    },
+    p08: {
+      title: "Yanggu Job Expedition Center",
+      short: "Yanggu Job Expedition Center",
+      tagline: "Workers' housing where shared living rooms build relationships in small groups",
+      result: "Invited Proposal, Awarded",
+      resultFull: "2025 Invited Proposal, Awarded",
+      area: "1,991.86㎡",
+      summary: "Dividing the mass to draw in nature, with shared living rooms for five to six people that form small communities.",
+      detailTitle: "A linear layout connecting nature and daily life",
+      lead: "Considering workers' routes in the industrial complex together with stream and mountain views",
+      facts: [
+        ["Project & result", "2025 Invited Proposal, Awarded"],
+        ["Client", "Yanggu County"],
+        ["Scale", "4 above ground"],
+        ["Gross floor area (submitted)", "1,991.86㎡"],
+        ["Site area", "2,015㎡"],
+        ["Rooms", "54 rooms"],
+        ["Planned parking", "13 spaces"]
+      ],
+      points: [
+        ["A mass open to the landscape", "Gaps between the linear housing blocks secure breezes and views."],
+        ["Everyday yards and walking paths", "A health yard and an event yard are linked by walking paths, with separate pedestrian and vehicle access."],
+        ["Standard room 22.32㎡", "Rest, study and sanitary spaces are separated for workers' convenience."],
+        ["Small communities", "Shared living rooms on each floor let groups of five or six interact naturally."]
+      ],
+      images: [
+        "Invited proposal awarded entry, front view",
+        "Site plan — walking paths, health yard, entrance yard, lawn",
+        "2F floor plan — private rooms, shared living rooms, shared kitchen",
+        "Standard room unit model"
+      ]
+    },
+    p09: {
+      title: "Hoengseong E-Mobility Cultural & Community Complex",
+      short: "Hoengseong E-Mobility Complex",
+      tagline: "An open community platform where industrial vitality meets health, culture and leisure",
+      result: "Design Competition, 2nd Prize",
+      resultFull: "2026 Design Competition, 2nd Prize",
+      area: "2,075.45㎡",
+      summary: "A front landscape linking green space, an e-mobility square and a central linking yard — an open scene connecting nature and the future.",
+      detailTitle: "An open scene linking nature and the future",
+      lead: "A front landscape linking green space, an e-mobility square and a central linking yard",
+      facts: [
+        ["Project & result", "2026 Design Competition, 2nd Prize"],
+        ["Client", "Hoengseong County"],
+        ["Scale", "2 above ground"],
+        ["Gross floor area (submitted)", "2,075.45㎡"],
+        ["Site area", "8,421㎡"],
+        ["Planned parking", "48 spaces"]
+      ],
+      points: [
+        ["Entrances that use the terrain", "Using the existing 4 m level change, independent access levels are planned for 1F and 2F."],
+        ["Clear zoning by function", "The health, sports and culture block and the business support block are separated and linked by the central yard."],
+        ["Separating pedestrians and vehicles", "Pedestrian access and vehicle parking routes are separated for accessibility."],
+        ["Linking yard", "Terraced stands using the level change encourage rest and exchange."],
+        ["E-mobility square", "An event and leisure space linked to the green landscape."],
+        ["Rich outdoor experiences", "A welcoming yard and a fragrance yard connect arrival and rest."],
+        ["1F health, sports and everyday services", "Aqua healing pool, smart health care, book café, civil service centre and amenities"],
+        ["2F culture and business support", "Indoor and screen sports, gym, GX room, shared office and co-working space"]
+      ],
+      images: [
+        "2026 Design Competition, 2nd Prize entry rendering",
+        "Front rendering — 2026 Design Competition, 2nd Prize entry",
+        "Site plan — two access levels following the terrain",
+        "Outdoor spaces — linking yard, square, welcoming yard, fragrance yard",
+        "1F — health, sports and everyday services",
+        "2F — culture and business support"
+      ]
+    },
+    p10: {
+      title: "Incheon Dong-gu Public Nursing Home",
+      short: "Dong-gu Public Nursing Home",
+      tagline: "Masil-gil — a homely healing village restoring the dignity of everyday life",
+      result: "Design Competition entry · 5th place",
+      resultFull: "2026 Design Competition entry · 5th place",
+      area: "3,449.94㎡",
+      summary: "A care environment for natural strolling and exchange, centred on two courtyards and spaces open to the park.",
+      detailTitle: "A cycle of healing — a nursing home coexisting with the park",
+      lead: "Linking the courtyards and Masil yard to support everyday movement and rest",
+      facts: [
+        ["Project & result", "2026 Design Competition entry · 5th place"],
+        ["Client", "Dong-gu, Incheon Metropolitan City"],
+        ["Scale", "1 basement · 3 above ground"],
+        ["New gross floor area (submitted)", "3,449.94㎡"],
+        ["Total site area", "4,959㎡"],
+        ["Planned parking (total)", "41 spaces"]
+      ],
+      points: [
+        ["A healing environment open to courtyards and park", "Two courtyards bring in daylight and ventilation, drawing the park view and the changing seasons into the building."],
+        ["Layout opening to the park", "The mass is broken up to create a Masil yard and a linking yard open toward the children's traffic park."],
+        ["Living clusters", "Chat spaces and shared living rooms are distributed next to the care rooms."],
+        ["Looping Masil-gil", "Walking paths linked around the courtyards support strolling and rest."],
+        ["Plans for light and air", "Floor plans consider park views, courtyard daylight and cross ventilation."]
+      ],
+      images: [
+        "Design competition entry aerial view",
+        "Healing environment open to courtyards and park",
+        "Layout opening to the park",
+        "2F floor plan — courtyard-centred loop walking route"
+      ]
+    },
+    p11: {
+      title: "Galmal All-Weather Gateball Court",
+      short: "Galmal Gateball Court",
+      tagline: "An open community sports facility continuing from the park",
+      result: "Simplified Design Competition Winner",
+      resultFull: "2025 Simplified Design Competition Winner (joint entry)",
+      area: "1,866.35㎡",
+      summary: "Two all-weather gateball courts, a GX room, an event hall and an outdoor practice area support community sports and interaction.",
+      detailTitle: "A community sports space extending the park's pedestrian axis",
+      lead: "An open yard between the park and the sports facility, with user-centred circulation and programmes",
+      facts: [
+        ["Project & result", "2025 Simplified Design Competition Winner (joint entry)"],
+        ["Joint entry", "Sangsang Nanum"],
+        ["Scale", "1 above ground"],
+        ["Gross floor area (submitted)", "1,866.35㎡"]
+      ],
+      points: [
+        ["Site layout", "The layout receives the adjacent park's pedestrian axis and plans safe access separated from vehicles."],
+        ["1F community sports, events and rest", "Two all-weather gateball courts connect with a GX room, event hall, simple practice area and rest space."]
+      ],
+      images: [
+        "Simplified design competition winning entry rendering",
+        "Site layout — entrance yard connected to the park",
+        "1F — community sports, events and rest"
+      ]
+    },
+    p12: {
+      title: "Yangpyeong Bandabi Sports Center",
+      short: "Yangpyeong Bandabi Sports Center",
+      tagline: "Yangpyeong Byeolgok — a place where people with and without disabilities come together",
+      result: "Honourable Mention",
+      resultFull: "2025 Honourable Mention",
+      area: "2,585.71㎡",
+      summary: "A multi-purpose gym, aquatic exercise room and fitness room connect to open yards and terraces that extend social exchange.",
+      detailTitle: "A community joined by yards and terraces",
+      lead: "A three-dimensional plan linking community sports and everyday exchange through open outdoor spaces",
+      facts: [
+        ["Project & result", "2025 Honourable Mention"],
+        ["Joint entry", "Haeu"],
+        ["Scale", "1 basement · 2 above ground"],
+        ["Gross floor area (submitted)", "2,585.71㎡"]
+      ],
+      points: [
+        ["Front aerial view · Harmony yard", "A front harmony yard, event yard and terraces extend the sports centre's activities outdoors."],
+        ["Side aerial view · terrain and rooftop garden", "Stepped masses following the slope and a rooftop garden connect to the surrounding nature."],
+        ["Site layout", "Pedestrian axes from the neighbouring park and housing are linked, and vehicle and bus loops are separated."],
+        ["1F user-centred planning", "The main multi-purpose gym and aquatic exercise room are placed on 1F for better accessibility."]
+      ],
+      images: [
+        "Architectural design competition awarded entry rendering",
+        "Front aerial view — Harmony yard",
+        "Side aerial view — terrain and rooftop garden",
+        "Site layout — pedestrian/vehicle separation and open yard",
+        "1F — user-centred space plan"
+      ]
+    }
+  };
+
+  PROJECTS.forEach(function(p){ if(PROJECT_EN[p.id]) p.i18n = PROJECT_EN[p.id]; });
+
+  /* 최신순(EXPERIENCE 순서: 2026 → 2021) 정렬 및 번호 재부여 */
+  var expOrder = {};
+  EXPERIENCE.forEach(function(e, i){ expOrder[e[4]] = i; });
+  PROJECTS.sort(function(a, b){
+    var ya = parseInt(a.year, 10) || 0, yb = parseInt(b.year, 10) || 0;
+    if(yb !== ya) return yb - ya;
+    return (expOrder[a.id] ?? 99) - (expOrder[b.id] ?? 99);
+  });
+  PROJECTS.forEach(function(p, i){ p.no = String(i + 1).padStart(2, "0"); });
+
+  var byId = {};
+  PROJECTS.forEach(function(p){ byId[p.id] = p; });
+
+  /* ---------- 화면 문자열 영어 사전 (한국어 원문은 DOM에서 읽어 둔다) ---------- */
+  var EN = {
+    pageTitle: "DIO PRESENT Architects",
+    metaDesc: "DIO PRESENT Architects — public and private architecture, interiors and renovation, permits and building legalization, all in one office in Seoul.",
+    brandAria: "DIO PRESENT — Home",
+    branchLink: "DIOPRESENT ENT. <span aria-hidden=\"true\">↗</span>",
+    branchAria: "Go to DIOPRESENT ENT. — entertainment",
+    heroBranch: "DIOPRESENT ENT. — music production &amp; releases <span aria-hidden=\"true\">→</span>",
+    footBranch: "DIOPRESENT ENT. — Entertainment →",
+    navAria: "Main sections",
+    langAria: "Language",
+    heroAlt: "Anseong Public Postpartum Care Center — final design rendering",
+    heroTitle: "From public to private,<br>architecture end to end",
+    heroOfficeName: "DIO PRESENT Architects",
+    heroOfficeSub: "Architecture Office · Seoul",
+    heroMetricsAria: "Office key figures",
+    metric1: "<em>Since</em>In practice",
+    metric2: "<em>Works</em>Featured projects",
+    metric3: "<em>Awards</em>Competition wins",
+    heroCap: "Anseong Public Postpartum Care Center · Final design rendering",
+    contentsAria: "Selected works index",
+    contentsTitle: "Selected Works",
+    contentsLead: "Twelve works from 2021 to 2026, built through public design competitions and invited proposals — care, education, culture and industry, everyday services, sports, urban mobility and housing. Signature projects of an office working across both public and private architecture.",
+    projectsTitle: "Project Archive",
+    projectsLead: "Select a project to view its main rendering, additional plates, an overview and the design concept at a glance.",
+    filterAria: "Project categories",
+    filterAll: "All",
+    filterAward: "Winners",
+    filterPrize: "Prize entries",
+    filterCare: "Care &amp; Education",
+    filterSport: "Sports &amp; Culture",
+    filterLife: "Living &amp; Housing",
+    emptyMsg: "No projects match this filter.",
+    practiceTitle: "Design Attitude",
+    statementTitle: "We find architectural form<br>in the way people use space",
+    statementBody: "Whether public or private, we read a region's landscape and daily life and plan spaces everyone can reach. From architectural design to interiors, renovation, permits and building legalization, we carry the possibilities of a space through to the end.",
+    pillar1Title: "Place and Relationship",
+    pillar1Body: "We take the surrounding streets, greenery and site conditions as the starting point for the layout.",
+    pillar2Title: "Human-centred Usability",
+    pillar2Body: "We read the needs and circulation of each user, planning everyday convenience and safety together.",
+    pillar3Title: "Buildable Design",
+    pillar3Body: "We review construction cost, regulations and maintenance conditions in connection with each design decision.",
+    fieldsTitle: "Fields of Practice",
+    fieldsLead: "We design public and private architecture and cover every stage of design in one office — from interiors and renovation to permits and building legalization.",
+    field1Title: "Public Architecture",
+    field1Body: "Through design competitions and invited proposals, we design public buildings — care, education, sports, culture and everyday service facilities.",
+    field2Title: "Private Architecture",
+    field2Body: "We design new buildings and extensions for detached and multi-family houses, commercial and neighbourhood facilities, and office, hospitality and cultural buildings.",
+    field3Title: "Interior Architecture &amp; Renovation",
+    field3Body: "Our principal, a certified interior designer, leads everything from space planning to finishes, and also handles renovation and change of use for aging buildings.",
+    field4Title: "Legalization of Illegal Buildings",
+    field4Body: "We resolve the legal status of complicated buildings — regularizing violations, responding to enforcement fines, and securing permits for change of use and extension.",
+    field5Title: "Permits &amp; Supervision",
+    field5Body: "We handle building reports and permits, commencement and approval of use, and provide architectural supervision to safeguard construction quality.",
+    portraitAlt: "Portrait of Principal Architect Kim Hyeonjae",
+    pName: "Kim Hyeonjae<small>김현재</small>",
+    pRole: "Principal Architect",
+    credTitle: "Credentials",
+    cred1: "Architect (KIRA) No. 24502",
+    cred2: "Architectural Engineer",
+    cred3: "Interior Designer Certificate (KOSID) ID-2018-00182",
+    currentTitle: "Current Roles",
+    current1: "(Current) Design Competition Jury Member, Gyeonggi Provincial Office of Education",
+    current2: "(Current) Jury Member, Architecture HUB",
+    current3: "Appointed Examiner (written and practical), Interior Designer Qualification Exam",
+    careerTitle: "Career",
+    career1: "Haeu Architectural Office · Archipoa Urban Architecture Co., Ltd. · CAU Architects Co., Ltd. · Haenglim Architecture &amp; Engineering Co., Ltd. · DIO21 Architects Co., Ltd.",
+    processTitle: "Our Design Process",
+    step1Title: "Context Analysis",
+    step1Body: "We read the region and site, the client's brief and the users' needs.",
+    step2Title: "Spatial Strategy",
+    step2Body: "We integrate layout and programme, usability and sense of place.",
+    step3Title: "Technical Review",
+    step3Body: "We review compliance, accessibility, structure, environment and the appropriateness of construction cost.",
+    step4Title: "Design Development",
+    step4Body: "We refine the design through drawings, details and coordination across disciplines.",
+    officeTitle: "DIO PRESENT Architects",
+    officeFoundedDt: "Founded",
+    officeFoundedDd: "January 7, 2021",
+    officeLocationDt: "Location",
+    officeLocationDd: "Room 802, 12 Seungbang 6-gil, Gwanak-gu, Seoul<br>(Namhyeon-dong, Rich Gold Ville)",
+    officePrincipalDt: "Principal",
+    officePrincipalDd: "Kim Hyeonjae, Principal Architect",
+    officePartnersDt: "Collaborating Firms",
+    officePartnersDd: "Haeu Architectural Office · Sangsang Nanum · Mokyang Architecture",
+    awardsTitle: "Selected Design Competitions &amp; Commissions",
+    awardsLead: "Select an entry to open the detailed plates for that project.",
+    contactTitle: "From public to private,<br>everything in architecture",
+    contactPrincipal: "Kim Hyeonjae, Principal Architect",
+    copyEmailLabel: "Copy",
+    toastEmail: "Email address copied",
+    copyAddrLabel: "Copy address",
+    toastAddr: "Address copied",
+    addrText: "Room 802, 12 Seungbang 6-gil, Gwanak-gu, Seoul<br>(Namhyeon-dong, Rich Gold Ville)",
+    contactOfficeName: "DIO PRESENT Architects",
+    footerName: "DIO PRESENT Architects",
+    mCloseAria: "Close",
+    mPrevAria: "Previous plate",
+    mNextAria: "Next plate",
+    mThumbsAria: "Plate list",
+    mJumpPrevAria: "Previous project",
+    mJumpNextAria: "Next project"
+  };
+
+  function pVal(p, field){
+    if(lang === "en" && p.i18n && p.i18n[field] !== undefined) return p.i18n[field];
+    return p[field];
+  }
+  function capOf(p, i){
+    if(lang === "en" && p.i18n && p.i18n.images && p.i18n.images[i] !== undefined) return p.i18n.images[i];
+    return p.images[i][1];
+  }
+
+  function el(tag, cls, text){
+    var n = document.createElement(tag);
+    if(cls) n.className = cls;
+    if(text !== undefined && text !== null) n.textContent = text;
+    return n;
+  }
+
+  /* ---------- 목차 ---------- */
+  var toc = document.getElementById("toc");
+  PROJECTS.forEach(function(p){
+    var b = el("button","idx-row");
+    b.type = "button";
+    b.setAttribute("data-pid", p.id);
+    b.setAttribute("aria-label", UI[lang].cardAria(p.no, pVal(p, "title")));
+    b.appendChild(el("span","idx-no", p.no));
+    b.appendChild(el("span","idx-title", pVal(p, "title")));
+    var m = el("span","idx-meta");
+    m.appendChild(el("span","y", p.year));
+    m.appendChild(el("span","r", pVal(p, "result")));
+    b.appendChild(m);
+    b.addEventListener("click", function(){ openProject(p.id, b); });
+    toc.appendChild(b);
+  });
+  function refreshToc(){
+    Array.prototype.slice.call(toc.children).forEach(function(b){
+      var p = byId[b.getAttribute("data-pid")];
+      if(!p) return;
+      b.setAttribute("aria-label", UI[lang].cardAria(p.no, pVal(p, "title")));
+      var t = b.querySelector(".idx-title"), r = b.querySelector(".idx-meta .r");
+      if(t) t.textContent = pVal(p, "title");
+      if(r) r.textContent = pVal(p, "result");
+    });
+  }
+
+  /* ---------- 카드 ---------- */
+  var grid = document.getElementById("grid");
+  PROJECTS.forEach(function(p){
+    var c = el("article","card");
+    c.setAttribute("role","button");
+    c.setAttribute("tabindex","0");
+    c.setAttribute("data-id", p.id);
+    c.setAttribute("aria-label", UI[lang].cardAria(p.no, pVal(p, "title")));
+    var fig = el("div","card-fig");
+    var im = el("img");
+    im.loading = "lazy";
+    im.src = p.images[0][0];
+    im.alt = pVal(p, "title") + " — " + capOf(p, 0);
+    fig.appendChild(im);
+    c.appendChild(fig);
+    var top = el("div","card-top");
+    top.appendChild(el("span","plate", "P." + p.no));
+    top.appendChild(el("span","cat", p.en));
+    c.appendChild(top);
+    c.appendChild(el("h3","card-title", pVal(p, "title")));
+    c.appendChild(el("p","card-tag", pVal(p, "tagline")));
+    var meta = el("div","card-meta");
+    meta.appendChild(el("span","res", pVal(p, "result")));
+    meta.appendChild(el("span","yr", p.year));
+    meta.appendChild(el("span","area", pVal(p, "area")));
+    c.appendChild(meta);
+    c.addEventListener("click", function(){ openProject(p.id, c); });
+    c.addEventListener("keydown", function(e){
+      if(e.key === "Enter" || e.key === " "){ e.preventDefault(); openProject(p.id, c); }
+    });
+    grid.appendChild(c);
+  });
+  function refreshCards(){
+    cards.forEach(function(c){
+      var p = byId[c.getAttribute("data-id")];
+      if(!p) return;
+      c.setAttribute("aria-label", UI[lang].cardAria(p.no, pVal(p, "title")));
+      var im = c.querySelector(".card-fig img");
+      var t = c.querySelector(".card-title"), g = c.querySelector(".card-tag");
+      var r = c.querySelector(".card-meta .res"), a = c.querySelector(".card-meta .area");
+      if(im) im.alt = pVal(p, "title") + " — " + capOf(p, 0);
+      if(t) t.textContent = pVal(p, "title");
+      if(g) g.textContent = pVal(p, "tagline");
+      if(r) r.textContent = pVal(p, "result");
+      if(a) a.textContent = pVal(p, "area");
+    });
+  }
+
+  /* ---------- 필터 ---------- */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".ftab"));
+  var cards = Array.prototype.slice.call(grid.querySelectorAll(".card"));
+  var emptyMsg = document.getElementById("empty");
+  function applyFilter(key){
+    var shown = 0;
+    grid.scrollLeft = 0;
+    cards.forEach(function(c){
+      var p = byId[c.getAttribute("data-id")];
+      var ok = key === "all" || p.tags.indexOf(key) !== -1;
+      c.hidden = !ok;
+      if(ok) shown++;
+    });
+    emptyMsg.hidden = shown !== 0;
+    tabs.forEach(function(t){
+      var on = t.getAttribute("data-filter") === key;
+      t.classList.toggle("on", on);
+      t.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+  tabs.forEach(function(t){
+    t.addEventListener("click", function(){ applyFilter(t.getAttribute("data-filter")); });
+  });
+
+  /* ---------- 이력 ---------- */
+  var explist = document.getElementById("explist");
+  function expVal(row, field, idx){
+    if(lang === "en" && EXP_EN[row[4]]) return EXP_EN[row[4]][field];
+    return row[idx];
+  }
+  EXPERIENCE.forEach(function(row){
+    var b = el("button","exp");
+    b.type = "button";
+    b.setAttribute("aria-label", UI[lang].expAria(row[0], expVal(row, "t", 1)));
+    b.appendChild(el("span","y", row[0]));
+    b.appendChild(el("span","t", expVal(row, "t", 1)));
+    b.appendChild(el("span","c", expVal(row, "c", 2)));
+    b.appendChild(el("span","r", expVal(row, "r", 3)));
+    b.addEventListener("click", function(){ openProject(row[4], b); });
+    explist.appendChild(b);
+  });
+  function refreshExp(){
+    Array.prototype.slice.call(explist.children).forEach(function(b, i){
+      var row = EXPERIENCE[i];
+      if(!row) return;
+      b.setAttribute("aria-label", UI[lang].expAria(row[0], expVal(row, "t", 1)));
+      var t = b.querySelector(".t"), c = b.querySelector(".c"), r = b.querySelector(".r");
+      if(t) t.textContent = expVal(row, "t", 1);
+      if(c) c.textContent = expVal(row, "c", 2);
+      if(r) r.textContent = expVal(row, "r", 3);
+    });
+  }
+
+  /* ---------- 토스트 ---------- */
+  var toast = document.getElementById("toast");
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 2200);
+  }
+  function legacyCopy(text){
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly","");
+    ta.style.position = "fixed";
+    ta.style.top = "0";
+    ta.style.left = "0";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    var ok = false;
+    try{ ok = document.execCommand("copy"); }catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  /* 복사가 성공하면 true, 화면에서 복사가 막혀 있으면 false.
+     이 화면에서는 클립보드 객체가 없을 수 있어 선택 영역 복사(execCommand)를 먼저 씁니다. */
+  function copyText(text){
+    return Promise.resolve(legacyCopy(text));
+  }
+  function selectTarget(node){
+    if(!node) return;
+    try{
+      var r = document.createRange();
+      r.selectNodeContents(node);
+      var s = window.getSelection();
+      s.removeAllRanges();
+      s.addRange(r);
+    }catch(e){}
+  }
+  Array.prototype.slice.call(document.querySelectorAll("[data-copy]")).forEach(function(btn){
+    var label = btn.querySelector("span");
+    var labelKey = label ? label.getAttribute("data-i18n") : null;
+    btn.addEventListener("click", function(){
+      var text = btn.getAttribute("data-copy");
+      var target = btn.getAttribute("data-target") ? document.getElementById(btn.getAttribute("data-target")) : null;
+      copyText(text).then(function(ok){
+        clearTimeout(btn._t);
+        if(ok){
+          showToast(btn.getAttribute("data-toast") || UI[lang].copiedDefault);
+          btn.classList.add("done");
+          if(label) label.textContent = UI[lang].copied;
+          btn._t = setTimeout(function(){
+            btn.classList.remove("done");
+            if(label) label.textContent = labelKey ? tr(labelKey) : "";
+          }, 1800);
+        } else {
+          /* 기기에서 자동 복사가 막힌 경우: 본문을 선택해 주고 길게 눌러 복사하도록 안내 */
+          selectTarget(target);
+          showToast(UI[lang].copyFallback);
+        }
+      });
+    });
+  });
+
+  /* ---------- 상세 모달 ---------- */
+  var modal = document.getElementById("modal");
+  var sheet = modal.querySelector(".sheet");
+  var mScroll = document.getElementById("mScroll");
+  var mClose = document.getElementById("mClose");
+  var mImg = document.getElementById("mImg");
+  var mPrev = document.getElementById("mPrev");
+  var mNext = document.getElementById("mNext");
+  var mThumbs = document.getElementById("mThumbs");
+  var mCap = document.getElementById("mCap");
+  var mCnt = document.getElementById("mCnt");
+  var mFacts = document.getElementById("mFacts");
+  var mPoints = document.getElementById("mPoints");
+  var mJumpPrev = document.getElementById("mJumpPrev");
+  var mJumpNext = document.getElementById("mJumpNext");
+  var cur = null, gi = 0, lastFocus = null, closeTimer = null;
+
+  function setGallery(i){
+    if(!cur) return;
+    var n = cur.images.length;
+    gi = (i + n) % n;
+    var im = cur.images[gi];
+    var cap = capOf(cur, gi);
+    mImg.src = im[0];
+    mImg.alt = pVal(cur, "title") + " — " + cap;
+    mCap.textContent = cap;
+    mCnt.textContent = (gi + 1) + " / " + n;
+    mPrev.hidden = n < 2;
+    mNext.hidden = n < 2;
+    Array.prototype.slice.call(mThumbs.children).forEach(function(t, k){
+      var on = k === gi;
+      t.classList.toggle("on", on);
+      t.setAttribute("aria-current", on ? "true" : "false");
+      if(on && t.scrollIntoView){ t.scrollIntoView({block:"nearest", inline:"nearest"}); }
+    });
+  }
+
+  function fillProject(p, keepIndex){
+    cur = p; gi = 0;
+    document.getElementById("mPlate").textContent = "P." + p.no;
+    document.getElementById("mCat").textContent = p.en;
+    document.getElementById("mTitle").textContent = pVal(p, "title");
+    document.getElementById("mTagline").textContent = pVal(p, "tagline");
+    document.getElementById("mDetailTitle").textContent = pVal(p, "detailTitle");
+    document.getElementById("mLead").textContent = pVal(p, "lead");
+    document.getElementById("mSummary").textContent = pVal(p, "summary");
+
+    mFacts.innerHTML = "";
+    pVal(p, "facts").forEach(function(f){
+      var d = el("div");
+      d.appendChild(el("dt","", f[0]));
+      d.appendChild(el("dd","", f[1]));
+      mFacts.appendChild(d);
+    });
+
+    mPoints.innerHTML = "";
+    pVal(p, "points").forEach(function(pt){
+      var d = el("div","m-point");
+      d.appendChild(el("h4","", pt[0]));
+      d.appendChild(el("p","", pt[1]));
+      mPoints.appendChild(d);
+    });
+
+    mThumbs.innerHTML = "";
+    if(p.images.length > 1){
+      p.images.forEach(function(im, k){
+        var t = el("button","m-thumb");
+        t.type = "button";
+        t.setAttribute("aria-label", UI[lang].thumbAria(k + 1, capOf(p, k)));
+        var ti = el("img");
+        ti.loading = "lazy";
+        ti.src = im[0];
+        ti.alt = "";
+        t.appendChild(ti);
+        t.addEventListener("click", function(){ setGallery(k); });
+        mThumbs.appendChild(t);
+      });
+      mThumbs.hidden = false;
+    } else {
+      mThumbs.hidden = true;
+    }
+    setGallery(keepIndex === undefined ? 0 : keepIndex);
+
+    var idx = PROJECTS.indexOf(p);
+    var prevP = PROJECTS[(idx - 1 + PROJECTS.length) % PROJECTS.length];
+    var nextP = PROJECTS[(idx + 1) % PROJECTS.length];
+    document.getElementById("mJumpPrevT").textContent = "P." + prevP.no + " " + pVal(prevP, "short");
+    document.getElementById("mJumpNextT").textContent = "P." + nextP.no + " " + pVal(nextP, "short");
+    mJumpPrev.onclick = function(){ fillProject(prevP); mScroll.scrollTop = 0; };
+    mJumpNext.onclick = function(){ fillProject(nextP); mScroll.scrollTop = 0; };
+  }
+
+  function refreshModal(){
+    if(!cur) return;
+    fillProject(cur, gi);
+  }
+
+  function openProject(id, trigger){
+    var p = byId[id];
+    if(!p) return;
+    lastFocus = trigger || document.activeElement;
+    fillProject(p);
+    mScroll.scrollTop = 0;
+    clearTimeout(closeTimer);
+    modal.hidden = false;
+    document.body.classList.add("lock");
+    requestAnimationFrame(function(){
+      modal.classList.add("show");
+      mClose.focus();
+    });
+  }
+
+  function closeModal(){
+    if(modal.hidden) return;
+    modal.classList.remove("show");
+    document.body.classList.remove("lock");
+    clearTimeout(closeTimer);
+    closeTimer = setTimeout(function(){
+      if(modal.classList.contains("show")) return;
+      modal.hidden = true;
+      if(lastFocus && lastFocus.focus){ lastFocus.focus(); }
+    }, 180);
+  }
+
+  mClose.addEventListener("click", closeModal);
+  modal.querySelector(".m-backdrop").addEventListener("click", closeModal);
+  mPrev.addEventListener("click", function(){ setGallery(gi - 1); });
+  mNext.addEventListener("click", function(){ setGallery(gi + 1); });
+
+  /* 도판 터치 좌우 스와이프 */
+  var mStage = modal.querySelector(".m-stage");
+  mStage.style.touchAction = "pan-y";
+  var tx0 = 0, ty0 = 0, tracking = false;
+  mStage.addEventListener("touchstart", function(e){
+    if(e.touches.length !== 1 || !cur || cur.imgs.length < 2){ tracking = false; return; }
+    tx0 = e.touches[0].clientX;
+    ty0 = e.touches[0].clientY;
+    tracking = true;
+  }, {passive: true});
+  mStage.addEventListener("touchend", function(e){
+    if(!tracking || !e.changedTouches.length) return;
+    tracking = false;
+    var dx = e.changedTouches[0].clientX - tx0;
+    var dy = e.changedTouches[0].clientY - ty0;
+    if(Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2){
+      setGallery(dx < 0 ? gi + 1 : gi - 1);
+    }
+  }, {passive: true});
+
+  document.addEventListener("keydown", function(e){
+    if(modal.hidden) return;
+    if(e.key === "Escape"){ e.preventDefault(); closeModal(); return; }
+    if(e.key === "ArrowLeft"){ setGallery(gi - 1); return; }
+    if(e.key === "ArrowRight"){ setGallery(gi + 1); return; }
+    if(e.key === "Tab"){
+      var f = sheet.querySelectorAll('button:not([hidden]), [href], [tabindex]:not([tabindex="-1"])');
+      if(!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if(e.shiftKey && (document.activeElement === first || document.activeElement === sheet)){
+        e.preventDefault(); last.focus();
+      } else if(!e.shiftKey && document.activeElement === last){
+        e.preventDefault(); first.focus();
+      }
+    }
+  });
+
+  /* ---------- 한국어 · 영어 전환 ---------- */
+  var metaDesc = document.querySelector('meta[name="description"]');
+  var i18nNodes = Array.prototype.slice.call(document.querySelectorAll("[data-i18n]"));
+  var i18nAttrNodes = Array.prototype.slice.call(document.querySelectorAll("[data-i18n-attr]"));
+  var langBtns = Array.prototype.slice.call(document.querySelectorAll(".lang-btn"));
+  var KO = {};
+  function captureKO(){
+    i18nNodes.forEach(function(n){ KO[n.getAttribute("data-i18n")] = n.innerHTML; });
+    i18nAttrNodes.forEach(function(n){
+      n.getAttribute("data-i18n-attr").split(";").forEach(function(pair){
+        var cut = pair.indexOf(":");
+        if(cut < 0) return;
+        var attr = pair.slice(0, cut).trim(), key = pair.slice(cut + 1).trim();
+        var v = n.getAttribute(attr);
+        if(v !== null) KO[key] = v;
+      });
+    });
+    KO.pageTitle = document.title;
+    if(metaDesc) KO.metaDesc = metaDesc.getAttribute("content") || "";
+  }
+  function tr(key){
+    if(lang === "en" && Object.prototype.hasOwnProperty.call(EN, key)) return EN[key];
+    if(Object.prototype.hasOwnProperty.call(KO, key)) return KO[key];
+    return "";
+  }
+  function applyLang(next, persist){
+    lang = next === "en" ? "en" : "ko";
+    document.documentElement.lang = lang;
+    if(persist !== false){
+      try{ localStorage.setItem(LANG_KEY, lang); }catch(e){}
+    }
+    document.title = tr("pageTitle");
+    if(metaDesc) metaDesc.setAttribute("content", tr("metaDesc"));
+    i18nNodes.forEach(function(n){
+      n.innerHTML = tr(n.getAttribute("data-i18n"));
+    });
+    i18nAttrNodes.forEach(function(n){
+      n.getAttribute("data-i18n-attr").split(";").forEach(function(pair){
+        var cut = pair.indexOf(":");
+        if(cut < 0) return;
+        var attr = pair.slice(0, cut).trim(), key = pair.slice(cut + 1).trim();
+        n.setAttribute(attr, tr(key));
+      });
+    });
+    langBtns.forEach(function(b){
+      var on = b.getAttribute("data-lang") === lang;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    refreshToc();
+    refreshCards();
+    refreshExp();
+    refreshModal();
+  }
+  langBtns.forEach(function(b){
+    b.addEventListener("click", function(){
+      var next = b.getAttribute("data-lang");
+      if(next && next !== lang) applyLang(next);
+    });
+  });
+  captureKO();
+  applyLang(lang, false);
+
+  /* ---------- 스크롤 위치에 따른 내비 표시 ---------- */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll(".nav a"));
+  var secIds = ["projects","practice","awards","contact"];
+  if("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          var id = en.target.id;
+          navLinks.forEach(function(a){
+            a.classList.toggle("on", a.getAttribute("data-sec") === id);
+          });
+        }
+      });
+    }, {rootMargin:"-40% 0px -55% 0px", threshold:0});
+    secIds.forEach(function(id){
+      var s = document.getElementById(id);
+      if(s) io.observe(s);
+    });
+  }
+})();
+</script>
+</body>
+</html>

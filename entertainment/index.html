@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#142342">
+<meta name="description" content="디오프레즌트 엔터테인먼트 (diopresent Ent.) — 음악 제작·발매. 띠앙드 (TIAND), 은률 (EUNRYUL), Soulful Girl, diopresent, SUHA의 발매곡과 공식 오디오.">
+<title>디오프레즌트 엔터테인먼트 — diopresent Ent.</title>
+<style>
+:root{
+  --navy:#142342;
+  --navy-2:#1C3059;
+  --navy-deep:#0D1830;
+  --clay:#C46A34;
+  --clay-ink:#9A4A1C;
+  --clay-lt:#E08A55;
+  --paper:#F7F5F2;
+  --plate:#ECE7DE;
+  --white:#FFFFFF;
+  --ink:#1E2430;
+  --muted:#59616F;
+  --line:#DDD7CE;
+  --line-dark:rgba(255,255,255,.22);
+  --pad:clamp(20px,5vw,44px);
+  --maxw:1180px;
+  --topbar:58px;
+  --sans:"Pretendard","Apple SD Gothic Neo",sans-serif;
+  --serif:"Pretendard","Apple SD Gothic Neo",sans-serif;
+  --display:"Pretendard","Apple SD Gothic Neo",sans-serif;
+  --label:"Pretendard","Apple SD Gothic Neo",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-size:16px;line-height:1.7;
+  word-break:keep-all;overflow-wrap:break-word;
+  -webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit}
+a{color:inherit}
+h1,h2,h3,h4,h5,p,dl,dd,dt,figure,ul{margin:0;padding:0}
+ul{list-style:none}
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
+section{scroll-margin-top:calc(var(--topbar) + 56px)}
+:focus-visible{outline:2px solid var(--clay);outline-offset:3px}
+
+/* ---------- 상단 고정 띠 ---------- */
+.topbar{
+  position:fixed;inset:0 0 auto 0;height:var(--topbar);z-index:60;
+  background:rgba(16,28,54,.94);color:#fff;
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(255,255,255,.10);
+}
+.topbar-in{height:100%;max-width:var(--maxw);margin:0 auto;padding:0 var(--pad);
+  display:flex;align-items:center;justify-content:space-between;gap:14px}
+.topbar-right{display:flex;align-items:center;gap:clamp(10px,1.6vw,20px);min-width:0}
+.lang{display:inline-flex;align-items:center;flex-shrink:0;border:1px solid rgba(255,255,255,.34);border-radius:2px;overflow:hidden}
+.lang-btn{appearance:none;-webkit-appearance:none;background:transparent;border:0;border-right:1px solid rgba(255,255,255,.22);color:rgba(255,255,255,.78);
+  font-family:var(--label);font-weight:700;font-size:11.5px;letter-spacing:.08em;line-height:1;padding:0 8px;min-height:32px;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;transition:background .15s,color .15s}
+.lang-btn:last-child{border-right:0}
+.lang-btn:hover{color:#fff;background:rgba(255,255,255,.08)}
+.lang-btn.on{background:var(--clay);color:#fff}
+.lang-btn:focus-visible{outline:2px solid var(--clay-lt);outline-offset:-2px}
+.brand{display:flex;align-items:center;text-decoration:none;padding:4px 0;min-height:44px;flex-shrink:0}
+.brand-svg{height:38px;width:auto;display:block}
+.nav{display:flex;align-items:center;gap:clamp(12px,2.4vw,30px);min-width:0}
+.nav a{
+  font-family:var(--label);font-weight:600;font-size:15px;letter-spacing:.12em;text-transform:uppercase;
+  text-decoration:none;color:rgba(255,255,255,.82);padding:12px 0 10px;min-height:44px;display:inline-flex;align-items:center;
+  border-bottom:2px solid transparent;white-space:nowrap;
+}
+.nav a:hover{color:#fff}
+.nav a.on{color:#fff;border-bottom-color:var(--clay)}
+.branch-link{display:inline-flex;align-items:center;gap:6px;flex-shrink:0;min-height:34px;padding:0 11px;border:1px solid rgba(224,138,85,.62);border-radius:2px;
+  font-family:var(--label);font-weight:700;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--clay-lt);text-decoration:none;white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
+.branch-link:hover{background:var(--clay);border-color:var(--clay);color:#fff}
+.branch-link:active{background:var(--clay-ink);border-color:var(--clay-ink)}
+.branch-link span{font-size:13px;line-height:1}
+@media(max-width:900px){
+  .branch-link{display:none}
+}
+@media(max-width:520px){
+  .topbar-in{padding:0 14px;gap:5px}
+  .topbar-right{gap:5px}
+  .nav{gap:6px}
+  .nav a{font-size:11px;letter-spacing:.01em}
+  .brand-svg{height:30px}
+  .lang-btn{padding:0 5px;font-size:10px;letter-spacing:.02em;min-height:28px}
+}
+
+/* ---------- 공통 ---------- */
+.sec{padding:clamp(60px,9vw,108px) 0}
+.sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 30px;margin-bottom:clamp(26px,4vw,44px)}
+.eyebrow{font-family:var(--label);font-weight:600;font-size:14px;letter-spacing:.24em;text-transform:uppercase;color:var(--clay-ink);display:block;margin-bottom:10px}
+.sec-title{font-family:var(--serif);font-weight:600;font-size:clamp(26px,3.6vw,40px);line-height:1.25;letter-spacing:-.01em;color:var(--navy)}
+.sec-lead{max-width:560px;font-size:15.5px;color:var(--muted);line-height:1.75}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;background:linear-gradient(155deg,#0D1830 0%,#142342 52%,#1D2F55 100%);color:#fff;overflow:hidden;
+  padding:calc(var(--topbar) + clamp(40px,7vw,80px)) 0 clamp(48px,7vw,88px)}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(58% 70% at 84% 42%, rgba(196,106,52,.24), rgba(196,106,52,0) 70%)}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1fr;gap:clamp(30px,5vw,60px);align-items:center}
+@media(min-width:900px){.hero-grid{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr)}}
+.hero-kicker{font-family:var(--label);font-weight:600;font-size:13.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--clay-lt);display:flex;align-items:center;gap:14px}
+.hero-kicker::before{content:"";display:block;width:34px;height:2px;background:var(--clay);flex:0 0 auto}
+.hero-title{font-family:var(--serif);font-weight:600;font-size:clamp(32px,5.4vw,62px);line-height:1.22;letter-spacing:-.01em;margin-top:20px;color:#fff;text-shadow:0 2px 24px rgba(6,12,26,.35)}
+.hero-office{margin-top:22px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
+.hero-office b{font-weight:700;font-size:clamp(17px,2vw,21px);letter-spacing:.01em}
+.hero-office span{font-family:var(--label);font-weight:500;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.72)}
+.hero-lead{margin-top:20px;max-width:570px;font-size:15.5px;line-height:1.85;color:rgba(255,255,255,.82)}
+.hero-branch{display:none;align-self:flex-start;align-items:center;gap:8px;margin-top:24px;min-height:44px;padding:0 14px;border:1px solid rgba(255,255,255,.36);border-radius:2px;
+  font-family:var(--label);font-weight:700;font-size:12.5px;letter-spacing:.1em;color:#fff;text-decoration:none;background:rgba(11,21,42,.42);transition:background .15s,border-color .15s}
+.hero-branch:hover{border-color:var(--clay-lt);color:var(--clay-lt)}
+@media(max-width:900px){.hero-branch{display:inline-flex}}
+
+.hero-feat{justify-self:center;width:min(100%,400px)}
+.feat-link{display:block;position:relative;text-decoration:none;color:inherit}
+.feat-art{position:relative;overflow:hidden;box-shadow:0 30px 70px rgba(3,8,20,.55);background:var(--plate)}
+.feat-art img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.feat-link:hover .feat-art img{transform:scale(1.03)}
+.feat-art::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);pointer-events:none}
+.feat-tag{display:inline-flex;align-items:center;gap:8px;background:var(--clay);color:#fff;padding:5px 10px;margin-bottom:10px;
+  font-family:var(--label);font-weight:700;font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+.feat-cap{margin-top:16px;font-size:14.5px;line-height:1.6;color:rgba(255,255,255,.9)}
+.feat-cap b{display:block;font-family:var(--serif);font-weight:600;font-size:19px;line-height:1.4;color:#fff}
+.feat-yt{display:inline-flex;align-items:center;gap:7px;margin-top:10px;min-height:44px;font-size:13.5px;font-weight:700;letter-spacing:.04em;color:var(--clay-lt);text-decoration:none;border-bottom:1px solid rgba(224,138,85,.45)}
+.feat-yt:hover{color:#fff;border-bottom-color:#fff}
+
+/* ---------- 아티스트 탭 ---------- */
+.artists{background:var(--paper);padding-top:clamp(56px,8vw,96px);padding-bottom:clamp(16px,3vw,30px)}
+.tabbar{position:sticky;top:var(--topbar);z-index:40;background:rgba(247,245,242,.96);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tabbar-in{display:flex;gap:2px 4px;overflow-x:auto;padding:0 var(--pad);scrollbar-width:none;-webkit-overflow-scrolling:touch;max-width:var(--maxw);margin:0 auto}
+.tabbar-in::-webkit-scrollbar{display:none}
+.atab{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;min-height:50px;padding:0 16px;background:none;border:0;border-bottom:2px solid transparent;
+  font-size:15px;font-weight:600;color:var(--muted);cursor:pointer;white-space:nowrap;letter-spacing:.01em;transition:color .15s,border-color .15s}
+.atab .n{font-family:var(--display);font-weight:500;font-size:13px;color:var(--clay-ink);letter-spacing:.02em}
+.atab:hover{color:var(--ink)}
+.atab.on{color:var(--navy);border-bottom-color:var(--clay)}
+.atab:active{opacity:.7}
+.atab:focus-visible{outline-offset:-3px}
+@media(max-width:520px){.atab{padding:0 12px;font-size:14px;min-height:48px}}
+
+.panel{padding:clamp(30px,4.4vw,48px) 0 clamp(52px,8vw,92px)}
+.panel:focus-visible{outline:none}
+
+.roster{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-bottom:clamp(36px,5vw,56px)}
+.acard{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;background:var(--white);border:1px solid var(--line);border-top:3px solid var(--navy);
+  padding:17px 18px 15px;cursor:pointer;min-height:44px;transition:border-color .15s,transform .15s,box-shadow .15s}
+.acard:hover{border-top-color:var(--clay);box-shadow:0 10px 26px rgba(20,35,66,.08);transform:translateY(-2px)}
+.acard:active{transform:none}
+.ac-num{font-family:var(--display);font-weight:500;font-size:14px;color:var(--clay-ink)}
+.ac-name{font-family:var(--serif);font-weight:600;font-size:20px;color:var(--navy);line-height:1.35}
+.ac-name small{font-family:var(--display);font-weight:500;font-size:.66em;color:var(--clay-ink);margin-left:6px;letter-spacing:.02em}
+.ac-count{font-size:12.5px;font-weight:700;color:var(--clay-ink);letter-spacing:.02em}
+.ac-intro{font-size:13.5px;line-height:1.65;color:var(--muted);margin-top:4px}
+.ac-go{margin-top:auto;padding-top:10px;font-size:13px;font-weight:700;color:var(--navy)}
+
+.artist-head{border-top:1px solid var(--ink);padding-top:20px;margin-bottom:clamp(24px,4vw,36px);display:grid;gap:6px}
+.artist-head .k{font-family:var(--label);font-weight:700;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--clay-ink)}
+.artist-name{font-family:var(--serif);font-weight:600;font-size:clamp(28px,4vw,44px);line-height:1.2;color:var(--navy);letter-spacing:-.01em}
+.artist-name small{font-family:var(--display);font-weight:500;font-size:.44em;color:var(--clay-ink);margin-left:12px;letter-spacing:.06em}
+.artist-intro{max-width:680px;font-size:15.5px;line-height:1.8;color:var(--muted);margin-top:4px}
+.release-heading{display:flex;align-items:baseline;gap:10px;font-family:var(--serif);font-weight:600;font-size:clamp(20px,2.4vw,26px);line-height:1.35;color:var(--navy);margin:0 0 18px}
+.release-heading .n{font-family:var(--display);font-weight:500;font-size:.72em;color:var(--clay-ink)}
+
+.rel-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:clamp(16px,2.4vw,26px);align-items:stretch}
+.rel{display:flex;flex-direction:column;background:var(--white);border:1px solid var(--line);min-width:0}
+.rel-cover{margin:0;background:var(--plate);overflow:hidden;position:relative}
+.rel-cover img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.rel:hover .rel-cover img{transform:scale(1.03)}
+.rel-cover::after{content:"";position:absolute;inset:0;border-bottom:1px solid rgba(20,35,66,.08);pointer-events:none}
+.rel-body{display:flex;flex-direction:column;flex:1;padding:16px 18px 18px;min-width:0}
+.rel-meta{display:flex;flex-wrap:wrap;align-items:baseline;font-family:var(--label);font-weight:700;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--clay-ink);line-height:1.6}
+.rel-meta span + span::before{content:"·";margin:0 8px;color:var(--muted);letter-spacing:0;font-weight:500}
+.rel-meta .dur{font-family:var(--display);font-weight:500;font-size:13px;letter-spacing:.02em;color:var(--navy)}
+.rel-title{font-family:var(--serif);font-weight:600;font-size:21px;line-height:1.36;color:var(--navy);margin-top:8px;letter-spacing:-.005em}
+.rel-artist{margin-top:4px;font-size:14px;font-weight:600;color:var(--ink);letter-spacing:.01em}
+.rel-desc{margin-top:10px;font-size:14.5px;line-height:1.75;color:var(--muted)}
+.rel-date{margin-top:12px;font-size:12.5px;color:var(--muted)}
+.rel-date b{font-weight:700;color:var(--clay-ink);letter-spacing:.06em;margin-right:6px}
+.rel-credits{margin:12px 0 0;padding:10px 0 0;border-top:1px solid var(--line);display:grid;gap:3px;font-size:12.5px;line-height:1.55}
+.rel-credits div{display:flex;flex-wrap:wrap;gap:0 8px}
+.rel-credits dt{font-weight:700;color:var(--clay-ink);letter-spacing:.03em;flex:0 0 auto}
+.rel-credits dd{margin:0;color:var(--ink);flex:1 1 120px;min-width:0}
+.rel-foot{margin-top:auto;padding-top:16px}
+.rel-btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 14px;background:var(--navy);color:#fff;text-decoration:none;
+  font-size:13.5px;font-weight:700;letter-spacing:.03em;transition:background .15s,color .15s;text-align:center}
+.rel-btn:hover{background:var(--clay);color:#fff}
+.rel-btn:active{background:var(--clay-ink)}
+.rel-btn svg{width:16px;height:16px;flex:0 0 auto}
+.rel-btn + .rel-btn{margin-top:8px}
+.rel-btn.alt{background:transparent;color:var(--navy);border:1px solid rgba(20,35,66,.28)}
+.rel-btn.alt:hover{border-color:var(--clay);color:var(--clay-ink);background:#fff}
+.rel-soon{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 14px;border:1px dashed rgba(20,35,66,.32);color:var(--muted);font-size:13.5px;font-weight:600;letter-spacing:.02em;text-align:center}
+
+.empty-artist{background:var(--white);border:1px solid var(--line);border-top:3px solid var(--navy);padding:clamp(26px,4vw,40px);max-width:760px}
+.empty-artist .st{font-family:var(--label);font-weight:700;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--clay-ink)}
+.empty-artist h4{font-family:var(--serif);font-weight:600;font-size:clamp(24px,3vw,32px);line-height:1.3;color:var(--navy);margin-top:8px}
+.empty-artist p{margin-top:10px;font-size:15px;line-height:1.8;color:var(--muted)}
+
+.ai-note{margin-top:clamp(26px,3.6vw,38px);padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.7;color:var(--muted);max-width:760px}
+
+/* ---------- YouTube 채널 ---------- */
+.channel{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ch-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(14px,2vw,22px)}
+.ch-card{display:flex;flex-direction:column;gap:6px;padding:24px 24px 22px;background:var(--paper);border:1px solid var(--line);text-decoration:none;min-height:44px;transition:border-color .15s,background .15s}
+.ch-card:hover{border-color:var(--clay);background:#fff}
+.ch-card .k{font-family:var(--label);font-weight:700;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--clay-ink)}
+.ch-card h3{font-family:var(--serif);font-weight:600;font-size:clamp(20px,2.4vw,26px);line-height:1.35;color:var(--navy)}
+.ch-card p{font-size:14px;line-height:1.7;color:var(--muted)}
+.ch-card .go{margin-top:10px;font-size:13px;font-weight:700;color:var(--navy);display:inline-flex;align-items:center;gap:6px}
+.ch-card.ch-shorts{background:var(--paper)}
+.ch-links{margin-top:8px;display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.ch-links a{min-height:44px;display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;line-height:1.45;color:var(--navy);text-decoration:none;border-bottom:1px solid transparent}
+.ch-links a:hover{color:var(--clay-ink);border-bottom-color:var(--clay)}
+
+/* ---------- Contact / Footer ---------- */
+.contact{background:var(--navy);color:#fff;padding:clamp(56px,8vw,96px) 0 calc(28px + env(safe-area-inset-bottom))}
+.contact .eyebrow{color:var(--clay-lt)}
+.contact-title{font-family:var(--serif);font-weight:600;font-size:clamp(28px,4.4vw,48px);line-height:1.3;color:#fff;letter-spacing:-.01em}
+.contact-grid{display:grid;grid-template-columns:1fr;gap:clamp(28px,4vw,48px);margin-top:clamp(32px,5vw,52px);padding-top:clamp(26px,4vw,36px);border-top:1px solid var(--line-dark)}
+@media(min-width:820px){.contact-grid{grid-template-columns:1.25fr 1fr;column-gap:clamp(40px,6vw,80px)}}
+.c-block h4{font-family:var(--label);font-weight:600;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--clay-lt);margin-bottom:14px}
+.c-line{font-size:16px;line-height:1.7;color:rgba(255,255,255,.94)}
+.c-line strong{font-weight:700}
+.c-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;min-height:44px}
+.c-email{font-weight:600;font-size:17px;color:#fff;overflow-wrap:anywhere;-webkit-user-select:text;user-select:text}
+.c-addr{font-size:16px;line-height:1.7;color:rgba(255,255,255,.94)}
+.c-btn{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 16px;background:transparent;color:#fff;
+  border:1px solid rgba(255,255,255,.4);font-size:13.5px;font-weight:600;letter-spacing:.02em;cursor:pointer;transition:background .15s,border-color .15s}
+.c-btn:hover{background:rgba(255,255,255,.1);border-color:var(--clay-lt)}
+.c-btn:active{background:rgba(255,255,255,.2)}
+.c-btn svg{width:15px;height:15px;flex:0 0 auto}
+.c-link{color:var(--clay-lt);text-decoration:none;font-size:15px;font-weight:600;min-height:44px;display:inline-flex;align-items:center;gap:8px}
+.c-link:hover{color:#fff}
+.c-links{margin-top:10px;display:flex;flex-direction:column;align-items:flex-start}
+.footer{margin-top:clamp(44px,7vw,72px);padding-top:20px;border-top:1px solid var(--line-dark);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;font-size:12.5px;color:rgba(255,255,255,.62);letter-spacing:.02em}
+.footer .lat{font-family:var(--label);letter-spacing:.16em;text-transform:uppercase}
+
+/* ---------- 토스트 ---------- */
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,14px);
+  background:var(--navy);color:#fff;padding:12px 20px;border:1px solid rgba(255,255,255,.2);font-size:14px;font-weight:600;
+  opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;z-index:120;white-space:nowrap;box-shadow:0 10px 30px rgba(8,14,30,.28)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../" aria-label="DIO PRESENT — 홈으로" data-i18n-attr="aria-label:brandAria">
+      <svg class="brand-svg" viewBox="0 0 196 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DIO PRESENT Architects &amp; Ent.">
+        <path d="M25,10 H49 A28,28 0 0 1 49,66 H25 Z M38,22 H48 A16,16 0 0 1 48,54 H38 Z" fill="#F8F7F4" fill-rule="evenodd"/>
+        <rect x="89" y="10" width="14" height="56" fill="#F8F7F4"/>
+        <circle cx="143" cy="38" r="22" fill="none" stroke="#DE7335" stroke-width="12"/>
+        <polygon points="137,27 137,49 156,38" fill="#DE7335"/>
+        <text x="98" y="93" text-anchor="middle" font-family="Pretendard, sans-serif" font-weight="800" font-size="25" fill="#F8F7F4" letter-spacing="4.6">PRESENT</text>
+        <text x="98" y="114" text-anchor="middle" font-family="Pretendard, sans-serif" font-weight="600" font-size="16.5" fill="#F8F7F4">Architects <tspan fill="#C9642A">&amp; Ent.</tspan></text>
+      </svg>
+    </a>
+    <div class="topbar-right">
+      <nav class="nav" aria-label="주요 섹션" data-i18n-attr="aria-label:navAria">
+        <a href="#artists" data-sec="artists">Artists</a>
+        <a href="#channel" data-sec="channel">Channel</a>
+        <a href="#contact" data-sec="contact">Contact</a>
+      </nav>
+      <a class="branch-link" href="../architecture/" aria-label="디오프레즌트 건축사사무소로 이동" data-i18n-attr="aria-label:branchAria" data-i18n="branchLink"><span aria-hidden="true">←</span> ARCHITECTS</a>
+      <div class="lang" role="group" aria-label="언어 선택" data-i18n-attr="aria-label:langAria">
+        <button class="lang-btn on" type="button" data-lang="ko" aria-pressed="true" lang="ko" title="한국어">KO</button>
+        <button class="lang-btn" type="button" data-lang="en" aria-pressed="false" lang="en" title="English">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="hero-kicker">DIOPRESENT ENT. · Music Production &amp; Releases</p>
+        <h1 class="hero-title" data-i18n="heroTitle">음악을 만들고,<br>세상에 내놓습니다</h1>
+        <p class="hero-office"><b data-i18n="heroOfficeName">diopresent Ent.</b><span data-i18n="heroOfficeSub">Music Production &amp; Releases · Seoul</span></p>
+        <p class="hero-lead" data-i18n="heroLead">diopresent Ent.는 음악을 제작·발매하는 제작사입니다. 대표 김현재가 작사와 발매를 맡고, 띠앙드 (TIAND)·은률 (EUNRYUL)·Soulful Girl·diopresent·SUHA의 이름으로 공식 오디오를 공개합니다.</p>
+        <a class="hero-branch" href="../architecture/" data-i18n="heroBranch"><span aria-hidden="true">←</span> DIOPRESENT ARCHITECTS — 건축사사무소</a>
+      </div>
+      <div class="hero-feat">
+        <a class="feat-link" href="#artists" data-jump="tiand" aria-label="띠앙드 (TIAND) — 추운 밤, 생각나는 사람 있어요? 발매곡 보기" data-i18n-attr="aria-label:featAria">
+          <span class="feat-tag">New Release · 2026. 12. 20.</span>
+          <div class="feat-art"><img src="../assets/ent/cover-tiand-cold-night.jpg" width="900" height="900" alt="앨범 커버 — 띠앙드 (TIAND) 〈추운 밤, 생각나는 사람 있어요?〉" data-i18n-attr="alt:featAlt"></div>
+        </a>
+        <p class="feat-cap">
+          <b data-i18n="featTitle">띠앙드 (TIAND) — 추운 밤, 생각나는 사람 있어요?</b>
+          <a class="feat-yt" href="https://youtu.be/Nlo2n1cbdBg" target="_blank" rel="noopener noreferrer" data-i18n="featYt">YouTube에서 공식 오디오 듣기 <span aria-hidden="true">↗</span></a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Artists & Releases -->
+  <section class="artists" id="artists">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow">Artists &amp; Releases</span>
+          <h2 class="sec-title" data-i18n="artistsTitle">아티스트와 발매곡</h2>
+        </div>
+        <p class="sec-lead" data-i18n="artistsLead">탭을 눌러 아티스트를 고르면 소개와 발매곡이 바뀝니다. 곡마다 앨범 커버와 크레딧, 유튜브 공식 오디오를 함께 볼 수 있습니다.</p>
+      </div>
+    </div>
+    <div class="tabbar">
+      <div class="tabbar-in" role="tablist" aria-label="아티스트 선택" data-i18n-attr="aria-label:tablistAria" id="tabbarIn"></div>
+    </div>
+    <div class="wrap">
+      <div class="panel" id="artistPanel" role="tabpanel" tabindex="0"></div>
+    </div>
+  </section>
+
+  <!-- YouTube Channel -->
+  <section class="channel sec" id="channel">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow">YouTube</span>
+          <h2 class="sec-title" data-i18n="channelTitle">diopresent 유튜브 채널</h2>
+        </div>
+        <p class="sec-lead" data-i18n="channelLead">발매곡의 공식 오디오를 유튜브 채널 diopresent에서 공개합니다. 재생목록으로 발매곡을 이어 들을 수 있습니다.</p>
+      </div>
+      <div class="ch-grid">
+        <a class="ch-card" href="https://www.youtube.com/channel/UCfIdTJ9VnY2q8CqgqnvIbWA" target="_blank" rel="noopener noreferrer">
+          <span class="k">Channel</span>
+          <h3 data-i18n="ch1Title">유튜브 채널 — diopresent</h3>
+          <p data-i18n="ch1Desc">공식 오디오 영상과 발매 소식을 올리는 공식 채널입니다.</p>
+          <span class="go" data-i18n="ch1Go">채널 열기 <span aria-hidden="true">↗</span></span>
+        </a>
+        <a class="ch-card" href="https://www.youtube.com/playlist?list=PLfu5UyHYIGac" target="_blank" rel="noopener noreferrer">
+          <span class="k">Playlist</span>
+          <h3 data-i18n="ch2Title">재생목록 — 발매곡 (Official Audio)</h3>
+          <p data-i18n="ch2Desc">diopresent Ent. 공식 오디오(Official Audio) 발매곡 모음입니다.</p>
+          <span class="go" data-i18n="ch2Go">재생목록 듣기 <span aria-hidden="true">↗</span></span>
+        </a>
+        <div class="ch-card ch-shorts">
+          <span class="k">Shorts</span>
+          <h3 data-i18n="ch3Title">Shorts — 하이라이트 미리듣기</h3>
+          <p data-i18n="ch3Desc">두 곡의 하이라이트 구간을 세로 영상으로 짧게 만나 볼 수 있습니다.</p>
+          <div class="ch-links">
+            <a href="https://www.youtube.com/shorts/LRw9VMBgBA0" target="_blank" rel="noopener noreferrer" data-i18n="sh1">띠앙드 (TIAND) — 너에게 들려주고 싶은 이야기 #Shorts <span aria-hidden="true">↗</span></a>
+            <a href="https://www.youtube.com/shorts/eEv1sXsDtJw" target="_blank" rel="noopener noreferrer" data-i18n="sh2">은률 (EUNRYUL) — 하얀 거짓말 (White Lie) #Shorts <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <span class="eyebrow">Contact</span>
+      <h2 class="contact-title" data-i18n="contactTitle">음악과 발매에 관한 문의</h2>
+      <div class="contact-grid">
+        <div class="c-block">
+          <h4>Contact</h4>
+          <p class="c-line"><strong data-i18n="contactName">diopresent Ent. · 대표 김현재</strong></p>
+          <div class="c-row" style="margin-top:6px">
+            <span class="c-line">E.</span><span class="c-email" id="emailText">diopresentent@gmail.com</span>
+            <button class="c-btn" type="button" id="copyEmail" data-toast="이메일 주소가 복사되었습니다" data-i18n-attr="data-toast:toastEmail">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="9" y="9" width="11" height="11"/><path d="M5 15V5h10"/></svg>
+              <span data-i18n="copyEmailLabel">복사</span>
+            </button>
+          </div>
+          <div class="c-row"><span class="c-line">W.</span><span class="c-line">www.diopresent.co.kr</span></div>
+          <div class="c-links">
+            <a class="c-link" href="../architecture/" data-i18n="contactArchLink">DIOPRESENT ARCHITECTS — 건축사사무소 <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <div class="c-block">
+          <h4>Office</h4>
+          <p class="c-addr" data-i18n="addrText">서울특별시 관악구 승방6길 12, 802호<br>(남현동, 리치골드빌)</p>
+          <div class="c-row" style="margin-top:12px"><span class="c-line" data-i18n="contactOfficeName">diopresent Ent. — 디오프레즌트 엔터테인먼트</span></div>
+        </div>
+      </div>
+      <div class="footer">
+        <span>© 2026 DIO PRESENT Ent. All rights reserved.</span>
+        <span class="lat" data-i18n="footerName">diopresent Ent.</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- 언어 설정 (기본 한국어, 선택은 localStorage에 저장 — 건축 페이지와 같은 키) ---------- */
+  var LANG_KEY = "diopresent-lang";
+  var lang = "ko";
+  try{
+    var savedLang = localStorage.getItem(LANG_KEY);
+    if(savedLang === "en" || savedLang === "ko") lang = savedLang;
+  }catch(e){}
+
+  /* ---------- 데이터 ---------- */
+  var ARTISTS = [
+    {
+      id:"tiand", no:"01", ko:"띠앙드 (TIAND)", en:"TIAND", nameKo:"띠앙드", nameEn:"TIAND", sub:"TIAND",
+      intro:{
+        ko:"겨울 발라드와 어쿠스틱 위로송을 들려주는 이름. 〈추운 밤, 생각나는 사람 있어요?〉와 〈너에게 들려주고 싶은 이야기〉를 발표했습니다.",
+        en:"A name for winter ballads and acoustic songs of comfort — “On a Cold Night, Is Someone on Your Mind?” and “A Story I Want to Tell You.”"
+      }
+    },
+    {
+      id:"eunryul", no:"02", ko:"은률 (EUNRYUL)", en:"EUNRYUL", nameKo:"은률", nameEn:"EUNRYUL", sub:"EUNRYUL",
+      intro:{
+        ko:"2026년 겨울, 〈하얀 거짓말 (White Lie)〉로 시작한 이름. 사랑하는 사람을 보내주기 위해 지어낸 하얗고 서글픈 거짓말을 노래합니다.",
+        en:"Introduced in the winter of 2026 with “White Lie” — a pale, sorrowful lie invented to let a loved one go."
+      }
+    },
+    {
+      id:"soulfulgirl", no:"03", ko:"Soulful Girl", en:"Soulful Girl", nameKo:"Soulful Girl", nameEn:"Soulful Girl", sub:"",
+      intro:{
+        ko:"〈첫눈이 오기 전에〉를 발표한 아티스트. 붙잡고 있던 마지막 온기까지 내려놓는 조용한 이별의 마음을 노래합니다.",
+        en:"The artist behind “Before the First Snow” — a quiet farewell, letting go of the last trace of warmth."
+      }
+    },
+    {
+      id:"diopresent", no:"04", ko:"diopresent", en:"diopresent", nameKo:"디오프레즌트", nameEn:"diopresent", sub:"diopresent",
+      intro:{
+        ko:"diopresent Ent.의 레이블·프로젝트명으로 발매한 음원.",
+        en:"Releases under diopresent, the label and project name of diopresent Ent."
+      },
+      empty:{
+        ko:"diopresent 이름으로 공개된 발매곡은 아직 확인되지 않았습니다. 공개되면 이곳에 가장 먼저 올립니다.",
+        en:"No releases have been confirmed under the diopresent name yet. New releases will appear here first."
+      }
+    },
+    {
+      id:"suha", no:"05", ko:"SUHA", en:"SUHA", nameKo:"SUHA", nameEn:"SUHA", sub:"",
+      intro:{
+        ko:"발매를 준비하고 있는 아티스트입니다.",
+        en:"An artist preparing a release."
+      },
+      empty:{
+        ko:"SUHA의 첫 발매를 준비하고 있습니다. 공개되면 이곳에 가장 먼저 올립니다.",
+        en:"SUHA’s first release is in preparation. It will appear here as soon as it is out."
+      }
+    }
+  ];
+
+  /* 유튜브 링크가 확인된 곡만 youtube 값을 채운다. 링크를 모르는 곡은 null로 두면 버튼 대신 안내가 표시된다. */
+  var RELEASES = [
+    {
+      id:"cold-night", artist:"tiand", date:"2026. 12. 20.", dur:"2:51",
+      cover:"../assets/ent/cover-tiand-cold-night.jpg",
+      title:{ ko:"추운 밤, 생각나는 사람 있어요?", en:"On a Cold Night, Is Someone on Your Mind?" },
+      genre:{ ko:"겨울 발라드", en:"Winter ballad" },
+      desc:{
+        ko:"눈 내린 골목, 편의점 불빛 아래 호빵 하나를 들고 걷다 문득 그 얼굴이 떠오르는 밤의 노래. 우리 사이에 내려앉은 겨울 공기가 조금씩 따뜻해지기를 바라는 마음을 담았습니다.",
+        en:"A song for the night when a face suddenly comes to mind while walking past the corner shop lights with a warm bun in hand — wishing the winter air between us would slowly grow warmer."
+      },
+      youtube:"https://youtu.be/Nlo2n1cbdBg",
+      shorts:null
+    },
+    {
+      id:"story-to-you", artist:"tiand", date:"2026. 12. 20.", dur:"3:58",
+      cover:"../assets/ent/cover-tiand-story-to-you.jpg",
+      title:{ ko:"너에게 들려주고 싶은 이야기", en:"A Story I Want to Tell You" },
+      genre:{ ko:"어쿠스틱 위로송", en:"Acoustic ballad" },
+      desc:{
+        ko:"시간이 흐르고 세상이 변해도 늘 그 자리에서 나를 믿어준 소중한 친구에게 전하는 진심. 쉽게 전하지 못했던 고마움과 따뜻한 마음을 담았습니다.",
+        en:"A heartfelt message to the dear friend who always believed in me from the same place, as time passes and the world changes — gratitude and warmth that were hard to put into words."
+      },
+      youtube:"https://youtu.be/DVqJE7-1TcU",
+      shorts:"https://www.youtube.com/shorts/LRw9VMBgBA0"
+    },
+    {
+      id:"white-lie", artist:"eunryul", date:"2026. 12. 20.", dur:"3:25",
+      cover:"../assets/ent/cover-eunryul-white-lie.jpg",
+      title:{ ko:"하얀 거짓말 (White Lie)", en:"White Lie" },
+      genre:{ ko:"겨울 발라드", en:"Winter ballad" },
+      desc:{
+        ko:"눈 내리는 겨울 밤 골목길, 사랑하는 사람을 보내주기 위해 지어낸 하얗고 서글픈 거짓말. “그냥 내가 싫어졌다고 믿어줘”라는 한마디에 담은 겨울 발라드입니다.",
+        en:"A snowy winter night in a narrow alley, and a pale, sorrowful lie told to let a loved one go: “Just believe that you no longer love me.” A winter ballad."
+      },
+      youtube:"https://youtu.be/QD-wzksKqm8",
+      shorts:"https://www.youtube.com/shorts/eEv1sXsDtJw"
+    },
+    {
+      id:"first-snow", artist:"soulfulgirl", date:"2026. 12. 20.", dur:"2:45",
+      cover:"../assets/ent/cover-soulfulgirl-first-snow.jpg",
+      title:{ ko:"첫눈이 오기 전에", en:"Before the First Snow" },
+      genre:{ ko:"이별 발라드", en:"Farewell ballad" },
+      desc:{
+        ko:"창문 틈으로 스며드는 찬 공기처럼, 붙잡고 있던 마지막 온기까지 내 손으로 가만히 놓아 주며 첫눈이 오기 전에 너를 조용히 보내는 마음을 담은 이별 발라드입니다.",
+        en:"Like cold air seeping through a window gap, letting go with quiet hands of the last warmth held onto — a farewell ballad about sending someone off before the first snow falls."
+      },
+      youtube:"https://youtu.be/_IG7lqrAVjY",
+      shorts:null
+    }
+  ];
+  RELEASES.forEach(function(r){ r.i18n = null; });
+
+  var byArtist = {};
+  ARTISTS.forEach(function(a){ a.releases = []; byArtist[a.id] = a; });
+  RELEASES.forEach(function(r){ if(byArtist[r.artist]) byArtist[r.artist].releases.push(r); });
+
+  /* ---------- 동적 문자열 ---------- */
+  var DYN = {
+    ko: {
+      tabAll:"전체",
+      allReleases:"전체 발매곡",
+      releasesCount:function(n){ return "발매곡 " + n + "곡"; },
+      noRelease:"발매 준비 중",
+      viewArtist:"아티스트 보기 →",
+      emptyTag:"Coming soon",
+      emptyTitle:"발매 준비 중",
+      emptyBody:"SUHA의 첫 발매를 준비하고 있습니다. 공개되면 이곳에 가장 먼저 올립니다.",
+      emptyCount:"아직 공개된 발매곡이 없습니다.",
+      single:"싱글",
+      coverAlt:function(artist, title){ return "앨범 커버 — " + artist + " 〈" + title + "〉"; },
+      releaseDate:"발매일",
+      ytBtn:"YouTube — 공식 오디오 듣기",
+      soon:"YouTube 공개 준비 중",
+      creditLyrics:"김현재 (작사)",
+      creditProduced:"diopresent Ent.",
+      creditAi:"Suno (보컬·연주: AI 합성 음원)",
+      aiNote:"모든 발매곡은 AI 음악 생성 도구(Suno)를 활용해 제작한 음원으로, 보컬과 연주는 실제 가수가 아닌 AI 합성 음성입니다."
+    },
+    en: {
+      tabAll:"All",
+      allReleases:"All Releases",
+      releasesCount:function(n){ return n + (n === 1 ? " release" : " releases"); },
+      noRelease:"Preparing a release",
+      viewArtist:"View artist →",
+      emptyTag:"Coming soon",
+      emptyTitle:"Release in preparation",
+      emptyBody:"SUHA’s first release is in preparation. It will appear here as soon as it is out.",
+      emptyCount:"No releases yet.",
+      single:"Single",
+      coverAlt:function(artist, title){ return "Album cover — " + artist + " “" + title + "”"; },
+      releaseDate:"Released",
+      ytBtn:"Listen on YouTube — Official Audio",
+      soon:"Coming shortly on YouTube",
+      creditLyrics:"김현재 (lyrics)",
+      creditProduced:"diopresent Ent.",
+      creditAi:"Suno (AI vocals &amp; instruments)",
+      aiNote:"Every release is made with the AI music tool Suno; its vocals and instruments are AI-synthesized, not a human singer."
+    }
+  };
+  function T(key){ return DYN[lang][key]; }
+  function L(obj){ return obj ? (obj[lang] !== undefined ? obj[lang] : obj.ko) : ""; }
+
+  /* ---------- DOM ---------- */
+  var metaDesc = document.querySelector('meta[name="description"]');
+  var i18nNodes = Array.prototype.slice.call(document.querySelectorAll("[data-i18n]"));
+  var i18nAttrNodes = Array.prototype.slice.call(document.querySelectorAll("[data-i18n-attr]"));
+  var langBtns = Array.prototype.slice.call(document.querySelectorAll(".lang-btn"));
+  var tabbarIn = document.getElementById("tabbarIn");
+  var panel = document.getElementById("artistPanel");
+  var KO = {};
+
+  var EN = {
+    pageTitle: "diopresent Ent. — DIO PRESENT Entertainment",
+    metaDesc: "diopresent Ent. (DIO PRESENT Entertainment) — music production and releases: TIAND, EUNRYUL, Soulful Girl, diopresent and SUHA. Album covers, credits and official audio.",
+    brandAria: "DIO PRESENT — Home",
+    navAria: "Main sections",
+    langAria: "Language",
+    branchAria: "Go to DIO PRESENT Architects — architecture office",
+    branchLink: "<span aria-hidden=\"true\">←</span> ARCHITECTS",
+    heroTitle: "We make music,<br>and release it to the world",
+    heroOfficeName: "diopresent Ent.",
+    heroOfficeSub: "Music Production &amp; Releases · Seoul",
+    heroLead: "diopresent Ent. is a music production and releasing label led by Kim Hyeonjae in Seoul. Lyrics and releases are handled by the label, and official audio is shared under the names TIAND, EUNRYUL, Soulful Girl, diopresent and SUHA.",
+    heroBranch: "<span aria-hidden=\"true\">←</span> DIOPRESENT ARCHITECTS — architecture office",
+    featAria: "TIAND — On a Cold Night, Is Someone on Your Mind? View release",
+    featAlt: "Album cover — TIAND “On a Cold Night, Is Someone on Your Mind?”",
+    featTitle: "TIAND — On a Cold Night, Is Someone on Your Mind?",
+    featYt: "Listen to the official audio on YouTube <span aria-hidden=\"true\">↗</span>",
+    artistsTitle: "Artists &amp; Releases",
+    artistsLead: "Choose an artist in the tabs to see their introduction and releases. Every song comes with its album cover, credits and official audio on YouTube.",
+    tablistAria: "Choose an artist",
+    channelTitle: "diopresent on YouTube",
+    channelLead: "Official audio for every release is published on the YouTube channel diopresent. The playlist lets you listen to the releases in a row.",
+    ch1Title: "YouTube channel — diopresent",
+    ch1Desc: "The official channel for official audio videos and release news.",
+    ch1Go: "Open channel <span aria-hidden=\"true\">↗</span>",
+    ch2Title: "Playlist — Releases (Official Audio)",
+    ch2Desc: "diopresent Ent. official audio releases, collected in one playlist.",
+    ch2Go: "Listen to playlist <span aria-hidden=\"true\">↗</span>",
+    ch3Title: "Shorts — highlight previews",
+    ch3Desc: "Short vertical clips of the highlight section from both songs.",
+    sh1: "TIAND — A Story I Want to Tell You #Shorts <span aria-hidden=\"true\">↗</span>",
+    sh2: "EUNRYUL — White Lie #Shorts <span aria-hidden=\"true\">↗</span>",
+    contactTitle: "Music &amp; release inquiries",
+    contactName: "diopresent Ent. · Kim Hyeonjae, Director",
+    copyEmailLabel: "Copy",
+    toastEmail: "Email address copied",
+    contactArchLink: "DIOPRESENT ARCHITECTS — architecture office <span aria-hidden=\"true\">→</span>",
+    addrText: "Room 802, 12 Seungbang 6-gil, Gwanak-gu, Seoul<br>(Namhyeon-dong, Rich Gold Ville)",
+    contactOfficeName: "diopresent Ent. — DIO PRESENT Entertainment",
+    footerName: "diopresent Ent."
+  };
+
+  /* ---------- 탭 · 패널 ---------- */
+  var active = "all";
+  var ARTIST_ORDER = ["all"].concat(ARTISTS.map(function(a){ return a.id; }));
+
+  function countOf(id){
+    /* 전체 탭의 숫자는 전체 아티스트 수, 아티스트별 탭의 숫자는 그 아티스트의 발매곡 수 */
+    if(id === "all") return ARTISTS.length;
+    return byArtist[id] ? byArtist[id].releases.length : 0;
+  }
+  function tabLabel(id){
+    if(id === "all") return T("tabAll");
+    var a = byArtist[id];
+    return lang === "en" ? a.en : a.ko;
+  }
+  function artistDisplay(a){ return lang === "en" ? a.nameEn : a.ko; }
+
+  function el(tag, cls, text){
+    var n = document.createElement(tag);
+    if(cls) n.className = cls;
+    if(text !== undefined && text !== null) n.textContent = text;
+    return n;
+  }
+
+  function renderTabs(){
+    tabbarIn.innerHTML = "";
+    ARTIST_ORDER.forEach(function(id){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "atab" + (id === active ? " on" : "");
+      b.id = "tab-" + id;
+      b.setAttribute("role", "tab");
+      b.setAttribute("aria-selected", id === active ? "true" : "false");
+      b.setAttribute("aria-controls", "artistPanel");
+      b.setAttribute("data-artist", id);
+      b.innerHTML = tabLabel(id) + ' <span class="n">' + countOf(id) + '</span>';
+      tabbarIn.appendChild(b);
+    });
+    syncTabs();
+  }
+  function syncTabs(){
+    Array.prototype.forEach.call(tabbarIn.querySelectorAll(".atab"), function(b){
+      var on = b.getAttribute("data-artist") === active;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    panel.setAttribute("aria-labelledby", "tab-" + active);
+  }
+
+  function releaseCard(r){
+    var a = byArtist[r.artist];
+    var card = el("article", "rel");
+    card.id = "rel-" + r.id;
+
+    var fig = el("figure", "rel-cover");
+    var img = document.createElement("img");
+    img.src = r.cover;
+    img.width = 900; img.height = 900;
+    img.loading = "lazy";
+    img.alt = T("coverAlt")(artistDisplay(a), L(r.title));
+    fig.appendChild(img);
+    card.appendChild(fig);
+
+    var body = el("div", "rel-body");
+
+    var meta = el("p", "rel-meta");
+    meta.appendChild(el("span", "", T("single")));
+    meta.appendChild(el("span", "", L(r.genre)));
+    var dur = el("span", "dur", r.dur);
+    meta.appendChild(dur);
+    body.appendChild(meta);
+
+    body.appendChild(el("h4", "rel-title", L(r.title)));
+    body.appendChild(el("p", "rel-artist", artistDisplay(a)));
+    body.appendChild(el("p", "rel-desc", L(r.desc)));
+
+    var date = el("p", "rel-date");
+    var bTag = el("b", "", T("releaseDate"));
+    date.appendChild(bTag);
+    date.appendChild(document.createTextNode(" " + r.date));
+    body.appendChild(date);
+
+    var credits = document.createElement("dl");
+    credits.className = "rel-credits";
+    [
+      ["Lyrics", T("creditLyrics")],
+      ["Produced by", T("creditProduced")],
+      ["AI Music", T("creditAi")]
+    ].forEach(function(pair){
+      var row = document.createElement("div");
+      row.appendChild(el("dt", "", pair[0]));
+      var dd = el("dd");
+      dd.innerHTML = pair[1];
+      row.appendChild(dd);
+      credits.appendChild(row);
+    });
+    body.appendChild(credits);
+
+    var foot = el("div", "rel-foot");
+    if(r.youtube){
+      var yt = document.createElement("a");
+      yt.className = "rel-btn";
+      yt.href = r.youtube;
+      yt.target = "_blank";
+      yt.rel = "noopener noreferrer";
+      yt.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg><span>' + T("ytBtn") + '</span>';
+      foot.appendChild(yt);
+    } else {
+      foot.appendChild(el("span", "rel-soon", T("soon")));
+    }
+    if(r.shorts){
+      var sh = document.createElement("a");
+      sh.className = "rel-btn alt";
+      sh.href = r.shorts;
+      sh.target = "_blank";
+      sh.rel = "noopener noreferrer";
+      sh.textContent = "Shorts ↗";
+      foot.appendChild(sh);
+    }
+    body.appendChild(foot);
+    card.appendChild(body);
+    return card;
+  }
+
+  function releaseGrid(list){
+    var g = el("div", "rel-grid");
+    list.forEach(function(r){ g.appendChild(releaseCard(r)); });
+    return g;
+  }
+
+  function renderPanel(){
+    panel.innerHTML = "";
+    if(active === "all"){
+      var roster = el("div", "roster");
+      ARTISTS.forEach(function(a){
+        var c = document.createElement("button");
+        c.type = "button";
+        c.className = "acard";
+        c.setAttribute("data-jump", a.id);
+        var n = a.releases.length;
+        c.innerHTML =
+          '<span class="ac-num">' + a.no + '</span>' +
+          '<span class="ac-name">' + (lang === "en" ? a.nameEn : a.nameKo) + (lang === "ko" && a.sub ? '<small>' + a.sub + '</small>' : '') + '</span>' +
+          '<span class="ac-count">' + (n ? T("releasesCount")(n) : T("noRelease")) + '</span>' +
+          '<span class="ac-intro">' + L(a.intro) + '</span>' +
+          '<span class="ac-go">' + T("viewArtist") + '</span>';
+        roster.appendChild(c);
+      });
+      panel.appendChild(roster);
+
+      var head = el("h3", "release-heading");
+      head.innerHTML = T("allReleases") + ' <span class="n">' + RELEASES.length + '</span>';
+      panel.appendChild(head);
+      panel.appendChild(releaseGrid(RELEASES));
+      panel.appendChild(aiNote());
+    } else {
+      var a = byArtist[active];
+      var ah = el("div", "artist-head");
+      ah.appendChild(el("span", "k", "Artist"));
+      var nm = el("h3", "artist-name");
+      nm.innerHTML = (lang === "en" ? a.nameEn : a.nameKo) + ((lang === "ko" && a.sub) ? '<small>' + a.sub + '</small>' : '');
+      ah.appendChild(nm);
+      ah.appendChild(el("p", "artist-intro", L(a.intro)));
+      panel.appendChild(ah);
+
+      if(a.releases.length){
+        var h = el("h4", "release-heading");
+        h.innerHTML = (lang === "en" ? "Releases" : "발매곡") + ' <span class="n">' + a.releases.length + '</span>';
+        panel.appendChild(h);
+        panel.appendChild(releaseGrid(a.releases));
+        panel.appendChild(aiNote());
+      } else {
+        var empty = el("div", "empty-artist");
+        empty.appendChild(el("span", "st", T("emptyTag")));
+        empty.appendChild(el("h4", "", T("emptyTitle")));
+        empty.appendChild(el("p", "", a.empty ? L(a.empty) : T("emptyBody")));
+        panel.appendChild(empty);
+      }
+    }
+    syncTabs();
+  }
+  function aiNote(){
+    return el("p", "ai-note", T("aiNote"));
+  }
+
+  /* ---------- 해시 · 탭 전환 ---------- */
+  function validId(id){ return id === "all" || Object.prototype.hasOwnProperty.call(byArtist, id); }
+  function hashId(){
+    var h = (location.hash || "").replace(/^#/, "");
+    return validId(h) ? h : null;
+  }
+  function scrollToArtists(){
+    var sec = document.getElementById("artists");
+    if(!sec) return;
+    var top = sec.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop) - 58;
+    try{ window.scrollTo({ top: Math.max(0, top), behavior: "smooth" }); }
+    catch(e){ window.scrollTo(0, Math.max(0, top)); }
+  }
+  function setArtist(id, scroll){
+    if(!validId(id)) id = "all";
+    active = id;
+    try{ history.replaceState(null, "", "#" + id); }
+    catch(e){ location.hash = id; }
+    syncTabs();
+    renderPanel();
+    if(scroll) scrollToArtists();
+  }
+
+  tabbarIn.addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest(".atab") : null;
+    if(!b) return;
+    var id = b.getAttribute("data-artist");
+    if(id && id !== active) setArtist(id, false);
+  });
+  tabbarIn.addEventListener("keydown", function(e){
+    var key = e.key;
+    if(key !== "ArrowRight" && key !== "ArrowLeft" && key !== "Home" && key !== "End") return;
+    var tabs = Array.prototype.slice.call(tabbarIn.querySelectorAll(".atab"));
+    var i = tabs.indexOf(document.activeElement);
+    if(i < 0) return;
+    e.preventDefault();
+    var next = i;
+    if(key === "ArrowRight") next = (i + 1) % tabs.length;
+    if(key === "ArrowLeft") next = (i - 1 + tabs.length) % tabs.length;
+    if(key === "Home") next = 0;
+    if(key === "End") next = tabs.length - 1;
+    var id = tabs[next].getAttribute("data-artist");
+    if(id !== active) setArtist(id, false);
+    var again = document.getElementById("tab-" + id);
+    if(again) again.focus();
+  });
+  document.addEventListener("click", function(e){
+    var j = e.target.closest ? e.target.closest("[data-jump]") : null;
+    if(!j) return;
+    var id = j.getAttribute("data-jump");
+    if(!validId(id)) return;
+    e.preventDefault();
+    setArtist(id, true);
+  });
+  window.addEventListener("hashchange", function(){
+    var id = hashId();
+    if(id && id !== active){ active = id; syncTabs(); renderPanel(); }
+  });
+
+  /* ---------- 한국어 · 영어 전환 ---------- */
+  function captureKO(){
+    i18nNodes.forEach(function(n){ KO[n.getAttribute("data-i18n")] = n.innerHTML; });
+    i18nAttrNodes.forEach(function(n){
+      n.getAttribute("data-i18n-attr").split(";").forEach(function(pair){
+        var cut = pair.indexOf(":");
+        if(cut < 0) return;
+        var attr = pair.slice(0, cut).trim(), key = pair.slice(cut + 1).trim();
+        var v = n.getAttribute(attr);
+        if(v !== null) KO[key] = v;
+      });
+    });
+    KO.pageTitle = document.title;
+    if(metaDesc) KO.metaDesc = metaDesc.getAttribute("content") || "";
+  }
+  function tr(key){
+    if(lang === "en" && Object.prototype.hasOwnProperty.call(EN, key)) return EN[key];
+    if(Object.prototype.hasOwnProperty.call(KO, key)) return KO[key];
+    return "";
+  }
+  function applyLang(next, persist){
+    lang = next === "en" ? "en" : "ko";
+    document.documentElement.lang = lang;
+    if(persist !== false){
+      try{ localStorage.setItem(LANG_KEY, lang); }catch(e){}
+    }
+    document.title = tr("pageTitle");
+    if(metaDesc) metaDesc.setAttribute("content", tr("metaDesc"));
+    i18nNodes.forEach(function(n){
+      n.innerHTML = tr(n.getAttribute("data-i18n"));
+    });
+    i18nAttrNodes.forEach(function(n){
+      n.getAttribute("data-i18n-attr").split(";").forEach(function(pair){
+        var cut = pair.indexOf(":");
+        if(cut < 0) return;
+        var attr = pair.slice(0, cut).trim(), key = pair.slice(cut + 1).trim();
+        n.setAttribute(attr, tr(key));
+      });
+    });
+    langBtns.forEach(function(b){
+      var on = b.getAttribute("data-lang") === lang;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    renderTabs();
+    renderPanel();
+  }
+  langBtns.forEach(function(b){
+    b.addEventListener("click", function(){
+      var next = b.getAttribute("data-lang");
+      if(next && next !== lang) applyLang(next);
+    });
+  });
+
+  /* ---------- 이메일 복사 · 토스트 ---------- */
+  var toast = document.getElementById("toast");
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 2200);
+  }
+  function legacyCopy(text){
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try{ ok = document.execCommand("copy"); }catch(e){}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  var copyEmail = document.getElementById("copyEmail");
+  if(copyEmail){
+    copyEmail.addEventListener("click", function(){
+      var text = document.getElementById("emailText").textContent.trim();
+      var done = function(){ showToast(copyEmail.getAttribute("data-toast")); };
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done, function(){
+          if(legacyCopy(text)) done();
+        });
+      } else if(legacyCopy(text)){ done(); }
+    });
+  }
+
+  /* ---------- 시작 ---------- */
+  var initial = hashId();
+  if(initial) active = initial;
+  captureKO();
+  applyLang(lang, false);
+})();
+</script>
+</body>
+</html>
