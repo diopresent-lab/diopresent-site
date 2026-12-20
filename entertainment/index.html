@@ -295,13 +295,13 @@ section{scroll-margin-top:calc(var(--topbar) + 56px)}
         <a class="hero-branch" href="../architecture/" data-i18n="heroBranch"><span aria-hidden="true">←</span> DIOPRESENT ARCHITECTS — 건축사사무소</a>
       </div>
       <div class="hero-feat">
-        <a class="feat-link" href="#artists" data-jump="suha" aria-label="SUHA — CAN'T GET ENOUGH 발매곡 보기" data-i18n-attr="aria-label:featAria">
+        <a class="feat-link" href="#artists" data-jump="tiand" aria-label="띠앙드 (TIAND) — 다음에 밥 한 번 먹자는 말 발매곡 보기" data-i18n-attr="aria-label:featAria">
           <span class="feat-tag">New Release · 2026. 12. 20.</span>
-          <div class="feat-art"><img src="../assets/ent/cover-suha-cant-get-enough.jpg" width="900" height="900" alt="앨범 커버 — SUHA 〈CAN'T GET ENOUGH〉" data-i18n-attr="alt:featAlt"></div>
+          <div class="feat-art"><img src="../assets/ent/cover-tiand-meal-someday.jpg" width="900" height="900" alt="앨범 커버 — 띠앙드 (TIAND) 〈다음에 밥 한 번 먹자는 말〉" data-i18n-attr="alt:featAlt"></div>
         </a>
         <p class="feat-cap">
-          <b data-i18n="featTitle">SUHA — CAN'T GET ENOUGH</b>
-          <a class="feat-yt" href="https://youtu.be/dF2vUmO5zLY" target="_blank" rel="noopener noreferrer" data-i18n="featYt">YouTube에서 공식 오디오 듣기 <span aria-hidden="true">↗</span></a>
+          <b data-i18n="featTitle">띠앙드 (TIAND) — 다음에 밥 한 번 먹자는 말</b>
+          <a class="feat-yt" href="https://youtu.be/KRHIMx-K03s" target="_blank" rel="noopener noreferrer" data-i18n="featYt">YouTube에서 공식 오디오 듣기 <span aria-hidden="true">↗</span></a>
         </p>
       </div>
     </div>
@@ -416,8 +416,8 @@ section{scroll-margin-top:calc(var(--topbar) + 56px)}
     {
       id:"tiand", no:"01", ko:"띠앙드 (TIAND)", en:"TIAND", nameKo:"띠앙드", nameEn:"TIAND", sub:"TIAND",
       intro:{
-        ko:"겨울 발라드와 어쿠스틱 위로송을 들려주는 이름. 〈추운 밤, 생각나는 사람 있어요?〉와 〈너에게 들려주고 싶은 이야기〉를 발표했습니다.",
-        en:"A name for winter ballads and acoustic songs of comfort — “On a Cold Night, Is Someone on Your Mind?” and “A Story I Want to Tell You.”"
+        ko:"겨울 발라드와 어쿠스틱 위로송을 들려주는 이름. 〈추운 밤, 생각나는 사람 있어요?〉, 〈너에게 들려주고 싶은 이야기〉에 이어 〈다음에 밥 한 번 먹자는 말〉에서 오래된 인연을 떠올리는 담담한 인디 록 발라드를 들려줍니다.",
+        en:"A name for winter ballads and acoustic songs of comfort — after “On a Cold Night, Is Someone on Your Mind?” and “A Story I Want to Tell You,” “Let's Grab a Meal Sometime” brings a quiet indie rock ballad for a bond that has drifted apart."
       }
     },
     {
@@ -456,6 +456,18 @@ section{scroll-margin-top:calc(var(--topbar) + 56px)}
 
   /* 유튜브 링크가 확인된 곡만 youtube 값을 채운다. 링크를 모르는 곡은 null로 두면 버튼 대신 안내가 표시된다. */
   var RELEASES = [
+    {
+      id:"meal-someday", artist:"tiand", date:"2026. 12. 20.", dur:"2:48",
+      cover:"../assets/ent/cover-tiand-meal-someday.jpg",
+      title:{ ko:"다음에 밥 한 번 먹자는 말", en:"Let's Grab a Meal Sometime" },
+      genre:{ ko:"인디 록 발라드", en:"Indie rock ballad" },
+      desc:{
+        ko:"해 질 녘 식당 창가, 물컵 두 잔만 놓인 빈 테이블에 앉아 미워한 것도 다툰 것도 없이 서로의 계절이 달라져 버린 사이를 떠올립니다. 끝내 건네지 못한 “다음에 밥 한 번 먹자는 말” 한마디를 담담하게 내려놓는 띠앙드 (TIAND)의 인디 록 발라드입니다.",
+        en:"At dusk by a restaurant window, an empty table with only two glasses of water — remembering a bond whose seasons drifted apart, with no quarrel and no resentment. “Let's Grab a Meal Sometime,” a common little line left unsaid, settles quietly in this indie rock ballad by TIAND."
+      },
+      youtube:"https://youtu.be/KRHIMx-K03s",
+      shorts:null
+    },
     {
       id:"cant-get-enough", artist:"suha", date:"2026. 12. 20.", dur:"3:08",
       cover:"../assets/ent/cover-suha-cant-get-enough.jpg",
@@ -605,9 +617,9 @@ section{scroll-margin-top:calc(var(--topbar) + 56px)}
     heroOfficeSub: "Music Production &amp; Releases · Seoul",
     heroLead: "diopresent Ent. is a music production and releasing label led by Kim Hyeonjae in Seoul. Lyrics and releases are handled by the label, and official audio is shared under the names TIAND, EUNRYUL, Soulful Girl, diopresent and SUHA.",
     heroBranch: "<span aria-hidden=\"true\">←</span> DIOPRESENT ARCHITECTS — architecture office",
-    featAria: "SUHA — CAN'T GET ENOUGH. View release",
-    featAlt: "Album cover — SUHA “CAN'T GET ENOUGH”",
-    featTitle: "SUHA — CAN'T GET ENOUGH",
+    featAria: "TIAND — Let's Grab a Meal Sometime. View release",
+    featAlt: "Album cover — TIAND “Let's Grab a Meal Sometime”",
+    featTitle: "TIAND — Let's Grab a Meal Sometime",
     featYt: "Listen to the official audio on YouTube <span aria-hidden=\"true\">↗</span>",
     artistsTitle: "Artists &amp; Releases",
     artistsLead: "Choose an artist in the tabs to see their introduction and releases. Every song comes with its album cover, credits and official audio on YouTube.",
