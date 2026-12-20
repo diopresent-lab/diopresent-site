@@ -295,13 +295,13 @@ section{scroll-margin-top:calc(var(--topbar) + 56px)}
         <a class="hero-branch" href="../architecture/" data-i18n="heroBranch"><span aria-hidden="true">←</span> DIOPRESENT ARCHITECTS — 건축사사무소</a>
       </div>
       <div class="hero-feat">
-        <a class="feat-link" href="#artists" data-jump="tiand" aria-label="띠앙드 (TIAND) — 추운 밤, 생각나는 사람 있어요? 발매곡 보기" data-i18n-attr="aria-label:featAria">
+        <a class="feat-link" href="#artists" data-jump="suha" aria-label="SUHA — CAN'T GET ENOUGH 발매곡 보기" data-i18n-attr="aria-label:featAria">
           <span class="feat-tag">New Release · 2026. 12. 20.</span>
-          <div class="feat-art"><img src="../assets/ent/cover-tiand-cold-night.jpg" width="900" height="900" alt="앨범 커버 — 띠앙드 (TIAND) 〈추운 밤, 생각나는 사람 있어요?〉" data-i18n-attr="alt:featAlt"></div>
+          <div class="feat-art"><img src="../assets/ent/cover-suha-cant-get-enough.jpg" width="900" height="900" alt="앨범 커버 — SUHA 〈CAN'T GET ENOUGH〉" data-i18n-attr="alt:featAlt"></div>
         </a>
         <p class="feat-cap">
-          <b data-i18n="featTitle">띠앙드 (TIAND) — 추운 밤, 생각나는 사람 있어요?</b>
-          <a class="feat-yt" href="https://youtu.be/Nlo2n1cbdBg" target="_blank" rel="noopener noreferrer" data-i18n="featYt">YouTube에서 공식 오디오 듣기 <span aria-hidden="true">↗</span></a>
+          <b data-i18n="featTitle">SUHA — CAN'T GET ENOUGH</b>
+          <a class="feat-yt" href="https://youtu.be/dF2vUmO5zLY" target="_blank" rel="noopener noreferrer" data-i18n="featYt">YouTube에서 공식 오디오 듣기 <span aria-hidden="true">↗</span></a>
         </p>
       </div>
     </div>
@@ -423,8 +423,8 @@ section{scroll-margin-top:calc(var(--topbar) + 56px)}
     {
       id:"eunryul", no:"02", ko:"은률 (EUNRYUL)", en:"EUNRYUL", nameKo:"은률", nameEn:"EUNRYUL", sub:"EUNRYUL",
       intro:{
-        ko:"2026년 겨울, 〈하얀 거짓말 (White Lie)〉로 시작한 이름. 사랑하는 사람을 보내주기 위해 지어낸 하얗고 서글픈 거짓말을 노래합니다.",
-        en:"Introduced in the winter of 2026 with “White Lie” — a pale, sorrowful lie invented to let a loved one go."
+        ko:"2026년 겨울, 〈하얀 거짓말 (White Lie)〉로 시작한 이름. 이어서 〈Green House〉에서 바쁜 하루의 끝에 잠시 머물러 숨을 고를 수 있는 온기를 들려줍니다.",
+        en:"Introduced in the winter of 2026 with “White Lie,” and followed by “Green House” — a warm place to rest and catch your breath at the end of a busy day."
       }
     },
     {
@@ -448,18 +448,52 @@ section{scroll-margin-top:calc(var(--topbar) + 56px)}
     {
       id:"suha", no:"05", ko:"SUHA", en:"SUHA", nameKo:"SUHA", nameEn:"SUHA", sub:"",
       intro:{
-        ko:"발매를 준비하고 있는 아티스트입니다.",
-        en:"An artist preparing a release."
-      },
-      empty:{
-        ko:"SUHA의 첫 발매를 준비하고 있습니다. 공개되면 이곳에 가장 먼저 올립니다.",
-        en:"SUHA’s first release is in preparation. It will appear here as soon as it is out."
+        ko:"2026년 겨울, 첫 공개곡 〈CAN'T GET ENOUGH〉로 문을 연 이름. 네온 불빛이 번지는 자정의 공기 속, 멈출 수 없는 끌림을 미드나잇 팝/R&B로 들려줍니다.",
+        en:"Opened in the winter of 2026 with the first release “CAN'T GET ENOUGH” — midnight pop/R&B about an irresistible pull in the neon-lit air after midnight."
       }
     }
   ];
 
   /* 유튜브 링크가 확인된 곡만 youtube 값을 채운다. 링크를 모르는 곡은 null로 두면 버튼 대신 안내가 표시된다. */
   var RELEASES = [
+    {
+      id:"cant-get-enough", artist:"suha", date:"2026. 12. 20.", dur:"3:08",
+      cover:"../assets/ent/cover-suha-cant-get-enough.jpg",
+      title:{ ko:"CAN'T GET ENOUGH", en:"CAN'T GET ENOUGH" },
+      genre:{ ko:"미드나잇 팝 / R&B", en:"Midnight pop / R&B" },
+      desc:{
+        ko:"네온 불빛이 번지는 창가, 자정의 공기가 방 안을 천천히 흐르는 순간. SUHA의 첫 공개곡 〈CAN'T GET ENOUGH〉는 가까워질수록 멈출 수 없는 끌림을 영어 가사로 담은 미드나잇 팝/R&B입니다.",
+        en:"“Midnight moving through the room.” At the window where neon light spills in, SUHA’s first release, “CAN'T GET ENOUGH,” is a midnight pop/R&B song about a pull you cannot stop — sung in English."
+      },
+      artwork:{ ko:"SUHA", en:"SUHA" },
+      youtube:"https://youtu.be/dF2vUmO5zLY",
+      shorts:null
+    },
+    {
+      id:"green-house", artist:"eunryul", date:"2026. 12. 20.", dur:"3:52",
+      cover:"../assets/ent/cover-eunryul-green-house.jpg",
+      title:{ ko:"Green House", en:"Green House" },
+      genre:{ ko:"어쿠스틱 포크 / 힐링", en:"Acoustic folk / Healing" },
+      desc:{
+        ko:"회색빛 빌딩 숲을 지나 작은 문을 열면, 바깥세상 소음은 멀어지고 초록빛 공기와 흙내음이 먼저 반겨 줍니다. 〈Green House〉는 바쁜 하루의 끝에 잠시 멈춰 쉬어 가는 시간, 따스한 온기 속에서 저절로 숨이 깊어지는 어쿠스틱 포크입니다.",
+        en:"Past the grey forest of buildings, a small door opens and the noise of the world falls away — green air and the scent of soil greet you first. “Green House” is an acoustic folk song for a moment of rest at the end of a busy day, a warm place where your breathing deepens on its own."
+      },
+      artwork:{ ko:"은률 (EUNRYUL)", en:"EUNRYUL" },
+      youtube:"https://youtu.be/2Jb_DCoYmPU",
+      shorts:null
+    },
+    {
+      id:"first-snow", artist:"soulfulgirl", date:"2026. 12. 20.", dur:"2:45",
+      cover:"../assets/ent/cover-soulfulgirl-first-snow.jpg",
+      title:{ ko:"첫눈이 오기 전에", en:"Before the First Snow" },
+      genre:{ ko:"이별 발라드", en:"Farewell ballad" },
+      desc:{
+        ko:"창문 틈으로 스며드는 찬 공기처럼, 붙잡고 있던 마지막 온기까지 내 손으로 가만히 놓아 주며 첫눈이 오기 전에 너를 조용히 보내는 마음을 담은 이별 발라드입니다.",
+        en:"Like cold air seeping through a window gap, letting go with quiet hands of the last warmth held onto — a farewell ballad about sending someone off before the first snow falls."
+      },
+      youtube:"https://youtu.be/_IG7lqrAVjY",
+      shorts:null
+    },
     {
       id:"cold-night", artist:"tiand", date:"2026. 12. 20.", dur:"2:51",
       cover:"../assets/ent/cover-tiand-cold-night.jpg",
@@ -495,18 +529,6 @@ section{scroll-margin-top:calc(var(--topbar) + 56px)}
       },
       youtube:"https://youtu.be/QD-wzksKqm8",
       shorts:"https://www.youtube.com/shorts/eEv1sXsDtJw"
-    },
-    {
-      id:"first-snow", artist:"soulfulgirl", date:"2026. 12. 20.", dur:"2:45",
-      cover:"../assets/ent/cover-soulfulgirl-first-snow.jpg",
-      title:{ ko:"첫눈이 오기 전에", en:"Before the First Snow" },
-      genre:{ ko:"이별 발라드", en:"Farewell ballad" },
-      desc:{
-        ko:"창문 틈으로 스며드는 찬 공기처럼, 붙잡고 있던 마지막 온기까지 내 손으로 가만히 놓아 주며 첫눈이 오기 전에 너를 조용히 보내는 마음을 담은 이별 발라드입니다.",
-        en:"Like cold air seeping through a window gap, letting go with quiet hands of the last warmth held onto — a farewell ballad about sending someone off before the first snow falls."
-      },
-      youtube:"https://youtu.be/_IG7lqrAVjY",
-      shorts:null
     }
   ];
   RELEASES.forEach(function(r){ r.i18n = null; });
@@ -525,7 +547,7 @@ section{scroll-margin-top:calc(var(--topbar) + 56px)}
       viewArtist:"아티스트 보기 →",
       emptyTag:"Coming soon",
       emptyTitle:"발매 준비 중",
-      emptyBody:"SUHA의 첫 발매를 준비하고 있습니다. 공개되면 이곳에 가장 먼저 올립니다.",
+      emptyBody:"아직 공개된 발매곡이 없습니다. 공개되면 이곳에 가장 먼저 올립니다.",
       emptyCount:"아직 공개된 발매곡이 없습니다.",
       single:"싱글",
       coverAlt:function(artist, title){ return "앨범 커버 — " + artist + " 〈" + title + "〉"; },
@@ -545,7 +567,7 @@ section{scroll-margin-top:calc(var(--topbar) + 56px)}
       viewArtist:"View artist →",
       emptyTag:"Coming soon",
       emptyTitle:"Release in preparation",
-      emptyBody:"SUHA’s first release is in preparation. It will appear here as soon as it is out.",
+      emptyBody:"No releases have been published yet. New releases will appear here first.",
       emptyCount:"No releases yet.",
       single:"Single",
       coverAlt:function(artist, title){ return "Album cover — " + artist + " “" + title + "”"; },
@@ -583,9 +605,9 @@ section{scroll-margin-top:calc(var(--topbar) + 56px)}
     heroOfficeSub: "Music Production &amp; Releases · Seoul",
     heroLead: "diopresent Ent. is a music production and releasing label led by Kim Hyeonjae in Seoul. Lyrics and releases are handled by the label, and official audio is shared under the names TIAND, EUNRYUL, Soulful Girl, diopresent and SUHA.",
     heroBranch: "<span aria-hidden=\"true\">←</span> DIOPRESENT ARCHITECTS — architecture office",
-    featAria: "TIAND — On a Cold Night, Is Someone on Your Mind? View release",
-    featAlt: "Album cover — TIAND “On a Cold Night, Is Someone on Your Mind?”",
-    featTitle: "TIAND — On a Cold Night, Is Someone on Your Mind?",
+    featAria: "SUHA — CAN'T GET ENOUGH. View release",
+    featAlt: "Album cover — SUHA “CAN'T GET ENOUGH”",
+    featTitle: "SUHA — CAN'T GET ENOUGH",
     featYt: "Listen to the official audio on YouTube <span aria-hidden=\"true\">↗</span>",
     artistsTitle: "Artists &amp; Releases",
     artistsLead: "Choose an artist in the tabs to see their introduction and releases. Every song comes with its album cover, credits and official audio on YouTube.",
@@ -695,11 +717,13 @@ section{scroll-margin-top:calc(var(--topbar) + 56px)}
 
     var credits = document.createElement("dl");
     credits.className = "rel-credits";
-    [
+    var creditRows = [
       ["Lyrics", T("creditLyrics")],
-      ["Produced by", T("creditProduced")],
-      ["AI Music", T("creditAi")]
-    ].forEach(function(pair){
+      ["Produced by", T("creditProduced")]
+    ];
+    if(r.artwork) creditRows.push(["Artwork", L(r.artwork)]);
+    creditRows.push(["AI Music", T("creditAi")]);
+    creditRows.forEach(function(pair){
       var row = document.createElement("div");
       row.appendChild(el("dt", "", pair[0]));
       var dd = el("dd");
