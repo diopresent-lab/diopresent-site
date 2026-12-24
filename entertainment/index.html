@@ -353,13 +353,13 @@ section{scroll-margin-top:calc(var(--topbar) + 56px)}
         <a class="hero-branch" href="../architecture/" data-i18n="heroBranch"><span aria-hidden="true">←</span> DIOPRESENT ARCHITECTS — 건축사사무소</a>
       </div>
       <div class="hero-feat">
-        <a class="feat-link" href="#artists" data-jump="suha" aria-label="SUHA (수하) — Gaslight 발매곡 보기" data-i18n-attr="aria-label:featAria">
+        <a class="feat-link" href="#artists" data-jump="eunryul" aria-label="은률 (EUNRYUL) — 12월의 편지 발매곡 보기" data-i18n-attr="aria-label:featAria">
           <span class="feat-tag">New Release · 2026. 12. 24.</span>
-          <div class="feat-art"><img src="../assets/ent/cover-suha-gaslight.jpg" width="900" height="900" alt="앨범 커버 — SUHA (수하) 〈Gaslight〉" data-i18n-attr="alt:featAlt"></div>
+          <div class="feat-art"><img src="../assets/ent/cover-eunryul-december-letter.jpg" width="900" height="900" alt="앨범 커버 — 은률 (EUNRYUL) 〈12월의 편지 (Letter of December)〉" data-i18n-attr="alt:featAlt"></div>
         </a>
         <p class="feat-cap">
-          <b data-i18n="featTitle">SUHA (수하) — Gaslight</b>
-          <a class="feat-yt" href="https://youtu.be/eBmXTiZPAms" target="_blank" rel="noopener noreferrer" data-i18n="featYt">YouTube에서 공식 오디오 듣기 <span aria-hidden="true">↗</span></a>
+          <b data-i18n="featTitle">은률 (EUNRYUL) — 12월의 편지 (Letter of December)</b>
+          <a class="feat-yt" href="https://youtu.be/uvvcP-a0Nqc" target="_blank" rel="noopener noreferrer" data-i18n="featYt">YouTube에서 공식 오디오 듣기 <span aria-hidden="true">↗</span></a>
         </p>
       </div>
     </div>
@@ -505,8 +505,8 @@ section{scroll-margin-top:calc(var(--topbar) + 56px)}
     {
       id:"eunryul", no:"02", ko:"은률 (EUNRYUL)", en:"EUNRYUL", nameKo:"은률", nameEn:"EUNRYUL", sub:"EUNRYUL",
       intro:{
-        ko:"2026년 겨울, 〈하얀 거짓말 (White Lie)〉로 시작한 이름. 이어서 〈Green House〉에서 바쁜 하루의 끝에 잠시 머물러 숨을 고를 수 있는 온기를 들려주고, 〈겨울이 머무는 시간〉에서는 눈 내리는 겨울 밤하늘 아래 잠시 멈춰 선 마음을 펠트 피아노 발라드로 노래합니다. 〈겨울잠〉에서는 이불을 턱까지 끌어 올리고 하루를 버텨 낸 마음에게 잠시 쉬어 가도 좋다고 속삭입니다.",
-        en:"Introduced in the winter of 2026 with “White Lie,” followed by “Green House” — a warm place to rest and catch your breath at the end of a busy day — and “When Winter Stays,” a felt piano ballad about pausing under a snowy winter night sky. “Hibernation” whispers to a heart that has survived another day to pull the blanket up to the chin and rest a little longer."
+        ko:"2026년 겨울, 〈하얀 거짓말 (White Lie)〉로 시작한 이름. 이어서 〈Green House〉에서 바쁜 하루의 끝에 잠시 머물러 숨을 고를 수 있는 온기를 들려주고, 〈겨울이 머무는 시간〉에서는 눈 내리는 겨울 밤하늘 아래 잠시 멈춰 선 마음을 펠트 피아노 발라드로 노래합니다. 〈겨울잠〉에서는 이불을 턱까지 끌어 올리고 하루를 버텨 낸 마음에게 잠시 쉬어 가도 좋다고 속삭이고, 〈12월의 편지 (Letter of December)〉에서는 한 해의 마지막 장을 넘기며 말로는 다 전하지 못한 마음을 편지에 담아 전합니다.",
+        en:"Introduced in the winter of 2026 with “White Lie,” followed by “Green House” — a warm place to rest and catch your breath at the end of a busy day — and “When Winter Stays,” a felt piano ballad about pausing under a snowy winter night sky. “Hibernation” whispers to a heart that has survived another day to pull the blanket up to the chin and rest a little longer, while “Letter of December” folds a year's feelings that words could not fully say into a year-end letter."
       }
     },
     {
@@ -545,6 +545,18 @@ section{scroll-margin-top:calc(var(--topbar) + 56px)}
 
   /* 유튜브 링크가 확인된 곡만 youtube 값을 채운다. 링크를 모르는 곡은 null로 두면 버튼 대신 안내가 표시된다. */
   var RELEASES = [
+    {
+      id:"december-letter", artist:"eunryul", date:"2026. 12. 24.", dur:"2:37",
+      cover:"../assets/ent/cover-eunryul-december-letter.jpg",
+      title:{ ko:"12월의 편지 (Letter of December)", en:"Letter of December" },
+      genre:{ ko:"겨울 발라드", en:"Winter Ballad" },
+      desc:{
+        ko:"파스텔빛 설경 수채화 속, 편지를 든 여인이 눈 내린 길을 걸으며 한 해를 마무리합니다. “이건 널 위한 나의 12월의 편지”라고 조용히 건네는 말이 추운 계절의 온기를 불러옵니다. 말로는 다 전하지 못한 마음을 편지에 담아, 유난히 춥고 길었던 올겨울도 너의 온기로 따뜻하게 기억되기를 바라는 겨울 발라드입니다.",
+        en:"In a pastel watercolor of a snowy scene, a woman holding a letter walks a snow-covered path at the close of the year. “This is my December letter for you” is whispered quietly, carrying warmth into the cold season — a winter ballad that folds what words could not fully say into a letter, hoping that even the longest winter will be remembered warmly."
+      },
+      youtube:"https://youtu.be/uvvcP-a0Nqc",
+      shorts:null
+    },
     {
       id:"gaslight", artist:"suha", date:"2026. 12. 24.", dur:"3:23",
       cover:"../assets/ent/cover-suha-gaslight.jpg",
@@ -917,13 +929,13 @@ section{scroll-margin-top:calc(var(--topbar) + 56px)}
     igAria: "Instagram @diopresent_music — open the official account",
     igCtaMain: "Instagram @diopresent_music",
     igCtaSub: "Daily music news &amp; drama OST card news",
-    featAria: "SUHA — Gaslight. View release",
-    featAlt: "Album cover — SUHA “Gaslight”",
+    featAria: "EUNRYUL — Letter of December. View release",
+    featAlt: "Album cover — EUNRYUL “Letter of December”",
     heroBgAlt: "Balwangsan winter panorama — snow-covered mountain ridges under a clear blue winter sky",
     winterBandAria: "Balwangsan winter snow ridges under a blue sky",
     winterBandAlt: "Snow-covered mountain ridges and a clear blue winter sky at Balwangsan",
     winterCap: "Snow ridges at Balwangsan · Winter 2026",
-    featTitle: "SUHA — Gaslight",
+    featTitle: "EUNRYUL — Letter of December",
     featYt: "Listen to the official audio on YouTube <span aria-hidden=\"true\">↗</span>",
     artistsTitle: "Artists &amp; Releases",
     artistsLead: "Choose an artist in the tabs to see their introduction and releases. Every song comes with its album cover, credits and official audio on YouTube.",
