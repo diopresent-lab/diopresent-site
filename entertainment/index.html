@@ -353,13 +353,13 @@ section{scroll-margin-top:calc(var(--topbar) + 56px)}
         <a class="hero-branch" href="../architecture/" data-i18n="heroBranch"><span aria-hidden="true">←</span> DIOPRESENT ARCHITECTS — 건축사사무소</a>
       </div>
       <div class="hero-feat">
-        <a class="feat-link" href="#artists" data-jump="eunryul" aria-label="은률 (EUNRYUL) — 12월의 편지 발매곡 보기" data-i18n-attr="aria-label:featAria">
+        <a class="feat-link" href="#artists" data-jump="soulfulgirl" aria-label="Soulful Girl — 하얀 숨 (EP) 발매곡 보기" data-i18n-attr="aria-label:featAria">
           <span class="feat-tag">New Release · 2026. 12. 24.</span>
-          <div class="feat-art"><img src="../assets/ent/cover-eunryul-december-letter.jpg" width="900" height="900" alt="앨범 커버 — 은률 (EUNRYUL) 〈12월의 편지 (Letter of December)〉" data-i18n-attr="alt:featAlt"></div>
+          <div class="feat-art"><img src="../assets/ent/cover-soulfulgirl-white-breath.jpg" width="900" height="900" alt="앨범 커버 — Soulful Girl 《하얀 숨》 (EP)" data-i18n-attr="alt:featAlt"></div>
         </a>
         <p class="feat-cap">
-          <b data-i18n="featTitle">은률 (EUNRYUL) — 12월의 편지 (Letter of December)</b>
-          <a class="feat-yt" href="https://youtu.be/uvvcP-a0Nqc" target="_blank" rel="noopener noreferrer" data-i18n="featYt">YouTube에서 공식 오디오 듣기 <span aria-hidden="true">↗</span></a>
+          <b data-i18n="featTitle">Soulful Girl — 하얀 숨 (EP)</b>
+          <a class="feat-yt" href="https://youtu.be/YSl3fLvyikw" target="_blank" rel="noopener noreferrer" data-i18n="featYt">YouTube에서 공식 오디오 듣기 <span aria-hidden="true">↗</span></a>
         </p>
       </div>
     </div>
@@ -512,8 +512,8 @@ section{scroll-margin-top:calc(var(--topbar) + 56px)}
     {
       id:"soulfulgirl", no:"03", ko:"Soulful Girl", en:"Soulful Girl", nameKo:"Soulful Girl", nameEn:"Soulful Girl", sub:"",
       intro:{
-        ko:"〈만약에 우리〉로 자존심 때문에 놓아버린 사랑을 노래한 아티스트. 〈첫눈이 오기 전에〉에서는 붙잡고 있던 마지막 온기까지 내려놓는 조용한 이별을, 〈너를 두고 돌아오는 길〉에서는 비 온 뒤 젖은 골목을 홀로 돌아오는 후회를 어쿠스틱 사운드로 들려줍니다. 이어서 〈영화 속 풍경처럼〉과 〈비처럼 영화처럼〉에서는 오래된 극장 앞 빗속 골목과 비 오는 밤거리에 번지는 기억을 시네마 발라드로 담았습니다.",
-        en:"The artist behind “What If It Were Us,” a candid R&B song about a love lost to pride, followed by “Before the First Snow” — a quiet farewell, letting go of the last trace of warmth — and “The Way Back Without You,” the regret of walking home alone after leaving someone behind. “Like a Scene in a Movie” and “Like Rain, Like a Movie” gather memories from a rain-wet alley before an old cinema and a rainy night street into cinema ballads."
+        ko:"〈만약에 우리〉로 자존심 때문에 놓아버린 사랑을 노래한 아티스트. 〈첫눈이 오기 전에〉에서는 붙잡고 있던 마지막 온기까지 내려놓는 조용한 이별을, 〈너를 두고 돌아오는 길〉에서는 비 온 뒤 젖은 골목을 홀로 돌아오는 후회를 어쿠스틱 사운드로 들려줍니다. 이어서 〈영화 속 풍경처럼〉과 〈비처럼 영화처럼〉에서는 오래된 극장 앞 빗속 골목과 비 오는 밤거리에 번지는 기억을 시네마 발라드로 담았습니다. 2026년 겨울에는 미니앨범 《하얀 숨》으로 〈김 서린 창〉, 〈입김〉, 〈녹지 않는 말〉, 〈코트 주머니〉, 〈겨울잠〉, 〈얼음 아래 물소리〉 6곡을 잇는 겨울의 밤을 들려줍니다.",
+        en:"The artist behind “What If It Were Us,” a candid R&B song about a love lost to pride, followed by “Before the First Snow” — a quiet farewell, letting go of the last trace of warmth — and “The Way Back Without You,” the regret of walking home alone after leaving someone behind. “Like a Scene in a Movie” and “Like Rain, Like a Movie” gather memories from a rain-wet alley before an old cinema and a rainy night street into cinema ballads. In the winter of 2026, the mini-album “White Breath” follows six songs through one winter night: “The Frosted Window,” “Breath,” “Words That Never Melt,” “Coat Pocket,” “Winter Sleep” and “Water Under the Ice.”"
       }
     },
     {
@@ -545,6 +545,78 @@ section{scroll-margin-top:calc(var(--topbar) + 56px)}
 
   /* 유튜브 링크가 확인된 곡만 youtube 값을 채운다. 링크를 모르는 곡은 null로 두면 버튼 대신 안내가 표시된다. */
   var RELEASES = [
+    {
+      id:"white-breath-01", artist:"soulfulgirl", date:"2026. 12. 24.", dur:"3:10",
+      cover:"../assets/ent/cover-soulfulgirl-white-breath.jpg",
+      title:{ ko:"김 서린 창", en:"The Frosted Window" },
+      genre:{ ko:"겨울 발라드", en:"Winter Ballad" },
+      desc:{
+        ko:"찬 공기에 김 서린 유리창에 손끝으로 너의 이름을 적다가, 마지막 글자에서 멈춥니다. “지우면 끝일 것만 같아서” 흐려질 때까지 바라만 보는, 미니앨범 《하얀 숨》의 첫 곡입니다.",
+        en:"On a window frosted by the cold air, a fingertip writes your name and stops at the last letter. “Afraid that wiping it away would be the end,” the song only watches until it fades — the opening track of the EP “White Breath.”"
+      },
+      youtube:"https://youtu.be/mpSEV_6swXA",
+      shorts:null
+    },
+    {
+      id:"white-breath-02", artist:"soulfulgirl", date:"2026. 12. 24.", dur:"3:27",
+      cover:"../assets/ent/cover-soulfulgirl-white-breath.jpg",
+      title:{ ko:"입김", en:"Breath" },
+      genre:{ ko:"겨울 발라드", en:"Winter Ballad" },
+      desc:{
+        ko:"버스 정류장 불빛 아래 하얗게 피어나는 숨처럼, 전하지 못한 마음이 너에게로 번져 갑니다. 닿기도 전에 흩어질 걸 알면서도 또 불어 보는 겨울 발라드입니다.",
+        en:"Like breath blooming white under the lights of a bus stop, a feeling left unsaid drifts toward you. A winter ballad that blows again even while knowing it will scatter before it reaches you."
+      },
+      youtube:"https://youtu.be/InLQASjo2hg",
+      shorts:null
+    },
+    {
+      id:"white-breath-03", artist:"soulfulgirl", date:"2026. 12. 24.", dur:"3:30",
+      cover:"../assets/ent/cover-soulfulgirl-white-breath.jpg",
+      title:{ ko:"녹지 않는 말", en:"Words That Never Melt" },
+      genre:{ ko:"겨울 발라드", en:"Winter Ballad" },
+      desc:{
+        ko:"현관문이 닫히던 그날 밤 던진 한마디가 얼음처럼 가슴에 박혀 지워지지 않습니다. “녹지 않는 말이 있어”라고 고백하는, 미안함이 남은 겨울 발라드입니다.",
+        en:"A word thrown on the night the front door closed stays lodged like ice in the heart. “There are words that never melt” — a winter ballad of lingering regret."
+      },
+      youtube:"https://youtu.be/8mnSdbQSEZg",
+      shorts:null
+    },
+    {
+      id:"white-breath-04", artist:"soulfulgirl", date:"2026. 12. 24.", dur:"3:24",
+      cover:"../assets/ent/cover-soulfulgirl-white-breath.jpg",
+      title:{ ko:"코트 주머니", en:"Coat Pocket" },
+      genre:{ ko:"겨울 발라드", en:"Winter Ballad" },
+      desc:{
+        ko:"두꺼운 코트를 꺼내 입던 날, 주머니 끝에서 굴러 나온 작년의 사탕 하나. 양손을 주머니에 넣고 반짝이는 거리를 걸으며 “오늘의 나는 내 편이야”라고 말하는 노래입니다.",
+        en:"The day the thick coat comes out again, a candy from last year rolls out of the pocket. Hands in pockets, walking a street that sparkles, the song says: “Today, I am on my own side.”"
+      },
+      youtube:"https://youtu.be/P80Db6DY57w",
+      shorts:null
+    },
+    {
+      id:"white-breath-05", artist:"soulfulgirl", date:"2026. 12. 24.", dur:"3:06",
+      cover:"../assets/ent/cover-soulfulgirl-white-breath.jpg",
+      title:{ ko:"겨울잠", en:"Winter Sleep" },
+      genre:{ ko:"겨울 발라드", en:"Winter Ballad" },
+      desc:{
+        ko:"이불을 턱까지 끌어 올리고 하루를 버텨 낸 마음에게 작게 잘 자라고 말해 줍니다. 해가 길어질 때까지만, 지친 건 어둠 속에 내려 두고 잠시 쉬어 가라는 겨울 발라드입니다.",
+        en:"Blanket pulled up to the chin, the song tells a heart that made it through the day to sleep well. Rest until the days grow long again, leaving what is tired down in the dark — a winter ballad."
+      },
+      youtube:"https://youtu.be/aWAAooAh0ho",
+      shorts:null
+    },
+    {
+      id:"white-breath-06", artist:"soulfulgirl", date:"2026. 12. 24.", dur:"3:30",
+      cover:"../assets/ent/cover-soulfulgirl-white-breath.jpg",
+      title:{ ko:"얼음 아래 물소리", en:"Water Under the Ice" },
+      genre:{ ko:"겨울 발라드", en:"Winter Ballad" },
+      desc:{
+        ko:"꽁꽁 언 강가에 귀를 대면 들려오는 소리처럼, 다 끝났다고 말한 마음도 사실은 멈춘 적이 없었습니다. 얼음 아래로도 멈추지 않고 흘러가는 마음을 담은 《하얀 숨》의 마지막 곡입니다.",
+        en:"Like the sound heard when an ear is laid on a frozen riverbank, a heart declared finished never actually stopped. The closing track of the EP, for the feeling that keeps flowing beneath the ice."
+      },
+      youtube:"https://youtu.be/qDBFsxq3U-8",
+      shorts:null
+    },
     {
       id:"december-letter", artist:"eunryul", date:"2026. 12. 24.", dur:"2:37",
       cover:"../assets/ent/cover-eunryul-december-letter.jpg",
@@ -929,13 +1001,13 @@ section{scroll-margin-top:calc(var(--topbar) + 56px)}
     igAria: "Instagram @diopresent_music — open the official account",
     igCtaMain: "Instagram @diopresent_music",
     igCtaSub: "Daily music news &amp; drama OST card news",
-    featAria: "EUNRYUL — Letter of December. View release",
-    featAlt: "Album cover — EUNRYUL “Letter of December”",
+    featAria: "Soulful Girl — White Breath (EP). View release",
+    featAlt: "Album cover — Soulful Girl “White Breath” (EP)",
     heroBgAlt: "Balwangsan winter panorama — snow-covered mountain ridges under a clear blue winter sky",
     winterBandAria: "Balwangsan winter snow ridges under a blue sky",
     winterBandAlt: "Snow-covered mountain ridges and a clear blue winter sky at Balwangsan",
     winterCap: "Snow ridges at Balwangsan · Winter 2026",
-    featTitle: "EUNRYUL — Letter of December",
+    featTitle: "Soulful Girl — White Breath (EP)",
     featYt: "Listen to the official audio on YouTube <span aria-hidden=\"true\">↗</span>",
     artistsTitle: "Artists &amp; Releases",
     artistsLead: "Choose an artist in the tabs to see their introduction and releases. Every song comes with its album cover, credits and official audio on YouTube.",
