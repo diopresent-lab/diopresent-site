@@ -353,13 +353,13 @@ section{scroll-margin-top:calc(var(--topbar) + 56px)}
         <a class="hero-branch" href="../architecture/" data-i18n="heroBranch"><span aria-hidden="true">←</span> DIOPRESENT ARCHITECTS — 건축사사무소</a>
       </div>
       <div class="hero-feat">
-        <a class="feat-link" href="#artists" data-jump="tiand" aria-label="띠앙드 (TIAND) — 인생은 소풍처럼 우정은 사랑처럼 발매곡 보기" data-i18n-attr="aria-label:featAria">
-          <span class="feat-tag">New Release · 2026. 12. 24.</span>
-          <div class="feat-art"><img src="../assets/ent/cover-tiand-life-picnic.jpg" width="900" height="900" alt="앨범 커버 — 띠앙드 (TIAND) 〈인생은 소풍처럼 우정은 사랑처럼〉" data-i18n-attr="alt:featAlt"></div>
+        <a class="feat-link" href="#artists" data-jump="eunryul" aria-label="은률 (EUNRYUL) — 여수 앞바다 발매곡 보기" data-i18n-attr="aria-label:featAria">
+          <span class="feat-tag">New Release · 2026. 12. 25.</span>
+          <div class="feat-art"><img src="../assets/ent/cover-eunryul-yeosu-sea.jpg" width="900" height="900" alt="앨범 커버 — 은률 (EUNRYUL) 〈여수 앞바다〉" data-i18n-attr="alt:featAlt"></div>
         </a>
         <p class="feat-cap">
-          <b data-i18n="featTitle">띠앙드 (TIAND) — 인생은 소풍처럼 우정은 사랑처럼</b>
-          <a class="feat-yt" href="https://youtu.be/vA5GOWkxSOk" target="_blank" rel="noopener noreferrer" data-i18n="featYt">YouTube에서 공식 오디오 듣기 <span aria-hidden="true">↗</span></a>
+          <b data-i18n="featTitle">은률 (EUNRYUL) — 여수 앞바다</b>
+          <a class="feat-yt" href="https://youtu.be/US0QsVis1qA" target="_blank" rel="noopener noreferrer" data-i18n="featYt">YouTube에서 공식 오디오 듣기 <span aria-hidden="true">↗</span></a>
         </p>
       </div>
     </div>
@@ -505,8 +505,8 @@ section{scroll-margin-top:calc(var(--topbar) + 56px)}
     {
       id:"eunryul", no:"02", ko:"은률 (EUNRYUL)", en:"EUNRYUL", nameKo:"은률", nameEn:"EUNRYUL", sub:"EUNRYUL",
       intro:{
-        ko:"2026년 겨울, 〈하얀 거짓말 (White Lie)〉로 시작한 이름. 이어서 〈Green House〉에서 바쁜 하루의 끝에 잠시 머물러 숨을 고를 수 있는 온기를 들려주고, 〈겨울이 머무는 시간〉에서는 눈 내리는 겨울 밤하늘 아래 잠시 멈춰 선 마음을 펠트 피아노 발라드로 노래합니다. 〈겨울잠〉에서는 이불을 턱까지 끌어 올리고 하루를 버텨 낸 마음에게 잠시 쉬어 가도 좋다고 속삭이고, 〈12월의 편지 (Letter of December)〉에서는 한 해의 마지막 장을 넘기며 말로는 다 전하지 못한 마음을 편지에 담아 전합니다.",
-        en:"Introduced in the winter of 2026 with “White Lie,” followed by “Green House” — a warm place to rest and catch your breath at the end of a busy day — and “When Winter Stays,” a felt piano ballad about pausing under a snowy winter night sky. “Hibernation” whispers to a heart that has survived another day to pull the blanket up to the chin and rest a little longer, while “Letter of December” folds a year's feelings that words could not fully say into a year-end letter."
+        ko:"2026년 겨울, 〈하얀 거짓말 (White Lie)〉로 시작한 이름. 이어서 〈Green House〉에서 바쁜 하루의 끝에 잠시 머물러 숨을 고를 수 있는 온기를 들려주고, 〈겨울이 머무는 시간〉에서는 눈 내리는 겨울 밤하늘 아래 잠시 멈춰 선 마음을 펠트 피아노 발라드로 노래합니다. 〈겨울잠〉에서는 이불을 턱까지 끌어 올리고 하루를 버텨 낸 마음에게 잠시 쉬어 가도 좋다고 속삭이고, 〈12월의 편지 (Letter of December)〉에서는 한 해의 마지막 장을 넘기며 말로는 다 전하지 못한 마음을 편지에 담아 전합니다. 〈여수 앞바다〉에서는 새벽 네 시 편의점 앞 의자에 앉아, 대답 없는 너의 이름을 아직 읽고 있는 여수 밤바다의 마음을 노래합니다.",
+        en:"Introduced in the winter of 2026 with “White Lie,” followed by “Green House” — a warm place to rest and catch your breath at the end of a busy day — and “When Winter Stays,” a felt piano ballad about pausing under a snowy winter night sky. “Hibernation” whispers to a heart that has survived another day to pull the blanket up to the chin and rest a little longer, while “Letter of December” folds a year's feelings that words could not fully say into a year-end letter. “Yeosu Sea” sits on a plastic chair outside a convenience store at four in the morning, reading a name that no longer answers over the night sea of Yeosu."
       }
     },
     {
@@ -545,6 +545,18 @@ section{scroll-margin-top:calc(var(--topbar) + 56px)}
 
   /* 유튜브 링크가 확인된 곡만 youtube 값을 채운다. 링크를 모르는 곡은 null로 두면 버튼 대신 안내가 표시된다. */
   var RELEASES = [
+    {
+      id:"yeosu-sea", artist:"eunryul", date:"2026. 12. 25.", dur:"3:08",
+      cover:"../assets/ent/cover-eunryul-yeosu-sea.jpg",
+      title:{ ko:"여수 앞바다", en:"Yeosu Sea" },
+      genre:{ ko:"발라드", en:"Ballad" },
+      desc:{
+        ko:"새벽 네 시 편의점 앞 플라스틱 의자, 식은 캔커피엔 바다가 녹아 있어. “여수 앞바다, 아직 읽고 있어” — 대답 없는 너의 이름 위로 불빛이 번지는 여수 밤바다에서, 지우지 못한 음성 메시지처럼 남은 마음을 담은 은률 (EUNRYUL)의 발라드입니다.",
+        en:"A plastic chair outside a convenience store at four in the morning, the sea melted into a cold can of coffee. “Yeosu Sea, still reading you” — over the night sea of Yeosu, where harbor lights spread across a name that never answers, EUNRYUL sings of a message left unerased."
+      },
+      youtube:"https://youtu.be/US0QsVis1qA",
+      shorts:null
+    },
     {
       id:"life-picnic", artist:"tiand", date:"2026. 12. 24.", dur:"3:11",
       cover:"../assets/ent/cover-tiand-life-picnic.jpg",
@@ -1013,13 +1025,13 @@ section{scroll-margin-top:calc(var(--topbar) + 56px)}
     igAria: "Instagram @diopresent_music — open the official account",
     igCtaMain: "Instagram @diopresent_music",
     igCtaSub: "Daily music news &amp; drama OST card news",
-    featAria: "TIAND — Life Is Like a Picnic, Friendship Like Love. View release",
-    featAlt: "Album cover — TIAND “Life Is Like a Picnic, Friendship Like Love”",
+    featAria: "EUNRYUL — Yeosu Sea. View release",
+    featAlt: "Album cover — EUNRYUL “Yeosu Sea”",
     heroBgAlt: "Balwangsan winter panorama — snow-covered mountain ridges under a clear blue winter sky",
     winterBandAria: "Balwangsan winter snow ridges under a blue sky",
     winterBandAlt: "Snow-covered mountain ridges and a clear blue winter sky at Balwangsan",
     winterCap: "Snow ridges at Balwangsan · Winter 2026",
-    featTitle: "TIAND — Life Is Like a Picnic, Friendship Like Love",
+    featTitle: "EUNRYUL — Yeosu Sea",
     featYt: "Listen to the official audio on YouTube <span aria-hidden=\"true\">↗</span>",
     artistsTitle: "Artists &amp; Releases",
     artistsLead: "Choose an artist in the tabs to see their introduction and releases. Every song comes with its album cover, credits and official audio on YouTube.",
