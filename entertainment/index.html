@@ -353,13 +353,13 @@ section{scroll-margin-top:calc(var(--topbar) + 56px)}
         <a class="hero-branch" href="../architecture/" data-i18n="heroBranch"><span aria-hidden="true">←</span> DIOPRESENT ARCHITECTS — 건축사사무소</a>
       </div>
       <div class="hero-feat">
-        <a class="feat-link" href="#artists" data-jump="eunryul" aria-label="은률 (EUNRYUL) — 눈꽃처럼 발매곡 보기" data-i18n-attr="aria-label:featAria">
+        <a class="feat-link" href="#artists" data-jump="suha" aria-label="SUHA (수하) — Glacial Spike 발매곡 보기" data-i18n-attr="aria-label:featAria">
           <span class="feat-tag">New Release · 2026. 12. 26.</span>
-          <div class="feat-art"><img src="../assets/ent/cover-eunryul-like-snowflake.jpg" width="900" height="900" alt="앨범 커버 — 은률 (EUNRYUL) 〈눈꽃처럼〉" data-i18n-attr="alt:featAlt"></div>
+          <div class="feat-art"><img src="../assets/ent/cover-suha-absolute-zero.jpg" width="900" height="900" alt="앨범 커버 — SUHA (수하) 《ABSOLUTE ZERO》" data-i18n-attr="alt:featAlt"></div>
         </a>
         <p class="feat-cap">
-          <b data-i18n="featTitle">은률 (EUNRYUL) — 눈꽃처럼</b>
-          <a class="feat-yt" href="https://youtu.be/otdzeWFdL6Y" target="_blank" rel="noopener noreferrer" data-i18n="featYt">YouTube에서 공식 오디오 듣기 <span aria-hidden="true">↗</span></a>
+          <b data-i18n="featTitle">SUHA (수하) — Glacial Spike</b>
+          <a class="feat-yt" href="https://youtu.be/-VGH1Sr60Ds" target="_blank" rel="noopener noreferrer" data-i18n="featYt">YouTube에서 공식 오디오 듣기 <span aria-hidden="true">↗</span></a>
         </p>
       </div>
     </div>
@@ -530,8 +530,8 @@ section{scroll-margin-top:calc(var(--topbar) + 56px)}
     {
       id:"suha", no:"05", ko:"SUHA (수하)", en:"SUHA", nameKo:"SUHA (수하)", nameEn:"SUHA", sub:"",
       intro:{
-        ko:"2026년 겨울, 첫 공개곡 〈CAN'T GET ENOUGH〉로 문을 연 이름. 이어서 〈ECHO〉에서 구슬픈 신스 리프와 또렷한 비트가 어우러진 레트로 신스 댄스 팝을 들려주고, 〈Gaslight〉에서는 흔들리는 말에 속지 않고 스스로 불을 켜는 목소리를 다크 팝으로 노래합니다.",
-        en:"Opened in the winter of 2026 with the first release “CAN'T GET ENOUGH,” followed by “ECHO” — retro synth dance pop with plaintive synth riffs and crisp beats — and “Gaslight,” a dark pop song about lighting one's own flame instead of falling for wavering words."
+        ko:"2026년 겨울, 첫 공개곡 〈CAN'T GET ENOUGH〉로 문을 연 이름. 이어서 〈ECHO〉에서 구슬픈 신스 리프와 또렷한 비트가 어우러진 레트로 신스 댄스 팝을 들려주고, 〈Gaslight〉에서는 흔들리는 말에 속지 않고 스스로 불을 켜는 목소리를 다크 팝으로 노래합니다. 10TH EP 《ABSOLUTE ZERO》에서는 얼어붙은 빙하와 은빛 호수, 자외선 눈동자와 영하의 불꽃까지 — 일곱 곡을 한 편의 겨울 신스 팝으로 엮어 냅니다.",
+        en:"Opened in the winter of 2026 with the first release “CAN'T GET ENOUGH,” followed by “ECHO” — retro synth dance pop with plaintive synth riffs and crisp beats — and “Gaslight,” a dark pop song about lighting one's own flame instead of falling for wavering words. On the 10th EP 《ABSOLUTE ZERO》, seven tracks — from a frozen glacier and a silver lake to an ultraviolet eye and a below-zero flame — unfold as one winter synth-pop journey."
       }
     },
     {
@@ -545,6 +545,90 @@ section{scroll-margin-top:calc(var(--topbar) + 56px)}
 
   /* 유튜브 링크가 확인된 곡만 youtube 값을 채운다. 링크를 모르는 곡은 null로 두면 버튼 대신 안내가 표시된다. */
   var RELEASES = [
+    {
+      id:"glacial-spike", artist:"suha", date:"2026. 12. 26.", dur:"3:55",
+      cover:"../assets/ent/cover-suha-absolute-zero.jpg",
+      title:{ ko:"Glacial Spike", en:"Glacial Spike" },
+      genre:{ ko:"신스 팝 / 일렉트로닉 팝", en:"Synth Pop / Electronic Pop" },
+      desc:{
+        ko:"빙하의 끝에서 무거운 빛을 꺾어 부수는 순간. “Strike it! (Strike!) Feel the spike! (Spike!)” — 얼어붙은 하늘을 가르며 《ABSOLUTE ZERO》의 문을 여는 1번 트랙입니다.",
+        en:"“Strike it! (Strike!) Feel the spike! (Spike!)” — the opening track of 《ABSOLUTE ZERO》, bending and shattering the heavy light at the edge of a glacier."
+      },
+      youtube:"https://youtu.be/-VGH1Sr60Ds",
+      shorts:null
+    },
+    {
+      id:"glacial-sync", artist:"suha", date:"2026. 12. 26.", dur:"3:56",
+      cover:"../assets/ent/cover-suha-absolute-zero.jpg",
+      title:{ ko:"Glacial Sync", en:"Glacial Sync" },
+      genre:{ ko:"신스 팝 / 일렉트로닉 팝", en:"Synth Pop / Electronic Pop" },
+      desc:{
+        ko:"얼어붙은 경계 위에서 주파수가 맞아떨어지는 밤. “Sync it up! Link it up!” — 얼어붙은 호수 위로 별빛이 떨어지는 순간을 노래한 2번 트랙입니다.",
+        en:"“Sync it up! Link it up!” — the night a frequency locks into place above a frozen horizon, track 2 of 《ABSOLUTE ZERO》."
+      },
+      youtube:"https://youtu.be/QUJvUaijimI",
+      shorts:null
+    },
+    {
+      id:"silver-quake", artist:"suha", date:"2026. 12. 26.", dur:"3:38",
+      cover:"../assets/ent/cover-suha-absolute-zero.jpg",
+      title:{ ko:"Silver Quake", en:"Silver Quake" },
+      genre:{ ko:"신스 팝 / 일렉트로닉 팝", en:"Synth Pop / Electronic Pop" },
+      desc:{
+        ko:"은빛 호수 위로 대기를 흔드는 굉음. “Wake it! Let it break!” — 가만히 선 채로 기다린 순간, 은빛 호수가 깨어나는 3번 트랙입니다.",
+        en:"“Wake it! Let it break!” — a deep tremor shakes the air above a silver lake as track 3 of 《ABSOLUTE ZERO》 wakes the night."
+      },
+      youtube:"https://youtu.be/5clVG7WnS20",
+      shorts:null
+    },
+    {
+      id:"silver-surge", artist:"suha", date:"2026. 12. 26.", dur:"3:54",
+      cover:"../assets/ent/cover-suha-absolute-zero.jpg",
+      title:{ ko:"Silver Surge", en:"Silver Surge" },
+      genre:{ ko:"신스 팝 / 일렉트로닉 팝", en:"Synth Pop / Electronic Pop" },
+      desc:{
+        ko:"은빛 붓으로 밤하늘을 칠하는 파도. “Pulse it! Feel the rush!” — 밤하늘을 가로질러 밀려오는 은빛 물결을 노래한 4번 트랙입니다.",
+        en:"“Pulse it! Feel the rush!” — a silver wave painted across the night sky, track 4 of 《ABSOLUTE ZERO》."
+      },
+      youtube:"https://youtu.be/2vg5mVWuPAA",
+      shorts:null
+    },
+    {
+      id:"ultraviolet-rise", artist:"suha", date:"2026. 12. 26.", dur:"3:30",
+      cover:"../assets/ent/cover-suha-absolute-zero.jpg",
+      title:{ ko:"Ultraviolet Rise", en:"Ultraviolet Rise" },
+      genre:{ ko:"신스 팝 / 일렉트로닉 팝", en:"Synth Pop / Electronic Pop" },
+      desc:{
+        ko:"자외선 눈동자를 뜨고 은하가 시작되는 순간. “Rise up! Touch the skies!” — 영하의 설원 위로 자외선 소용돌이가 열리는 5번 트랙입니다.",
+        en:"“Rise up! Touch the skies!” — an ultraviolet eye opens above the snowfield and a silver galaxy begins, track 5 of 《ABSOLUTE ZERO》."
+      },
+      youtube:"https://youtu.be/KH1jY1X2V4M",
+      shorts:null
+    },
+    {
+      id:"zenith-pulse", artist:"suha", date:"2026. 12. 26.", dur:"4:07",
+      cover:"../assets/ent/cover-suha-absolute-zero.jpg",
+      title:{ ko:"Zenith Pulse", en:"Zenith Pulse" },
+      genre:{ ko:"신스 팝 / 일렉트로닉 팝", en:"Synth Pop / Electronic Pop" },
+      desc:{
+        ko:"가장 높은 꼭대기에서 하늘을 불태우는 빛. “Light the spark! In the dark!” — 정점에 다다라 하늘 전체를 불태우는 6번 트랙입니다.",
+        en:"“Light the spark! In the dark!” — at the highest peak, track 6 of 《ABSOLUTE ZERO》 sets the whole sky alight."
+      },
+      youtube:"https://youtu.be/-nhHbaHhxwU",
+      shorts:null
+    },
+    {
+      id:"zero-degree-ignite", artist:"suha", date:"2026. 12. 26.", dur:"3:53",
+      cover:"../assets/ent/cover-suha-absolute-zero.jpg",
+      title:{ ko:"Zero Degree Ignite", en:"Zero Degree Ignite" },
+      genre:{ ko:"신스 팝 / 일렉트로닉 팝", en:"Synth Pop / Electronic Pop" },
+      desc:{
+        ko:"영하의 밤을 뚫고 다시 떠오르는 불꽃. “Ignite! Take flight!” — 영하의 밤을 뚫고 다시 떠오르며 《ABSOLUTE ZERO》를 닫는 7번 트랙입니다.",
+        en:"“Ignite! Take flight!” — a flame rising again through the below-zero night, closing track 7 of 《ABSOLUTE ZERO》."
+      },
+      youtube:"https://youtu.be/7LqhyJTO7PM",
+      shorts:null
+    },
     {
       id:"like-snowflake", artist:"eunryul", date:"2026. 12. 26.", dur:"3:02",
       cover:"../assets/ent/cover-eunryul-like-snowflake.jpg",
@@ -1061,13 +1145,13 @@ section{scroll-margin-top:calc(var(--topbar) + 56px)}
     igAria: "Instagram @diopresent_music — open the official account",
     igCtaMain: "Instagram @diopresent_music",
     igCtaSub: "Daily music news &amp; drama OST card news",
-    featAria: "EUNRYUL — Like a Snowflake. View release",
-    featAlt: "Album cover — EUNRYUL “Like a Snowflake”",
+    featAria: "SUHA — Glacial Spike. View release",
+    featAlt: "Album cover — SUHA “ABSOLUTE ZERO”",
     heroBgAlt: "Balwangsan winter panorama — snow-covered mountain ridges under a clear blue winter sky",
     winterBandAria: "Balwangsan winter snow ridges under a blue sky",
     winterBandAlt: "Snow-covered mountain ridges and a clear blue winter sky at Balwangsan",
     winterCap: "Snow ridges at Balwangsan · Winter 2026",
-    featTitle: "EUNRYUL — Like a Snowflake",
+    featTitle: "SUHA — Glacial Spike",
     featYt: "Listen to the official audio on YouTube <span aria-hidden=\"true\">↗</span>",
     artistsTitle: "Artists &amp; Releases",
     artistsLead: "Choose an artist in the tabs to see their introduction and releases. Every song comes with its album cover, credits and official audio on YouTube.",
