@@ -1,0 +1,18 @@
+# diopresent.co.kr — robots.txt
+# 디오프레즌트 (DIO PRESENT) 공식 홈페이지
+User-agent: *
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Yeti
+Allow: /
+
+User-agent: Daumoa
+Allow: /
+
+Sitemap: https://diopresent.co.kr/sitemap.xml
