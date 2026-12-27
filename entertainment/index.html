@@ -149,6 +149,36 @@
         "@id": "https://diopresent.co.kr/entertainment/#organization"
       },
       "description": "diopresent Ent. 대표. 발매곡의 작사(Lyrics 김현재)와 발매를 맡습니다."
+    },
+    {
+      "@type": "Product",
+      "@id": "https://diopresent.co.kr/entertainment/#bgm-pack-vol1",
+      "name": "Winter Cafe & Vlog Pack Vol. 1 — 10 Korean Vocal Tracks",
+      "description": "겨울 보컬 발라드 10곡(총 32분). MP3 320 kbps, 30초·60초 하이라이트 컷 20개, 90초 샘플러, -14 LUFS 음량 통일, 상업용 로열티 프리 라이선스. AI 활용 창작물(Suno).",
+      "image": "https://diopresent.co.kr/assets/ent/gumroad-winter-cafe-pack-vol1.jpg",
+      "brand": {
+        "@type": "Brand",
+        "name": "diopresent"
+      },
+      "url": "https://diopresent.gumroad.com/l/winter-cafe-vlog-pack-1",
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "MP3 Pack",
+          "price": "19",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://diopresent.gumroad.com/l/winter-cafe-vlog-pack-1"
+        },
+        {
+          "@type": "Offer",
+          "name": "MP3 + WAV Masters",
+          "price": "29",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://diopresent.gumroad.com/l/winter-cafe-vlog-pack-1"
+        }
+      ]
     }
   ]
 }
@@ -412,6 +442,34 @@ section{scroll-margin-top:calc(var(--topbar) + 56px)}
 .ch-links a{min-height:44px;display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;line-height:1.45;color:var(--navy);text-decoration:none;border-bottom:1px solid transparent}
 .ch-links a:hover{color:var(--clay-ink);border-bottom-color:var(--clay)}
 
+/* ---------- BGM 팩 · Gumroad Shop ---------- */
+.shop{background:var(--paper)}
+.shop-card{display:grid;grid-template-columns:1fr;background:var(--white);border:1px solid var(--line);border-top:3px solid var(--clay);overflow:hidden}
+@media(min-width:860px){.shop-card{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)}}
+.shop-art{margin:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(155deg,#0D1830 0%,#142342 58%,#1C3059 100%);overflow:hidden}
+.shop-art picture{display:block;width:100%}
+.shop-art img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
+.shop-body{display:flex;flex-direction:column;padding:clamp(22px,3.2vw,38px) clamp(20px,3vw,40px) clamp(22px,3vw,36px);min-width:0}
+.shop-kicker{font-family:var(--label);font-weight:700;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--clay-ink)}
+.shop-name{font-family:var(--serif);font-weight:600;font-size:clamp(25px,3vw,36px);line-height:1.24;letter-spacing:-.01em;color:var(--navy);margin-top:8px}
+.shop-sub{margin-top:6px;font-size:14.5px;font-weight:600;letter-spacing:.01em;color:var(--ink)}
+.shop-desc{margin-top:12px;font-size:14.5px;line-height:1.75;color:var(--muted)}
+.shop-feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px 20px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.shop-feats li{position:relative;padding-left:18px;font-size:13.5px;line-height:1.6;font-weight:500;color:var(--ink)}
+.shop-feats li::before{content:"";position:absolute;left:2px;top:.58em;width:7px;height:7px;background:var(--clay);transform:rotate(45deg)}
+.shop-buy{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.shop-btn{flex:1 1 210px;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:8px 18px;text-decoration:none;font-size:14.5px;font-weight:700;letter-spacing:.01em;border:1px solid transparent;transition:background .15s,border-color .15s,color .15s}
+.shop-btn .p{font-family:var(--display);font-weight:800;font-size:19px;line-height:1;white-space:nowrap}
+.shop-btn.primary{background:var(--navy);color:#fff}
+.shop-btn.primary:hover{background:var(--clay);color:#fff}
+.shop-btn.primary:active{background:var(--clay-ink)}
+.shop-btn.alt{background:transparent;color:var(--navy);border-color:rgba(20,35,66,.28)}
+.shop-btn.alt:hover{border-color:var(--clay);color:var(--clay-ink);background:#fff}
+.shop-btn.alt:active{background:var(--paper)}
+@media(max-width:520px){.shop-btn{flex:1 1 100%}}
+.shop-note{margin-top:12px;font-size:12.5px;line-height:1.65;color:var(--muted)}
+.shop-ai{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);font-size:12px;line-height:1.65;color:var(--muted)}
+
 /* ---------- Contact / Footer ---------- */
 .contact{background:var(--navy);color:#fff;padding:clamp(56px,8vw,96px) 0 calc(28px + env(safe-area-inset-bottom))}
 .contact .eyebrow{color:var(--clay-lt)}
@@ -466,6 +524,7 @@ section{scroll-margin-top:calc(var(--topbar) + 56px)}
       <nav class="nav" aria-label="주요 섹션" data-i18n-attr="aria-label:navAria">
         <a href="#artists" data-sec="artists">Artists</a>
         <a href="#channel" data-sec="channel">Channel</a>
+        <a href="#shop" data-sec="shop">Shop</a>
         <a href="#contact" data-sec="contact">Contact</a>
       </nav>
       <a class="branch-link" href="../architecture/" aria-label="디오프레즌트 건축사사무소로 이동" data-i18n-attr="aria-label:branchAria" data-i18n="branchLink"><span aria-hidden="true">←</span> ARCHITECTS</a>
@@ -584,6 +643,45 @@ section{scroll-margin-top:calc(var(--topbar) + 56px)}
           </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- BGM Pack Shop (Gumroad) -->
+  <section class="shop sec" id="shop">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow">BGM Pack · Shop</span>
+          <h2 class="sec-title" data-i18n="shopTitle">로열티 프리 BGM 팩</h2>
+        </div>
+        <p class="sec-lead" data-i18n="shopLead">유튜브·릴스·틱톡·브이로그, 카페와 매장의 배경음악으로 쓸 수 있는 겨울 발라드 10곡입니다. Gumroad에서 바로 구매할 수 있습니다.</p>
+      </div>
+      <article class="shop-card">
+        <figure class="shop-art">
+          <picture>
+            <source srcset="../assets/ent/gumroad-winter-cafe-pack-vol1.webp" type="image/webp">
+            <img src="../assets/ent/gumroad-winter-cafe-pack-vol1.jpg" width="1000" height="1000" loading="lazy" decoding="async" alt="Winter Cafe &amp; Vlog Pack Vol. 1 커버 — 눈 내리는 창가, 따뜻한 코코아 한 잔과 헤드폰" data-i18n-attr="alt:shopArtAlt">
+          </picture>
+        </figure>
+        <div class="shop-body">
+          <p class="shop-kicker">For Creators · Royalty-free · Vol. 1</p>
+          <h3 class="shop-name" data-i18n="shopName">Winter Cafe &amp; Vlog Pack Vol. 1</h3>
+          <p class="shop-sub" data-i18n="shopSub">겨울 보컬 발라드 10곡 · 총 32분 · 한국어 보컬</p>
+          <p class="shop-desc" data-i18n="shopDesc">눈 내리는 창가에 앉아 따뜻한 한 잔을 들고 있는 듯한 한국어 보컬 발라드 10곡. 유튜브·인스타그램·틱톡·카페·매장 배경음악으로 쓸 수 있는 상업용 로열티 프리 라이선스로 판매합니다.</p>
+          <ul class="shop-feats">
+            <li data-i18n="shopF1">10곡 · 총 32분 (MP3 320 kbps · WAV 48 kHz/16-bit 마스터)</li>
+            <li data-i18n="shopF2">30초·60초 하이라이트 컷 20개 + 90초 미리듣기 샘플러</li>
+            <li data-i18n="shopF3">전곡 -14 LUFS 음량 통일 · 상업용 로열티 프리 라이선스</li>
+            <li data-i18n="shopF4">YouTube Content ID 미등록 · 유튜브·인스타·틱톡·매장 재생 허용</li>
+          </ul>
+          <div class="shop-buy">
+            <a class="shop-btn primary" href="https://diopresent.gumroad.com/l/winter-cafe-vlog-pack-1?option=8yxEjcysrdSFEGDan-jOgg%3D%3D" target="_blank" rel="noopener noreferrer" aria-label="Gumroad에서 Winter Cafe &amp; Vlog Pack Vol. 1 MP3 Pack $19 구매 (새 창)" data-i18n-attr="aria-label:shopBtnMp3Aria"><span>MP3 Pack</span><span class="p">$19 <span aria-hidden="true">↗</span></span></a>
+            <a class="shop-btn alt" href="https://diopresent.gumroad.com/l/winter-cafe-vlog-pack-1?option=EB9rmGzUOeMeYiSQy1383w%3D%3D" target="_blank" rel="noopener noreferrer" aria-label="Gumroad에서 Winter Cafe &amp; Vlog Pack Vol. 1 MP3 + WAV Masters $29 구매 (새 창)" data-i18n-attr="aria-label:shopBtnWavAria"><span>MP3 + WAV Masters</span><span class="p">$29 <span aria-hidden="true">↗</span></span></a>
+          </div>
+          <p class="shop-note" data-i18n="shopBuyNote">Gumroad에서 버전을 골라 결제하면 즉시 다운로드됩니다. 라이선스 전문은 구매 영수증과 함께 보관됩니다.</p>
+          <p class="shop-ai" data-i18n="shopAiNote">AI 활용 창작물 고지 — 콘셉트·한국어 가사·연출·선별·편집·마스터링은 김현재(diopresent)가 맡고, 음악 생성에는 유료 AI 음악 도구(Suno)를 사용했습니다. 보컬은 사람 가수의 녹음이 아닌 AI 합성 음성입니다.</p>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -1328,6 +1426,20 @@ section{scroll-margin-top:calc(var(--topbar) + 56px)}
     sh13: "SUHA — ECHO #Shorts <span aria-hidden=\"true\">↗</span>",
     sh14: "TIAND — Don't Let Me Lose It All #Shorts <span aria-hidden=\"true\">↗</span>",
     sh15: "TIAND — Today Is Christmas #Shorts <span aria-hidden=\"true\">↗</span>",
+    shopTitle: "Royalty-free BGM pack",
+    shopLead: "Ten winter ballads for YouTube, Reels, TikTok and vlogs, and for café or store background music — available now on Gumroad.",
+    shopName: "Winter Cafe &amp; Vlog Pack Vol. 1",
+    shopSub: "10 Korean vocal ballads · 32 minutes total",
+    shopDesc: "Ten Korean vocal ballads that feel like sitting by a snowy window with a warm cup — on sale under a commercial royalty-free license for YouTube, Instagram, TikTok, cafés and in-store play.",
+    shopF1: "10 tracks · 32:06 total (MP3 320 kbps · 48 kHz/16-bit WAV masters)",
+    shopF2: "20 highlight cuts (30 s / 60 s) + a 90 s preview sampler",
+    shopF3: "-14 LUFS across every track · commercial royalty-free license",
+    shopF4: "Not registered with YouTube Content ID · cleared for YouTube, Instagram, TikTok and in-store play",
+    shopBuyNote: "Pick a version on Gumroad and check out — the download starts right away. The full license comes with your receipt.",
+    shopAiNote: "AI disclosure — concept, Korean lyrics, direction, selection, editing and mastering by Kim Hyeonjae (diopresent); the music was generated with the paid AI music tool Suno. Vocals are AI-synthesized, not human recordings.",
+    shopArtAlt: "Winter Cafe & Vlog Pack Vol. 1 cover — a warm cup of cocoa and headphones by a snowy window",
+    shopBtnMp3Aria: "Buy Winter Cafe & Vlog Pack Vol. 1 MP3 Pack for $19 on Gumroad (new tab)",
+    shopBtnWavAria: "Buy Winter Cafe & Vlog Pack Vol. 1 MP3 + WAV Masters for $29 on Gumroad (new tab)",
     contactTitle: "Music &amp; release inquiries",
     contactName: "diopresent Ent. · Kim Hyeonjae, Director",
     copyEmailLabel: "Copy",
