@@ -493,6 +493,9 @@ section{scroll-margin-top:calc(var(--topbar) + 56px)}
 .c-links{margin-top:10px;display:flex;flex-direction:column;align-items:flex-start}
 .footer{margin-top:clamp(44px,7vw,72px);padding-top:20px;border-top:1px solid var(--line-dark);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;font-size:12.5px;color:rgba(255,255,255,.62);letter-spacing:.02em}
 .footer .lat{font-family:var(--label);letter-spacing:.16em;text-transform:uppercase}
+.footer .foot-links{display:flex;flex-wrap:wrap;gap:4px 16px}
+.footer .foot-links a{color:rgba(255,255,255,.78);text-decoration:none;display:inline-flex;align-items:center;min-height:24px;transition:color .15s}
+.footer .foot-links a:hover{color:#fff}
 
 /* ---------- 토스트 ---------- */
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,14px);
@@ -718,6 +721,11 @@ section{scroll-margin-top:calc(var(--topbar) + 56px)}
       </div>
       <div class="footer">
         <span>© 2026 DIO PRESENT Ent. All rights reserved.</span>
+        <nav class="foot-links" aria-label="사이트 안내">
+          <a href="../blog/">블로그</a>
+          <a href="../privacy/">개인정보처리방침</a>
+          <a href="../terms/">이용약관</a>
+        </nav>
         <span class="lat" data-i18n="footerName">diopresent Ent.</span>
       </div>
     </div>
