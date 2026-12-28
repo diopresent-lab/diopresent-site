@@ -57,7 +57,7 @@ ul,ol{list-style:none}
   display:flex;align-items:center;justify-content:space-between;gap:14px;
 }
 .brand{display:flex;align-items:center;min-height:44px;flex-shrink:0}
-.brand-svg{height:34px;width:auto;display:block}
+.brand-svg{height:38px;width:auto;display:block}
 .topnav{display:flex;align-items:center;gap:clamp(12px,2.2vw,28px);min-width:0}
 .topnav a{
   font-size:13px;font-weight:600;letter-spacing:.04em;
@@ -70,7 +70,7 @@ ul,ol{list-style:none}
 .nav-short{display:none}
 @media(max-width:560px){
   :root{--topbar:58px}
-  .brand-svg{height:28px}
+  .brand-svg{height:30px}
   .topnav{gap:12px}
   .topnav a{font-size:12px}
   .nav-full{display:none}
