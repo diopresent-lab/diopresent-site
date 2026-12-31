@@ -430,17 +430,23 @@ section{scroll-margin-top:calc(var(--topbar) + 56px)}
 
 /* ---------- YouTube 채널 ---------- */
 .channel{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.ch-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(14px,2vw,22px)}
+.ch-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,22px)}
+@media(max-width:620px){.ch-grid{grid-template-columns:1fr}}
 .ch-card{display:flex;flex-direction:column;gap:6px;padding:24px 24px 22px;background:var(--paper);border:1px solid var(--line);text-decoration:none;min-height:44px;transition:border-color .15s,background .15s}
 .ch-card:hover{border-color:var(--clay);background:#fff}
+.ch-card:not(a):hover{border-color:var(--line);background:var(--paper)}
 .ch-card .k{font-family:var(--label);font-weight:700;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--clay-ink)}
 .ch-card h3{font-family:var(--serif);font-weight:600;font-size:clamp(20px,2.4vw,26px);line-height:1.35;color:var(--navy)}
 .ch-card p{font-size:14px;line-height:1.7;color:var(--muted)}
 .ch-card .go{margin-top:10px;font-size:13px;font-weight:700;color:var(--navy);display:inline-flex;align-items:center;gap:6px}
-.ch-card.ch-shorts{background:var(--paper)}
+.ch-card.ch-shorts{background:var(--paper);grid-column:1 / -1}
 .ch-links{margin-top:8px;display:flex;flex-direction:column;align-items:flex-start;gap:2px}
 .ch-links a{min-height:44px;display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;line-height:1.45;color:var(--navy);text-decoration:none;border-bottom:1px solid transparent}
 .ch-links a:hover{color:var(--clay-ink);border-bottom-color:var(--clay)}
+.ch-shorts .ch-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(16px,2.4vw,30px);row-gap:0}
+.ch-shorts .ch-links a{padding:6px 0;border-bottom:1px solid var(--line)}
+@media(max-width:900px){.ch-shorts .ch-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.ch-shorts .ch-links{grid-template-columns:1fr}}
 
 /* ---------- BGM 팩 · Gumroad Shop ---------- */
 .shop{background:var(--paper)}
@@ -608,7 +614,7 @@ section{scroll-margin-top:calc(var(--topbar) + 56px)}
           <span class="eyebrow">YouTube</span>
           <h2 class="sec-title" data-i18n="channelTitle">diopresent 유튜브 채널</h2>
         </div>
-        <p class="sec-lead" data-i18n="channelLead">발매곡의 공식 오디오를 유튜브 채널 diopresent에서 공개합니다. 재생목록으로 발매곡을 이어 들을 수 있습니다.</p>
+        <p class="sec-lead" data-i18n="channelLead">발매곡의 공식 오디오와 뮤직비디오, 재생목록을 유튜브 채널 diopresent에서 공개합니다. 재생목록으로 발매곡을 이어 들을 수 있습니다.</p>
       </div>
       <div class="ch-grid">
         <a class="ch-card" href="https://www.youtube.com/channel/UCfIdTJ9VnY2q8CqgqnvIbWA" target="_blank" rel="noopener noreferrer">
@@ -623,10 +629,29 @@ section{scroll-margin-top:calc(var(--topbar) + 56px)}
           <p data-i18n="ch2Desc">diopresent Ent. 공식 오디오(Official Audio) 발매곡 모음입니다.</p>
           <span class="go" data-i18n="ch2Go">재생목록 듣기 <span aria-hidden="true">↗</span></span>
         </a>
+        <div class="ch-card">
+          <span class="k">Music Video</span>
+          <h3 data-i18n="ch4Title">뮤직비디오 — 실사 MV</h3>
+          <p data-i18n="ch4Desc">〈너라는 흔적〉과 〈우리는 오늘도 어른이 되는 중〉, 두 곡의 실사 뮤직비디오입니다.</p>
+          <div class="ch-links">
+            <a href="https://youtu.be/ku-O2YObN4E" target="_blank" rel="noopener noreferrer" data-i18n="mv1">띠앙드 (TIAND) — 너라는 흔적 · 실사 MV <span aria-hidden="true">↗</span></a>
+            <a href="https://youtu.be/1A33AlIZynI" target="_blank" rel="noopener noreferrer" data-i18n="mv2">띠앙드 (TIAND) — 우리는 오늘도 어른이 되는 중 · 실사 MV <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="ch-card">
+          <span class="k">Playlist · Year-End</span>
+          <h3 data-i18n="ch5Title">새해 플레이리스트 3편</h3>
+          <p data-i18n="ch5Desc">연말과 새해를 건너며 듣는 플레이리스트 3편입니다. diopresent·띠앙드·Soulful Girl 채널에서 공개했습니다.</p>
+          <div class="ch-links">
+            <a href="https://youtu.be/xLMvpnjj9Uo" target="_blank" rel="noopener noreferrer" data-i18n="pl1">올해는 나한테 더 다정하기로 했어 — 17곡 53분 · diopresent <span aria-hidden="true">↗</span></a>
+            <a href="https://youtu.be/0_HwnwJU_vo" target="_blank" rel="noopener noreferrer" data-i18n="pl2">올해가 가기 전에, 연락 못 한 사람에게 안부를 묻고 싶어질 때 — 15곡 53분 · 띠앙드 <span aria-hidden="true">↗</span></a>
+            <a href="https://youtu.be/PMQ5PQbGPw4" target="_blank" rel="noopener noreferrer" data-i18n="pl3">2027년엔 다 괜찮아질 거야, 올해도 고생 많았어 — 16곡 52분 · Soulful Girl <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
         <div class="ch-card ch-shorts">
           <span class="k">Shorts</span>
           <h3 data-i18n="ch3Title">Shorts — 하이라이트 미리듣기</h3>
-          <p data-i18n="ch3Desc">발매곡 15곡의 하이라이트 구간을 세로 영상으로 짧게 만나 볼 수 있습니다.</p>
+          <p data-i18n="ch3Desc">발매곡 18곡의 하이라이트 순간을 담은 세로형 쇼츠 25편을 짧게 만나 볼 수 있습니다.</p>
           <div class="ch-links">
             <a href="https://www.youtube.com/shorts/vSj53riUbko" target="_blank" rel="noopener noreferrer" data-i18n="sh1">띠앙드 (TIAND) — 이름을 부르기엔 너무 멀어졌나 봐 #Shorts <span aria-hidden="true">↗</span></a>
             <a href="https://www.youtube.com/shorts/xJ3q5Nzy_Ac" target="_blank" rel="noopener noreferrer" data-i18n="sh2">띠앙드 (TIAND) — 우리는 오늘도 어른이 되는 중 #Shorts <span aria-hidden="true">↗</span></a>
@@ -643,6 +668,16 @@ section{scroll-margin-top:calc(var(--topbar) + 56px)}
             <a href="https://www.youtube.com/shorts/97cHFzyiJew" target="_blank" rel="noopener noreferrer" data-i18n="sh13">SUHA (수하) — ECHO #Shorts <span aria-hidden="true">↗</span></a>
             <a href="https://www.youtube.com/shorts/P55oErTn51g" target="_blank" rel="noopener noreferrer" data-i18n="sh14">띠앙드 (TIAND) — Don't Let Me Lose It All #Shorts <span aria-hidden="true">↗</span></a>
             <a href="https://www.youtube.com/shorts/FczPk4zsjXw" target="_blank" rel="noopener noreferrer" data-i18n="sh15">띠앙드 (TIAND) — 오늘은 크리스마스니까 #Shorts <span aria-hidden="true">↗</span></a>
+            <a href="https://www.youtube.com/shorts/4a-yavRZM0g" target="_blank" rel="noopener noreferrer" data-i18n="sh16">Soulful Girl — 첫눈이 오기 전에 · 가사 쇼츠 #Shorts <span aria-hidden="true">↗</span></a>
+            <a href="https://www.youtube.com/shorts/nUzVBd_sfSY" target="_blank" rel="noopener noreferrer" data-i18n="sh17">은률 (EUNRYUL) — 겨울이 머무는 시간 · 가사 쇼츠 #Shorts <span aria-hidden="true">↗</span></a>
+            <a href="https://www.youtube.com/shorts/zwJuAAKpPF4" target="_blank" rel="noopener noreferrer" data-i18n="sh18">띠앙드 (TIAND) — 오늘은 크리스마스니까 · 가사 쇼츠 #Shorts <span aria-hidden="true">↗</span></a>
+            <a href="https://www.youtube.com/shorts/mgx76APQx7k" target="_blank" rel="noopener noreferrer" data-i18n="sh19">띠앙드 (TIAND) — 너라는 흔적 #Shorts <span aria-hidden="true">↗</span></a>
+            <a href="https://www.youtube.com/shorts/FGkfwdvhnRM" target="_blank" rel="noopener noreferrer" data-i18n="sh20">은률 (EUNRYUL) — 눈꽃처럼 #Shorts <span aria-hidden="true">↗</span></a>
+            <a href="https://www.youtube.com/shorts/zBFNDfXH6S8" target="_blank" rel="noopener noreferrer" data-i18n="sh21">은률 (EUNRYUL) — 하얀 거짓말 (White Lie) · 실사 눈밤 #Shorts <span aria-hidden="true">↗</span></a>
+            <a href="https://www.youtube.com/shorts/V9gjWxwOUe0" target="_blank" rel="noopener noreferrer" data-i18n="sh22">Soulful Girl — 첫눈이 오기 전에 · 실사 눈밤 #Shorts <span aria-hidden="true">↗</span></a>
+            <a href="https://www.youtube.com/shorts/QiqEeev4D2c" target="_blank" rel="noopener noreferrer" data-i18n="sh23">은률 (EUNRYUL) — 눈이 녹기 전에 #Shorts <span aria-hidden="true">↗</span></a>
+            <a href="https://www.youtube.com/shorts/6i__JB97qbI" target="_blank" rel="noopener noreferrer" data-i18n="sh24">띠앙드 (TIAND) — 우리는 오늘도 어른이 되는 중 · 겨울 위로 한 곡 EP.01 #Shorts <span aria-hidden="true">↗</span></a>
+            <a href="https://www.youtube.com/shorts/O9domHt31qQ" target="_blank" rel="noopener noreferrer" data-i18n="sh25">은률 (EUNRYUL) — 하얀 거짓말 (White Lie) · 겨울 위로 한 곡 EP.02 #Shorts <span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </div>
@@ -892,7 +927,7 @@ section{scroll-margin-top:calc(var(--topbar) + 56px)}
         en:"Snowflakes fall and so do you. On a quiet winter day, the thought of you arrives out of nowhere. “Like a snowflake, come down into my arms” — EUNRYUL's winter song of a heart that fills a white night with thoughts of you."
       },
       youtube:"https://youtu.be/otdzeWFdL6Y",
-      shorts:null
+      shorts:"https://www.youtube.com/shorts/FGkfwdvhnRM"
     },
     {
       id:"before-snow-melts", artist:"eunryul", date:"2026. 12. 26.", dur:"2:39",
@@ -904,7 +939,7 @@ section{scroll-margin-top:calc(var(--topbar) + 56px)}
         en:"Winter settles over a snow-covered alley as our season falls again. “Come to me before the snow melts” — EUNRYUL's ballad of words still left unsaid and a heart that waits for you still at the edge of a fading winter."
       },
       youtube:"https://youtu.be/BNkV29opu40",
-      shorts:null
+      shorts:"https://www.youtube.com/shorts/QiqEeev4D2c"
     },
     {
       id:"trace-of-you", artist:"tiand", date:"2026. 12. 25.", dur:"4:07",
@@ -916,7 +951,8 @@ section{scroll-margin-top:calc(var(--topbar) + 56px)}
         en:"A late-night walk down a familiar alley, a streetlamp glowing as if you were still beside me. “Living inside the trace of you” — TIAND's ballad of a trace that deepens the harder you try to erase it, and a voice that only grows clearer with time."
       },
       youtube:"https://youtu.be/3OEY_j8i0A8",
-      shorts:null
+      mv:"https://youtu.be/ku-O2YObN4E",
+      shorts:"https://www.youtube.com/shorts/mgx76APQx7k"
     },
     {
       id:"yeosu-sea", artist:"eunryul", date:"2026. 12. 25.", dur:"3:08",
@@ -1203,7 +1239,8 @@ section{scroll-margin-top:calc(var(--topbar) + 56px)}
         ko:"파스텔빛 노을이 내려앉은 옥상 테라스, 콘크리트 벤치와 기타 곁에 조용히 앉아 하루의 무게를 잠시 내려놓고 숨을 고르는 시간을 떠올려 봅니다. 서툰 마음을 안고 오늘도 걷는 이들을 위한, 담담하게 번지는 모던 록 발라드입니다.",
         en:"On a rooftop terrace washed in pastel sunset, sitting quietly beside a concrete bench and a guitar — setting down the weight of the day for a moment to catch your breath. A modern rock ballad that spreads quietly, for everyone still walking on today with an awkward heart."
       },
-      youtube:"https://youtu.be/gB0n_ixrfFU",
+      youtube:"https://youtu.be/1A33AlIZynI",
+      mv:"https://youtu.be/1A33AlIZynI",
       shorts:"https://www.youtube.com/shorts/xJ3q5Nzy_Ac"
     },
     {
@@ -1343,6 +1380,8 @@ section{scroll-margin-top:calc(var(--topbar) + 56px)}
       coverAlt:function(artist, title){ return "앨범 커버 — " + artist + " 〈" + title + "〉"; },
       releaseDate:"발매일",
       ytBtn:"YouTube — 공식 오디오 듣기",
+      mvBtn:"YouTube — 실사 MV 보기",
+      mvShortBtn:"실사 MV 보기 ↗",
       soon:"YouTube 공개 준비 중",
       creditLyrics:"김현재 (작사)",
       creditProduced:"diopresent Ent.",
@@ -1363,6 +1402,8 @@ section{scroll-margin-top:calc(var(--topbar) + 56px)}
       coverAlt:function(artist, title){ return "Album cover — " + artist + " “" + title + "”"; },
       releaseDate:"Released",
       ytBtn:"Listen on YouTube — Official Audio",
+      mvBtn:"Watch on YouTube — Live-action MV",
+      mvShortBtn:"Watch the live-action MV ↗",
       soon:"Coming shortly on YouTube",
       creditLyrics:"김현재 (lyrics)",
       creditProduced:"diopresent Ent.",
@@ -1410,7 +1451,7 @@ section{scroll-margin-top:calc(var(--topbar) + 56px)}
     artistsLead: "Choose an artist in the tabs to see their introduction and releases. Every song comes with its album cover, credits and official audio on YouTube.",
     tablistAria: "Choose an artist",
     channelTitle: "diopresent on YouTube",
-    channelLead: "Official audio for every release is published on the YouTube channel diopresent. The playlist lets you listen to the releases in a row.",
+    channelLead: "Official audio, music videos and playlists for every release are published on the YouTube channel diopresent. The playlist lets you listen to the releases in a row.",
     ch1Title: "YouTube channel — diopresent",
     ch1Desc: "The official channel for official audio videos and release news.",
     ch1Go: "Open channel <span aria-hidden=\"true\">↗</span>",
@@ -1418,7 +1459,7 @@ section{scroll-margin-top:calc(var(--topbar) + 56px)}
     ch2Desc: "diopresent Ent. official audio releases, collected in one playlist.",
     ch2Go: "Listen to playlist <span aria-hidden=\"true\">↗</span>",
     ch3Title: "Shorts — highlight previews",
-    ch3Desc: "Short vertical clips of the highlight section from 15 releases.",
+    ch3Desc: "25 short vertical clips — highlight moments from 18 releases.",
     sh1: "TIAND — Too Far Apart to Call Your Name #Shorts <span aria-hidden=\"true\">↗</span>",
     sh2: "TIAND — Still Becoming Adults Today #Shorts <span aria-hidden=\"true\">↗</span>",
     sh3: "TIAND — Let's Grab a Meal Sometime #Shorts <span aria-hidden=\"true\">↗</span>",
@@ -1434,6 +1475,25 @@ section{scroll-margin-top:calc(var(--topbar) + 56px)}
     sh13: "SUHA — ECHO #Shorts <span aria-hidden=\"true\">↗</span>",
     sh14: "TIAND — Don't Let Me Lose It All #Shorts <span aria-hidden=\"true\">↗</span>",
     sh15: "TIAND — Today Is Christmas #Shorts <span aria-hidden=\"true\">↗</span>",
+    sh16: "Soulful Girl — Before the First Snow · lyric short #Shorts <span aria-hidden=\"true\">↗</span>",
+    sh17: "EUNRYUL — When Winter Stays · lyric short #Shorts <span aria-hidden=\"true\">↗</span>",
+    sh18: "TIAND — Today Is Christmas · lyric short #Shorts <span aria-hidden=\"true\">↗</span>",
+    sh19: "TIAND — Trace of You #Shorts <span aria-hidden=\"true\">↗</span>",
+    sh20: "EUNRYUL — Like a Snowflake #Shorts <span aria-hidden=\"true\">↗</span>",
+    sh21: "EUNRYUL — White Lie · snow-night short #Shorts <span aria-hidden=\"true\">↗</span>",
+    sh22: "Soulful Girl — Before the First Snow · snow-night short #Shorts <span aria-hidden=\"true\">↗</span>",
+    sh23: "EUNRYUL — Before the Snow Melts #Shorts <span aria-hidden=\"true\">↗</span>",
+    sh24: "TIAND — Still Becoming Adults Today · Winter Comfort, One Song EP.01 #Shorts <span aria-hidden=\"true\">↗</span>",
+    sh25: "EUNRYUL — White Lie · Winter Comfort, One Song EP.02 #Shorts <span aria-hidden=\"true\">↗</span>",
+    ch4Title: "Music videos — live-action MV",
+    ch4Desc: "Live-action music videos for “Trace of You” and “Still Becoming Adults Today,” two TIAND songs.",
+    mv1: "TIAND — Trace of You · live-action MV <span aria-hidden=\"true\">↗</span>",
+    mv2: "TIAND — Still Becoming Adults Today · live-action MV <span aria-hidden=\"true\">↗</span>",
+    ch5Title: "New Year playlists — 3",
+    ch5Desc: "Three playlists for the end of the year and the start of 2027 — from the diopresent, TIAND and Soulful Girl channels.",
+    pl1: "Be Kinder to Myself This Year — 17 tracks · 53 min · diopresent <span aria-hidden=\"true\">↗</span>",
+    pl2: "Before the Year Ends — 15 tracks · 53 min · TIAND <span aria-hidden=\"true\">↗</span>",
+    pl3: "Everything Will Be Alright in 2027 — 16 tracks · 52 min · Soulful Girl <span aria-hidden=\"true\">↗</span>",
     shopTitle: "Royalty-free BGM pack",
     shopLead: "Ten winter ballads for YouTube, Reels, TikTok and vlogs, and for café or store background music — available now on Gumroad.",
     shopName: "Winter Cafe &amp; Vlog Pack Vol. 1",
@@ -1571,10 +1631,20 @@ section{scroll-margin-top:calc(var(--topbar) + 56px)}
       yt.href = r.youtube;
       yt.target = "_blank";
       yt.rel = "noopener noreferrer";
-      yt.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg><span>' + T("ytBtn") + '</span>';
+      var ytLabel = (r.mv && r.mv === r.youtube) ? T("mvBtn") : T("ytBtn");
+      yt.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg><span>' + ytLabel + '</span>';
       foot.appendChild(yt);
     } else {
       foot.appendChild(el("span", "rel-soon", T("soon")));
+    }
+    if(r.mv && r.mv !== r.youtube){
+      var mv = document.createElement("a");
+      mv.className = "rel-btn alt";
+      mv.href = r.mv;
+      mv.target = "_blank";
+      mv.rel = "noopener noreferrer";
+      mv.textContent = T("mvShortBtn");
+      foot.appendChild(mv);
     }
     if(r.shorts){
       var sh = document.createElement("a");
